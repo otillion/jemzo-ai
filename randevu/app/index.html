@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>JEMZO Randevu</title>
+<meta name="claude:search" content="Interactive prototype of the JEMZO Randevu phone app for hair salons and dental clinics, with a separate customer booking site. Bookings from the site reach the app as a notification with sound. A notification center sets reminders, nearby alerts and suggested messages, and a demo plays the customer's journey. White with green, optional black theme. Follows the phone language: Turkish, Arabic, English, German, French, Russian.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#f5f8f6;--card2:#e5efe9;--ink:#0a1a11;--mut:#4d6155;--line:#0a1a1120;--acc:#0b6a35;--txt:#0b6a35;--on:#fff;--g:linear-gradient(135deg,#5cf09b,#2cc470);--gt:#02100a;--red:#c8202f;--reds:#fdeaec;--wall:radial-gradient(70% 45% at 50% 100%,#9ff0c0,transparent),radial-gradient(60% 40% at 0 0,#d9fae5,transparent),#fff}
+:root[data-look=dark]{color-scheme:dark;--bg:#030705;--card:#101915;--card2:#18241e;--ink:#fff;--mut:#a9cdb8;--line:#ffffff21;--acc:#3ddc84;--txt:#3ddc84;--on:#02100a;--red:#ff7a83;--reds:#3a1418;--wall:radial-gradient(70% 45% at 50% 100%,#1fb35e88,transparent),radial-gradient(60% 40% at 0 0,#0b6a35aa,transparent),#030705}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,Cairo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:28px;line-height:1.2;font-weight:600}h3{font-size:20px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.mut{color:var(--mut)}.sm{font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(fonts/inter-cyrillic-400-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(fonts/inter-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+460-479, U+480-48F, U+492-49D, U+4A0-4AF, U+4B2-4FF, U+52F, U+20B4, U+2DFF, U+A69F}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(fonts/inter-cyrillic-500-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(fonts/inter-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+460-479, U+480-48F, U+492-49D, U+4A0-4AF, U+4B2-4FF, U+52F, U+20B4, U+2DFF, U+A69F}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(fonts/inter-cyrillic-600-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(fonts/inter-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+460-479, U+480-48F, U+492-49D, U+4A0-4AF, U+4B2-4FF, U+52F, U+20B4, U+2DFF, U+A69F}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(fonts/inter-cyrillic-700-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(fonts/inter-cyrillic-ext-700-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+460-479, U+480-48F, U+492-49D, U+4A0-4AF, U+4B2-4FF, U+52F, U+20B4, U+2DFF, U+A69F}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(fonts/inter-latin-ext-700-normal.woff2) format('woff2');unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF}
+@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range: U+20, U+A0, U+60C-60D, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+658, U+660-671, U+679, U+67E, U+686, U+688, U+691, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6BA, U+6BE, U+6C1-6C3, U+6CC, U+6D2-6D4, U+6F0-6F9, U+FB51, U+FB57-FB59, U+FB67-FB69, U+FB6B-FB6D, U+FB7B-FB7D, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95, U+FB9F, U+FBA7-FBA9, U+FBAB-FBAD, U+FBAF, U+FBB1-FBB9, U+FBBD-FBBE, U+FBE8-FBE9, U+FBFD-FBFF, U+FC43-FC44, U+FC64-FC65, U+FC67-FC6B, U+FC6D-FC71, U+FC73-FC77, U+FC79-FC7B, U+FC86-FC87, U+FC8A-FC8B, U+FC8D-FC8F, U+FC91-FC92, U+FC94, U+FC96, U+FCFB-FCFE, U+FD05-FD08, U+FD0D-FD10, U+FD17-FD1A, U+FD21-FD24, U+FD29-FD2C, U+FD3E-FD3F, U+FDF2, U+FE82, U+FE84, U+FE86, U+FE88, U+FE8A-FE8C, U+FE8E, U+FE90-FE92, U+FE94, U+FE96-FE98, U+FE9A-FE9C, U+FE9E-FEA0, U+FEA2-FEA4, U+FEA6-FEA8, U+FEAA, U+FEAC, U+FEAE, U+FEB0, U+FEB2-FEB4, U+FEB6-FEB8, U+FEBA-FEBC, U+FEBE-FEC0, U+FEC2-FEC4, U+FEC6-FEC8, U+FECA-FECC, U+FECE-FED0, U+FED2-FED4, U+FED6-FED8, U+FEDA-FEDC, U+FEDE-FEE0, U+FEE2-FEE4, U+FEE6-FEE8, U+FEEA-FEEC, U+FEEE, U+FEF0, U+FEF2-FEFC}
+@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts/cairo-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+20, U+A0, U+100-130, U+134-137, U+139-13E, U+141-148, U+14A-151, U+154-17E, U+192, U+1FA-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020}
+@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts/cairo-latin-400-normal.woff2) format('woff2');unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:'Cairo';font-weight:600;font-display:swap;src:url(fonts/cairo-arabic-600-normal.woff2) format('woff2');unicode-range: U+20, U+A0, U+60C-60D, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+658, U+660-671, U+679, U+67E, U+686, U+688, U+691, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6BA, U+6BE, U+6C1-6C3, U+6CC, U+6D2-6D4, U+6F0-6F9, U+FB51, U+FB57-FB59, U+FB67-FB69, U+FB6B-FB6D, U+FB7B-FB7D, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95, U+FB9F, U+FBA7-FBA9, U+FBAB-FBAD, U+FBAF, U+FBB1-FBB9, U+FBBD-FBBE, U+FBE8-FBE9, U+FBFD-FBFF, U+FC43-FC44, U+FC64-FC65, U+FC67-FC6B, U+FC6D-FC71, U+FC73-FC77, U+FC79-FC7B, U+FC86-FC87, U+FC8A-FC8B, U+FC8D-FC8F, U+FC91-FC92, U+FC94, U+FC96, U+FCFB-FCFE, U+FD05-FD08, U+FD0D-FD10, U+FD17-FD1A, U+FD21-FD24, U+FD29-FD2C, U+FD3E-FD3F, U+FDF2, U+FE82, U+FE84, U+FE86, U+FE88, U+FE8A-FE8C, U+FE8E, U+FE90-FE92, U+FE94, U+FE96-FE98, U+FE9A-FE9C, U+FE9E-FEA0, U+FEA2-FEA4, U+FEA6-FEA8, U+FEAA, U+FEAC, U+FEAE, U+FEB0, U+FEB2-FEB4, U+FEB6-FEB8, U+FEBA-FEBC, U+FEBE-FEC0, U+FEC2-FEC4, U+FEC6-FEC8, U+FECA-FECC, U+FECE-FED0, U+FED2-FED4, U+FED6-FED8, U+FEDA-FEDC, U+FEDE-FEE0, U+FEE2-FEE4, U+FEE6-FEE8, U+FEEA-FEEC, U+FEEE, U+FEF0, U+FEF2-FEFC}
+@font-face{font-family:'Cairo';font-weight:600;font-display:swap;src:url(fonts/cairo-latin-ext-600-normal.woff2) format('woff2');unicode-range: U+20, U+A0, U+100-130, U+134-137, U+139-13E, U+141-148, U+14A-151, U+154-17E, U+192, U+1FA-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020}
+@font-face{font-family:'Cairo';font-weight:600;font-display:swap;src:url(fonts/cairo-latin-600-normal.woff2) format('woff2');unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range: U+20, U+A0, U+60C-60D, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+658, U+660-671, U+679, U+67E, U+686, U+688, U+691, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6BA, U+6BE, U+6C1-6C3, U+6CC, U+6D2-6D4, U+6F0-6F9, U+FB51, U+FB57-FB59, U+FB67-FB69, U+FB6B-FB6D, U+FB7B-FB7D, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95, U+FB9F, U+FBA7-FBA9, U+FBAB-FBAD, U+FBAF, U+FBB1-FBB9, U+FBBD-FBBE, U+FBE8-FBE9, U+FBFD-FBFF, U+FC43-FC44, U+FC64-FC65, U+FC67-FC6B, U+FC6D-FC71, U+FC73-FC77, U+FC79-FC7B, U+FC86-FC87, U+FC8A-FC8B, U+FC8D-FC8F, U+FC91-FC92, U+FC94, U+FC96, U+FCFB-FCFE, U+FD05-FD08, U+FD0D-FD10, U+FD17-FD1A, U+FD21-FD24, U+FD29-FD2C, U+FD3E-FD3F, U+FDF2, U+FE82, U+FE84, U+FE86, U+FE88, U+FE8A-FE8C, U+FE8E, U+FE90-FE92, U+FE94, U+FE96-FE98, U+FE9A-FE9C, U+FE9E-FEA0, U+FEA2-FEA4, U+FEA6-FEA8, U+FEAA, U+FEAC, U+FEAE, U+FEB0, U+FEB2-FEB4, U+FEB6-FEB8, U+FEBA-FEBC, U+FEBE-FEC0, U+FEC2-FEC4, U+FEC6-FEC8, U+FECA-FECC, U+FECE-FED0, U+FED2-FED4, U+FED6-FED8, U+FEDA-FEDC, U+FEDE-FEE0, U+FEE2-FEE4, U+FEE6-FEE8, U+FEEA-FEEC, U+FEEE, U+FEF0, U+FEF2-FEFC}
+@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts/cairo-latin-ext-700-normal.woff2) format('woff2');unicode-range: U+20, U+A0, U+100-130, U+134-137, U+139-13E, U+141-148, U+14A-151, U+154-17E, U+192, U+1FA-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020}
+@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+header.bar,#site{display:none!important}body[data-view] #app{display:flex!important}html,body{height:100%;margin:0;overflow:hidden}.stage{display:block!important;height:100%;padding:0!important}#app{height:100%!important;border-radius:0!important;box-shadow:none!important}</style></head><body>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.bar h1{font-size:18px;margin-inline-end:auto;display:flex;align-items:center;gap:9px}.bar img{height:36px;width:42px;object-fit:contain;background:#030705;border-radius:11px;padding:7px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{padding:0 11px;white-space:nowrap;border-radius:99px;font-weight:600;font-size:15px}.seg [aria-pressed=true]{background:var(--acc);color:var(--on)}#lsw{order:1}#lsw select,#sl{width:auto;height:46px;border-radius:99px;font-weight:600;font-size:15px;padding:0 12px}#vseg{order:2}#bseg{order:3;margin-inline-start:auto}
+@media(max-width:899px){body[data-view=app]{height:100dvh;min-height:640px;display:flex;flex-direction:column}body[data-view=app] .stage{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}}
+#app{position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(70% 26% at 90% 0,#3ddc8426,transparent),var(--bg)}
+#site{--card:#f3f3f1;--card2:#e6e6e2;--ink:#161616;--mut:#5c5c58;--line:#0002;--acc:#161616;--txt:#161616;--on:#fff;--g:#161616;--gt:#fff;--red:#c8202f;--bg:#fff;color:var(--ink);background:#fff;padding:24px 18px 44px;color-scheme:light}
+@media(max-width:899px){body[data-view=app] #site,body[data-view=site] #app{display:none}}
+@media(min-width:900px){#vseg{display:none}.stage{display:grid;grid-template-columns:minmax(0,1fr) 412px;gap:52px;padding:32px max(32px,calc(50vw - 540px));align-items:start;background:var(--card)}#bseg{margin:0}
+#app{height:min(830px,calc(100dvh - 128px));border-radius:42px;box-shadow:0 0 0 2px #ffffff33,0 0 0 10px #0b0f0d,0 0 90px #3ddc8433}#site{border-radius:26px;padding:36px}}
+</style>
+<header class="bar"><h1><img src="data:image/png;base64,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" alt="">JEMZO Randevu</h1><div class="seg" id="vseg"></div><div class="seg" id="bseg"></div><div id="lsw"></div></header>
+<style>
+svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app>header{padding:18px 18px 10px;display:flex;gap:8px;align-items:center}#app>header>div{flex:1}
+.ic{width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;position:relative;flex:none}
+.ic i{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--red);color:var(--bg);font:700 13px/21px Inter;min-width:21px;border-radius:11px}
+main{flex:1;overflow:auto;padding:6px 18px 30px}
+main.in>*{animation:up .5s cubic-bezier(.2,.8,.2,1) backwards}main.in>:nth-child(2){animation-delay:.06s}main.in>:nth-child(3){animation-delay:.12s}main.in>:nth-child(4){animation-delay:.18s}main.in>:nth-child(n+5){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+nav{display:grid;grid-template-columns:1fr 1fr 1.16fr 1fr 1fr;letter-spacing:-.02em;border-top:1px solid var(--line);background:var(--bg);padding:6px 4px 10px;align-items:end}
+nav button{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--mut);padding:6px 0}nav [aria-current]{color:var(--txt)}
+nav .mid span{width:58px;height:58px;margin-top:-30px;border-radius:50%;background:var(--g);color:#02100a;display:grid;place-items:center;box-shadow:0 6px 26px #3ddc8466}
+.hero{position:relative;overflow:hidden;width:100%;text-align:start;border-radius:28px;padding:20px;min-height:212px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:12px}
+.hero canvas{position:absolute;top:-34px;inset-inline-end:-70px;width:270px;height:270px;pointer-events:none}.hero>span{position:relative;text-shadow:0 0 12px var(--card),0 0 4px var(--card)}.hero .big{font-size:56px;font-weight:600;line-height:1;letter-spacing:-.04em}[lang=ar] *{letter-spacing:0!important}.hero .left{color:var(--txt);font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:22px}.trio div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px}.trio b{display:block;font-size:29px;line-height:1.1}.trio span{font-size:14px;color:var(--mut)}
+.row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;padding:13px 0;border-bottom:1px solid var(--line)}
+.row time{font-weight:600;font-size:19px}.row b{display:block;font-size:18px;line-height:1.35;font-weight:600}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--card2);color:var(--txt);white-space:nowrap}.off{opacity:.5}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}.wrap{flex-wrap:wrap}
+.chip{flex:none;padding:0 16px;border-radius:99px;border:1px solid var(--line);font-weight:600;background:var(--card);transition:background .2s}.chip[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.day{display:grid;line-height:1.2;padding:8px 14px;border-radius:18px;text-align:center}.day small{font-size:13px;font-weight:400}
+.cal{display:flex;overflow-x:auto;margin-inline:-18px;padding-inline:0 18px}.hrs{width:56px;flex:none;position:sticky;inset-inline-start:0;background:var(--bg);z-index:2;padding-top:44px}.hrs div{height:72px;font-size:13px;text-align:center;color:var(--mut)}
+.col{flex:1 0 142px;border-inline-start:1px solid var(--line)}.col h3{height:44px;font-size:16px;text-align:center;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{position:relative;background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 72px)}.grid>button{position:absolute;inset-inline:3px;min-height:0}
+.ev{z-index:1;border-radius:13px;padding:5px 10px;text-align:start;overflow:hidden;font-size:14px;line-height:1.3;background:#0b6a35;color:#fff;display:flex;flex-direction:column;justify-content:flex-start}.ev.app{background:var(--card2);color:var(--ink)}.ev b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin-bottom:9px}
+.rule>button:first-child{display:flex;gap:13px;align-items:center;text-align:start}.rule svg{color:var(--txt)}.rule b{display:block;font-size:18px;line-height:1.3;font-weight:600}
+.sw{width:58px;height:34px;min-height:34px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative;transition:background .25s}.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0006;transition:inset-inline-start .25s}.sw[aria-checked=true]{background:#1fb35e}.sw[aria-checked=true]::after{inset-inline-start:27px}
+.play{width:100%;display:flex;align-items:center;gap:14px;text-align:start;padding:18px;border-radius:24px;background:#0b6a35;color:#fff;margin-bottom:22px}.play span:first-child{width:52px;height:52px;border-radius:50%;background:#fff;color:#04210f;display:grid;place-items:center;flex:none}.play b{display:block;font-size:19px}
+.shade{position:absolute;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end}.sheet{background:var(--bg);border:1px solid var(--line);border-radius:30px 30px 0 0;padding:22px 18px 28px;width:100%;max-height:92%;overflow:auto}.sheet.in{animation:sh .38s cubic-bezier(.2,.9,.2,1)}@keyframes sh{from{transform:translateY(60%)}}
+.sheet h2{margin-bottom:10px}label,.lb{display:block;font-weight:600;margin:14px 0 5px}
+input:not([type=checkbox]),select,textarea{width:100%;height:54px;border:1px solid var(--line);border-radius:17px;padding:0 15px;background:var(--card)}textarea{height:112px;padding:12px 15px;resize:none;display:block}input[type=checkbox]{width:26px;height:26px;accent-color:var(--acc);flex:none}
+.btn{width:100%;min-height:58px;border-radius:99px;background:var(--g);color:var(--gt);font-weight:700;font-size:18px;margin-top:13px}.btn.alt{background:var(--card2);color:var(--ink)}.btn.red{background:var(--reds);color:var(--red)}.tag.red{background:var(--reds);color:var(--red)}.rm{color:var(--red);width:44px;display:grid;place-items:center;flex:none}.menu{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid var(--line);font-weight:600;text-align:start}.menu span{color:var(--mut);font-weight:400}.ev.blk{background:repeating-linear-gradient(45deg,var(--card2) 0 8px,var(--card) 8px 16px);color:var(--mut)}.doc p{margin:0 0 12px}.doc h3{margin:18px 0 5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.kv,.set{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);margin:0}.kv b{text-align:end}
+.sug{display:block;width:100%;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:13px 15px;margin-bottom:8px}.sug[aria-pressed=true]{border-color:var(--acc)}.sug .tag{margin-top:6px;display:inline-block}
+.msg{background:var(--card);border-radius:18px;padding:15px;white-space:pre-line}.err{color:var(--red);font-weight:600;margin-top:10px}
+.push{position:absolute;top:10px;inset-inline:10px;z-index:60}.note{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:start;background:#fff;color:#0a1a11;border:1px solid #0a1a1118;border-radius:24px;padding:14px 16px;box-shadow:0 14px 44px #04210f40}.note b{display:block;font-size:17px;line-height:1.35}.note>span:last-child{white-space:pre-line;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.lg{width:46px;height:46px;border-radius:14px;background:#030705;display:grid;place-items:center;position:relative;color:#5cf09b}.lg img{width:28px}.push .lg::before,.push .lg::after,.lock .lg::before{content:"";position:absolute;inset:0;border-radius:14px;border:2px solid #1fb35e;animation:ring 1.5s ease-out 3}.push .lg::after{animation-delay:.5s}@keyframes ring{to{transform:scale(1.9);opacity:0}}
+.drop{animation:dn .55s cubic-bezier(.2,1.3,.4,1)}@keyframes dn{from{transform:translateY(-140%) scale(.9)}}
+.lock{position:absolute;inset:0;z-index:50;background:var(--wall);display:flex;flex-direction:column;padding:26px 16px}.lock time{font-size:78px;font-weight:600;line-height:1;text-align:center;letter-spacing:-.04em;margin-top:20px}.lock>p{text-align:center}.lock .st{flex:1;padding-top:30px}
+.dots{display:flex;gap:6px}.dots i{flex:1;height:5px;border-radius:9px;background:var(--card2);overflow:hidden}.dots .d{background:var(--acc)}.dots .n::after{content:"";display:block;height:100%;background:var(--acc);animation:fill 3.4s linear}@keyframes fill{from{width:0}}
+#splash{position:absolute;inset:0;z-index:70;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;overflow:hidden;animation:bye .5s 2.5s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes bye{to{opacity:0;transform:scale(1.18);visibility:hidden}}
+#splash .orb{position:relative;width:170px;height:170px;display:grid;place-items:center}
+#splash .orb::before{content:"";position:absolute;inset:8px;border-radius:50%;background:conic-gradient(transparent 8%,#5cf09b,#0b6a35,transparent 92%);-webkit-mask:radial-gradient(closest-side,transparent 88%,#000 90%);mask:radial-gradient(closest-side,transparent 88%,#000 90%);animation:spin 1.3s linear infinite,appear .5s backwards}
+#splash .orb i{position:absolute;inset:26px;border-radius:50%;border:2px solid #2cc470;opacity:0;animation:wave 1.8s ease-out .5s infinite}#splash .orb i+i{animation-delay:1.1s}
+#splash .badge{width:108px;height:108px;border-radius:32px;background:#030705;display:grid;place-items:center;box-shadow:0 18px 50px #1fb35e66;animation:pop .9s cubic-bezier(.2,1.5,.4,1) .1s backwards;position:relative}#splash .badge img{width:66px}
+#splash .word{direction:ltr;display:flex;font-size:40px;font-weight:700;line-height:1.1}#splash .word span{display:inline-block;white-space:pre;animation:letter .6s cubic-bezier(.2,1.3,.4,1) backwards}#splash .word .g{color:var(--txt)}
+#splash .line{height:4px;width:150px;border-radius:9px;background:var(--g);animation:grow .9s cubic-bezier(.7,0,.2,1) 1.2s backwards}
+#splash .sub{font-weight:600;color:var(--mut);font-size:19px;animation:up .6s 1.45s backwards}
+@keyframes spin{to{rotate:360deg}}@keyframes appear{from{opacity:0;scale:.4}}@keyframes wave{0%{opacity:.8;scale:.7}100%{opacity:0;scale:2.1}}@keyframes letter{from{opacity:0;transform:translateY(34px) rotateX(-90deg);filter:blur(8px)}}@keyframes grow{from{width:0}}@keyframes pop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+main.ob{display:flex;flex-direction:column;padding:26px 18px 30px}.ob h2{margin-bottom:4px}.ob .brand{direction:ltr;font-weight:700;color:var(--txt);align-self:flex-start;margin-bottom:8px}
+main.ob>*{flex:none}.ob .brand{min-height:44px}[lang=ru] nav button{font-size:11px;letter-spacing:-.04em}.pick{flex:1 0 auto!important;display:flex;flex-direction:column;gap:14px;margin-top:18px;min-height:380px}
+.opt{flex:1 1 0;position:relative;overflow:hidden;border-radius:32px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;transition:flex-grow .6s cubic-bezier(.7,0,.2,1),opacity .35s,background .4s,color .4s,transform .25s,margin .6s,padding .6s;animation:card .7s cubic-bezier(.2,1.1,.3,1) backwards}
+.opt+.opt{animation-delay:.12s}.wait .opt,.wait h2,.wait p,.wait .brand{animation-delay:2.55s}.wait .opt+.opt{animation-delay:2.67s}.wait h2,.wait p,.wait .brand{animation:up .6s 2.5s backwards}
+.opt:active{transform:scale(.97)}.opt b{font-size:22px;line-height:1.3}.opt small{font-size:15px;color:var(--mut)}
+.opt .art{width:92px;height:92px;stroke-width:1.5;color:var(--txt)}.art .d{stroke-dasharray:1;animation:draw 1.2s ease .35s backwards}.wait .art .d{animation-delay:2.8s}@keyframes draw{from{stroke-dashoffset:1}}
+.art .b1,.art .b2{transform-origin:12px 12px;animation:snip 2.4s ease-in-out 1.6s infinite}.art .b2{animation-name:snip2}@keyframes snip{0%,62%,100%{rotate:0deg}74%{rotate:11deg}86%{rotate:-3deg}}@keyframes snip2{0%,62%,100%{rotate:0deg}74%{rotate:-11deg}86%{rotate:3deg}}
+.art .tw{transform-origin:19px 4px;animation:tw 1.9s ease-in-out infinite}@keyframes tw{0%,100%{scale:.2;opacity:0}50%{scale:1;opacity:1}}
+@keyframes card{from{opacity:0;transform:translateY(60px) scale(.9)}}
+.pick.go{gap:0}.pick.go .opt{flex-grow:.0001;opacity:0;padding-block:0;border-width:0;min-height:0}.pick.go .opt.win{flex-grow:1;opacity:1;background:#0b6a35;color:#fff;padding:18px;border-width:1.5px}.pick.go .win .art,.pick.go .win small{color:#fff}.pick.go .win .art{animation:zoom .7s cubic-bezier(.2,1.5,.4,1) forwards}@keyframes zoom{to{scale:1.45}}
+.mark{align-self:center;width:104px;height:104px;border-radius:50%;background:#0b6a35;color:#fff;display:grid;place-items:center;margin:8px 0 12px;box-shadow:0 14px 40px #1fb35e55;animation:shrink .65s cubic-bezier(.2,1.3,.4,1) backwards}.mark .art{width:62px;height:62px;stroke-width:1.7}@keyframes shrink{from{scale:2.6;opacity:0}}
+.login{animation:up .55s .15s cubic-bezier(.2,.8,.2,1) backwards}.login input{direction:ltr}[dir=rtl] .login input{text-align:right}
+.pw{position:relative}.pw input{padding-inline-end:92px!important}.pw button{position:absolute;inset-inline-end:6px;top:5px;padding:0 12px;font-weight:600;color:var(--txt);font-size:15px}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{translate:-10px}40%,80%{translate:10px}}
+.btn.busy{position:relative;color:transparent!important;pointer-events:none}.btn.busy::after{content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;border:3px solid #02100a33;border-top-color:#02100a;animation:spin .7s linear infinite}
+.scan{position:absolute;inset:0;z-index:65;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:20px;animation:appear0 .25s backwards}@keyframes appear0{from{opacity:0}}.scan .box{width:150px;height:150px;border-radius:38px;border:3px solid var(--acc);display:grid;place-items:center;position:relative;overflow:hidden}.scan .box::after{content:"";position:absolute;inset-inline:14px;height:3px;background:#1fb35e;box-shadow:0 0 18px #1fb35e;animation:sweep 1s ease-in-out infinite alternate}@keyframes sweep{from{top:18%}to{top:80%}}.scan .box svg{width:84px;height:84px;stroke-width:1.4;color:var(--txt)}
+.ask{margin-top:auto;padding-top:22px;text-align:center}.net{margin:0 16px 8px;padding:10px 14px;border-radius:12px;background:var(--card);color:var(--red);font-weight:600;text-align:center;flex:none}.legal{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:14px}.legal .link{min-height:44px}.link{color:var(--txt);font-weight:700;text-decoration:underline;padding:0 6px}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:8px;animation:up .4s backwards}.card2 a{display:block;direction:ltr;font-weight:700;color:var(--txt);font-size:19px;margin:8px 0}
+main.in .row{animation:inx .5s cubic-bezier(.2,.9,.2,1) backwards}main.in .row:nth-child(2){animation-delay:.07s}main.in .row:nth-child(3){animation-delay:.14s}main.in .row:nth-child(4){animation-delay:.21s}main.in .row:nth-child(n+5){animation-delay:.28s}@keyframes inx{from{opacity:0;translate:0 26px;scale:.96}}
+main.in .ev{animation:evp .55s cubic-bezier(.2,1.4,.4,1) backwards .15s}@keyframes evp{from{opacity:0;scale:.6}}
+main.in~nav [aria-current] svg{animation:hop .55s cubic-bezier(.2,1.6,.4,1)}@keyframes hop{40%{translate:0 -7px;scale:1.18}}
+.ic i~svg,.ic:has(i) svg{animation:wig 1.6s ease-in-out 2;transform-origin:50% 10%}@keyframes wig{10%,30%{rotate:16deg}20%,40%{rotate:-16deg}50%{rotate:0deg}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#5cf09b33 50%,transparent 60%);translate:-100% 0;pointer-events:none}main.in .hero::after{animation:sheen 1.4s .4s ease}@keyframes sheen{to{translate:100% 0}}
+.push .note{position:relative;overflow:hidden}.push .note::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#5cf09b55 50%,transparent 62%);translate:-100% 0;animation:sheen 1.1s .5s ease forwards;pointer-events:none}
+.pass{border-radius:22px;background:#04301a;color:#fff;padding:20px;margin:18px 0 4px}.pass b{display:block;font-size:30px;line-height:1.2}.bar img,#splash .badge,.note .lg,.lg{background:#0b6a35}.pick:not(.go) .opt{flex-shrink:0;min-height:158px;padding:14px 10px;gap:6px}.hg button.bk{text-overflow:ellipsis;padding:0 3px}.pick .opt .art{width:64px;height:64px}.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.hrow>:first-child{display:flex;flex-direction:column;text-align:start;min-width:0}.hrow .chip{flex:none}.chip.go{background:#0b6a35;color:#fff;border-color:#0b6a35}.chip.cl-dirty{color:var(--red);border-color:var(--red)}.chip.cl-out{opacity:.55}.hcal{overflow-x:auto;margin-inline:-18px;padding-inline:18px}.hg{display:grid;grid-template-columns:46px repeat(14,48px);gap:3px;align-items:stretch;width:max-content}.hg small{text-align:center;color:var(--mut)}.hg small b{display:block;color:var(--txt);font-size:17px}.hg>span{display:flex;align-items:center}.hg button{height:44px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:700;overflow:hidden;white-space:nowrap}.hg button.bk{background:#0b6a35;color:#fff;border-color:#0b6a35}.hg button.bk.ok{background:#bff0d2;color:#04301a;border-color:#7ed6a3}.hg i{height:44px;border-radius:9px;background:repeating-linear-gradient(45deg,var(--line) 0 4px,transparent 4px 9px)}.chk{display:flex;gap:10px;align-items:center;margin:12px 0}.chk input{width:22px;height:22px;flex:none}textarea[data-hm]{width:100%}
+</style>
+<div class="stage"><section id="site"></section><section id="app"></section></div>
+<script>{
+const LOGO='data:image/png;base64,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',$=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date()),now=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const hm=m=>{m=(m+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const P={home:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',usr:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-5 16-5 16 0',set:'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 104 0 2 2 0 00-4 0M6 17a2 2 0 104 0 2 2 0 00-4 0',bell:'M6 17V11a6 6 0 0112 0v6l2 1H4zM10 21h4',plus:'M12 5v14M5 12h14',clk:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',pin:'M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12a2 2 0 100-4 2 2 0 000 4z',ok:'M5 12l5 5 9-10',swap:'M4 8h14l-4-4M20 16H6l4 4',sun:'M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M2 12h2M20 12h2',star:'M12 4l2.5 5 5.5.8-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.8z',back:'M4 12a8 8 0 108-8H6M9 1L6 4l3 3',play:'M8 5l11 7-11 7z',x:'M6 6l12 12M18 6L6 18'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+/* rules: [icon,tr,ar,channel,options,default,multi] */
+const R={
+new:['bell','Siteden yeni randevu','حجز جديد من الموقع','app'],
+chg:['swap','İptal veya değişiklik','إلغاء أو تعديل','app'],
+pre:['clk','Randevu yaklaşınca','قبل الموعد','app',{15:['15 dk','15 دقيقة'],30:['30 dk','30 دقيقة'],60:['1 saat','ساعة'],120:['2 saat','ساعتان']},[60,15],1],
+day:['sun','Sabah günün özeti','ملخص الصباح','app',{480:['08:00','08:00'],540:['09:00','09:00'],600:['10:00','10:00']},[540]],
+ok:['ok','Randevu onayı','تأكيد الحجز','WhatsApp'],
+d1:['cal','Bir gün önce','قبل يوم','WhatsApp'],
+h1:['clk','Randevudan az önce','قبل الموعد بقليل','WhatsApp',{60:['1 saat','ساعة'],120:['2 saat','ساعتان'],180:['3 saat','3 ساعات']},[60]],
+near:['pin','Müşteri yakındayken','عند اقتراب العميل','Wallet',{200:['200 m','200 متر'],500:['500 m','500 متر'],1000:['1 km','1 كم']},[500]],
+post:['star','Ziyaretten sonra','بعد الزيارة','WhatsApp',{120:['2 saat sonra','بعد ساعتين'],1440:['1 gün sonra','بعد يوم']},[120]],
+back:['back','Uzun süre gelmeyince','بعد غياب طويل','WhatsApp',null,null]};
+const BK={k:{30:['30 gün','30 يوماً'],45:['45 gün','45 يوماً'],60:['60 gün','60 يوماً']},d:{90:['3 ay','3 أشهر'],180:['6 ay','6 أشهر'],365:['1 yıl','سنة']}};
+/* suggested messages; a trailing * marks promotional ones that need consent */
+const M={k:{ok:['Merhaba {isim}, randevunuz alındı: {gün} {saat}, {personel}. Görüşmek üzere!','{salon}: {gün} saat {saat} randevunuz onaylandı. Değiştirmek için bu mesaja yanıt verin.'],
+d1:['{isim}, yarın saat {saat} randevunuz var. Geliyor musunuz? 1: Evet, 2: Değiştirmek istiyorum','Yarın {saat} için {personel} sizi bekliyor.'],
+h1:['{isim}, randevunuza az kaldı: {saat}. Sizi bekliyoruz.','{saat} randevunuz yaklaşıyor. Gecikecekseniz bize yazmanız yeterli.'],
+near:['{isim}, salona çok yakınsınız. {saat} randevunuz için sizi bekliyoruz.','Erken geldiyseniz buyurun, kahveniz bizden.','Yakındasınız! Bugün saç bakımı eklemek ister misiniz?*'],
+post:['{isim}, bugün bizi tercih ettiğiniz için teşekkürler. Memnun kaldıysanız Google’da kısa bir yorum yazar mısınız?','Yeni saçınız nasıl oldu? Bir sorunuz olursa buradayız.'],
+back:['{isim}, sizi özledik. Bu hafta size uygun bir saat ayıralım mı?*','Saçınızın bakım zamanı gelmiş olabilir. Randevu için yanıt yazın.*']},
+d:{ok:['Merhaba {isim}, randevunuz alındı: {gün} {saat}, {personel}.','{salon}: {gün} saat {saat} randevunuz onaylandı. Değiştirmek için bu mesaja yanıt verin.'],
+d1:['{isim}, yarın saat {saat} randevunuz var. Geliyor musunuz? 1: Evet, 2: Değiştirmek istiyorum','Yarın {saat} randevunuza gelirken kimliğinizi yanınıza almayı unutmayın.'],
+h1:['{isim}, randevunuz saat {saat}. 10 dakika erken gelmenizi rica ederiz.','{saat} randevunuz yaklaşıyor. Gecikecekseniz bize yazmanız yeterli.'],
+near:['Kliniğe yaklaştınız. Girişte adınızı söylemeniz yeterli.','{isim}, hoş geldiniz. {saat} randevunuz için sizi bekliyoruz.','Erken geldiyseniz bekleme alanımızda dinlenebilirsiniz.'],
+post:['{isim}, geçmiş olsun. Bir sorunuz olursa bu mesaja yanıt yazabilirsiniz.','Bugünkü ziyaretiniz nasıldı? Görüşünüz bizim için değerli.'],
+back:['{isim}, kontrol zamanınız geldi. Size uygun bir saat ayıralım mı?','Son ziyaretinizin üzerinden zaman geçti. Kontrol için bize yazabilirsiniz.']}};
+const rules=b=>Object.fromEntries(Object.keys(R).map(k=>[k,{on:k!='back',v:k=='back'?[b=='k'?45:180]:R[k][5]||[],i:0,e:{}}]));
+function seed(){const t=today(),mk=l=>l.map((a,i)=>({id:'s'+i,d:add(t,a[0]),t:a[1],s:a[2],v:a[3],n:a[4],p:'0555 000 00 '+(10+i),src:a[5]?'web':'app',st:'ok',l:{Nour:'ar',Omar:'ar',Lina:'ar',Rana:'en',Canan:'de',Olga:'ru'}[a[4].split(' ')[0]]||'tr'}));
+return{k:{name:'Lale Kuaför',open:600,close:1200,sound:true,priv:false,staff:['Elif','Murat','Selin'],sv:[['Saç kesimi','قص الشعر',45],['Fön','تصفيف',30],['Boya','صبغ الشعر',120],['Manikür','مانيكير',60]],log:[],xs:[],xv:[],cl:[],r:rules('k'),
+ ap:mk([[0,630,0,0,'Ayşe Demir',1],[0,690,1,2,'Zeynep Kaya',1],[0,840,0,1,'Merve Şahin',1],[0,960,2,3,'Rana Yılmaz',1],[0,1080,0,2,'Deniz Arslan'],[1,630,0,1,'Buse Koç',1],[1,720,1,0,'Leyla Aydın'],[1,780,2,3,'Nour Hassan',1],[1,900,0,2,'Olga Ivanova',1],[2,660,1,2,'Gül Çetin',1]]),
+ old:[['Hande Öztürk',62,6,'0555 000 00 71'],['Sibel Kurt',88,3,'0555 000 00 72'],['Yasmin Ali',51,9,'0555 000 00 73'],['Pınar Güneş',20,4,'0555 000 00 74']]},
+d:{name:'Mavi Diş Kliniği',open:540,close:1080,sound:true,priv:true,staff:['Dr. Kerem','Dr. Aslı'],sv:[['Muayene','فحص',30],['Diş temizliği','تنظيف الأسنان',45],['Dolgu','حشوة',60],['İmplant görüşmesi','استشارة زراعة',30]],log:[],xs:[],xv:[],cl:[0],r:rules('d'),
+ ap:mk([[0,570,0,0,'Ahmet Yıldız',1],[0,660,1,1,'Fatma Acar',1],[0,810,0,2,'Omar Saleh',1],[0,930,1,3,'Canan Er'],[1,540,0,1,'Tolga Bilgin',1],[1,630,1,0,'Sevgi Uslu'],[1,780,0,2,'Lina Haddad',1],[2,600,1,3,'Kaan Tuna',1]]),
+ old:[['Nihat Sezer',195,2,'0555 000 00 81'],['Melis Avcı',230,5,'0555 000 00 82'],['Hasan Kılıç',90,3,'0555 000 00 83']]}}}
+const OF_={ok:1,d1:1,h1:1,near:1,post:1,back:1},KEY='jemzo-randevu-2';let S;
+try{S=JSON.parse(localStorage.getItem(KEY));if(!S){const o=JSON.parse(localStorage.getItem('jemzo-randevu-1'));if(o?.biz){S={biz:seed(),at:o.at,lang:o.lang};for(const b of'kd')for(const k of['ap','staff','open','close','sound'])S.biz[b][k]=o.biz[b][k]}}}catch{}
+S={biz:seed(),at:today(),b:'k',lang:'ar',view:'app',tab:'home',role:-1,day:null,only:null,f:null,bk:{},in:true,look:'light',perm:null,...S};
+if(S.at<today()){const n=Math.round((new Date(today()+'T12:00')-new Date(S.at+'T12:00'))/864e5);for(const b of Object.values(S.biz))for(const a of b.ap)a.d=add(a.d,n);S.at=today();S.day=null;S.bk={};S.f=null}
+for(const b in S.biz)for(const k in OF_){const x=S.biz[b].r[k];if(x.e)continue;const n=(M[b][k]||[]).indexOf(x.m);x.i=Math.max(n,0);x.e=n<0&&x.m?{tr:x.m}:{};delete x.m}
+if(typeof S.bk.done=='object')S.bk={};
+S.push=S.lock=null;let ptm,ltm,aud,splash=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+/* languages: Turkish and Arabic sit in the code, the rest in D (en, de, fr, ru) */
+const LN={tr:'Türkçe',ar:'العربية',en:'English',de:'Deutsch',fr:'Français',ru:'Русский'},LO={tr:'tr',ar:'ar-u-ca-gregory-nu-latn',en:'en-GB',de:'de',fr:'fr',ru:'ru'};
+const D={"Bugün": ["Today", "Heute", "Aujourd’hui", "Сегодня"],
+"Yarın": ["Tomorrow", "Morgen", "Demain", "Завтра"],
+"Randevu yaklaşıyor": ["Appointment coming up", "Termin steht an", "Rendez-vous bientôt", "Скоро запись"],
+"Günaydın, bugünün özeti": ["Good morning, today’s summary", "Guten Morgen, Ihr Tagesüberblick", "Bonjour, le résumé du jour", "Доброе утро, план на сегодня"],
+"Randevu sayısı": ["Appointments", "Termine", "Rendez-vous", "Записей"],
+"Müşteri siteden randevu aldı": ["Customer booked on the site", "Kunde hat online gebucht", "Le client a réservé sur le site", "Клиент записался на сайте"],
+"Hemen ardından": ["Right after", "Direkt danach", "Juste après", "Сразу после этого"],
+"Bir gün önce": ["One day before", "Einen Tag vorher", "La veille", "За день"],
+"Kapıya yaklaşınca": ["Close to the door", "Kurz vor der Tür", "Tout près de l’entrée", "Уже рядом с дверью"],
+"Hemen, sesli": ["Instantly, with sound", "Sofort, mit Ton", "Immédiat, avec son", "Сразу, со звуком"],
+"Hemen": ["Instantly", "Sofort", "Immédiat", "Сразу"],
+"Aynı saatte": ["At the same time", "Zur gleichen Uhrzeit", "À la même heure", "В то же время"],
+"Sizin telefonunuz": ["Your phone", "Ihr Telefon", "Votre téléphone", "Ваш телефон"],
+"Müşterinin telefonu": ["Customer’s phone", "Telefon des Kunden", "Téléphone du client", "Телефон клиента"],
+"Sonraki": ["Next", "Weiter", "Suivant", "Далее"],
+"Bitir": ["Finish", "Fertig", "Terminer", "Готово"],
+"Kapat": ["Close", "Schließen", "Fermer", "Закрыть"],
+"Onaylı": ["Confirmed", "Bestätigt", "Confirmé", "Подтверждено"],
+"Geldi": ["Came", "Erschienen", "Venu", "Пришёл"],
+"Gelmedi": ["No-show", "Nicht da", "Absent", "Не пришёл"],
+"İptal": ["Cancelled", "Storniert", "Annulé", "Отменено"],
+"Siteden": ["From site", "Online", "Du site", "С сайта"],
+"Elle": ["Manual", "Manuell", "Manuel", "Вручную"],
+"# gün kaldı": ["in # days", "in # Tagen", "dans # jours", "через # дн."],
+"1 gün kaldı": ["in 1 day", "in 1 Tag", "dans 1 jour", "через 1 день"],
+"# sa # dk kaldı": ["in # h # min", "in # Std. # Min.", "dans # h # min", "через # ч # мин"],
+"# dk kaldı": ["in # min", "in # Min.", "dans # min", "через # мин"],
+"Sıradaki": ["Next up", "Als Nächstes", "Prochain", "Ближайшая"],
+"Bugün randevu yok.": ["No appointments today.", "Heute keine Termine.", "Aucun rendez-vous aujourd’hui.", "Сегодня записей нет."],
+"Herkes": ["Everyone", "Alle", "Tous", "Все"],
+"randevu ekle": ["add appointment", "Termin hinzufügen", "ajouter un rendez-vous", "добавить запись"],
+"Kapalı": ["Closed", "Gesperrt", "Fermé", "Закрыто"],
+"Size gelen bildirimler": ["Alerts you receive", "Ihre Hinweise", "Vos alertes", "Ваши уведомления"],
+"Yalnızca kendi randevularınız için bildirim alırsınız. Ayarları işletme sahibi yapar.": ["You only get alerts for your own appointments. The owner manages the settings.", "Sie erhalten nur Hinweise zu Ihren eigenen Terminen. Der Inhaber verwaltet die Einstellungen.", "Vous recevez seulement les alertes de vos rendez-vous. Le gérant s’occupe des réglages.", "Вы получаете уведомления только о своих записях. Настройками управляет владелец."],
+"Müşteri yolculuğunu izle": ["Watch the customer journey", "Den Weg des Kunden ansehen", "Voir le parcours client", "Посмотреть путь клиента"],
+"Açık bildirimler sırayla gelir": ["Active alerts play in order", "Aktive Hinweise der Reihe nach", "Les alertes actives défilent", "Включённые уведомления по порядку"],
+"Size gelir": ["Sent to you", "Für Sie", "Pour vous", "Приходят вам"],
+"Müşteriye gider": ["Sent to the customer", "Für den Kunden", "Pour le client", "Приходят клиенту"],
+"İsim veya telefon ara": ["Search name or phone", "Name oder Telefon suchen", "Chercher un nom ou un numéro", "Поиск по имени или телефону"],
+"Ara": ["Search", "Suchen", "Chercher", "Поиск"],
+"Uzun süredir gelmeyenler": ["Not seen for a while", "Lange nicht da gewesen", "Absents depuis longtemps", "Давно не были"],
+"Kontrol zamanı gelenler": ["Due for a check-up", "Kontrolle fällig", "Contrôle à prévoir", "Пора на осмотр"],
+"# gündür gelmedi": ["Last visit # days ago", "Vor # Tagen zuletzt da", "Dernière visite il y a # jours", "Последний визит # дн. назад"],
+"Geri çağır": ["Invite back", "Einladen", "Relancer", "Пригласить"],
+"Tüm müşteriler": ["All customers", "Alle Kunden", "Tous les clients", "Все клиенты"],
+"Sonuç yok.": ["No results.", "Keine Treffer.", "Aucun résultat.", "Ничего не найдено."],
+"Kaldır": ["Remove", "Entfernen", "Retirer", "Удалить"],
+"Siyah tema": ["Black theme", "Schwarzes Design", "Thème noir", "Чёрная тема"],
+"Bildirim sesi": ["Alert sound", "Hinweiston", "Son des alertes", "Звук уведомлений"],
+"Bildirimde ismi gizle": ["Hide name in alerts", "Namen in Hinweisen ausblenden", "Masquer le nom dans les alertes", "Скрывать имя в уведомлениях"],
+"Hizmetler": ["Services", "Leistungen", "Prestations", "Услуги"],
+" dk": [" min", " Min.", " min", " мин"],
+"# dk": ["# min", "# Min.", "# min", "# мин"],
+"Hizmet ekle": ["Add service", "Leistung hinzufügen", "Ajouter une prestation", "Добавить услугу"],
+"Personel": ["Staff", "Mitarbeiter", "Équipe", "Сотрудники"],
+"Hekimler": ["Doctors", "Ärzte", "Médecins", "Врачи"],
+"Yeni kişi": ["New person", "Neue Person", "Nouvelle personne", "Новый сотрудник"],
+"Ekle": ["Add", "Hinzufügen", "Ajouter", "Добавить"],
+"Çalışma saatleri": ["Opening hours", "Öffnungszeiten", "Horaires", "Часы работы"],
+"Açılış": ["Opens", "Öffnet", "Ouverture", "Открытие"],
+"Kapanış": ["Closes", "Schließt", "Fermeture", "Закрытие"],
+"Kapalı günler": ["Closed days", "Ruhetage", "Jours de fermeture", "Выходные дни"],
+"Gizlilik ve destek": ["Privacy and support", "Datenschutz und Hilfe", "Confidentialité et aide", "Конфиденциальность и помощь"],
+"Bildirim izni": ["Notification permission", "Mitteilungen erlauben", "Autorisation des notifications", "Разрешение на уведомления"],
+"Açık": ["On", "An", "Activé", "Вкл."],
+"İzin yok": ["Off", "Aus", "Désactivé", "Выкл."],
+"Gizlilik politikası": ["Privacy policy", "Datenschutzerklärung", "Politique de confidentialité", "Политика конфиденциальности"],
+"KVKK aydınlatma metni": ["KVKK privacy notice", "KVKK-Datenschutzhinweis", "Notice de protection des données KVKK", "Уведомление о данных KVKK"],
+"Kullanım koşulları": ["Terms of use", "Nutzungsbedingungen", "Conditions d’utilisation", "Условия использования"],
+"Bağlantı yok. Son kaydedilen liste gösteriliyor.": ["No connection. Showing the last saved list.", "Keine Verbindung. Zuletzt gespeicherte Liste.", "Pas de connexion. Dernière liste enregistrée.", "Нет сети. Показан последний сохранённый список."],
+"İnternet yok. Bağlanıp tekrar deneyin.": ["No internet. Connect and try again.", "Kein Internet. Verbinden und erneut versuchen.", "Pas d’Internet. Connectez-vous et réessayez.", "Нет интернета. Подключитесь и повторите."],
+"Bildirimler kapalı. iPhone Ayarlar > Bildirimler bölümünden açın.": ["Alerts are off. Turn them on in iPhone Settings > Notifications.", "Hinweise sind aus. In iPhone-Einstellungen > Mitteilungen aktivieren.", "Alertes désactivées. Activez-les dans Réglages > Notifications.", "Уведомления выключены. Включите их: Настройки > Уведомления."],
+"Şifremi unuttum": ["Forgot password", "Passwort vergessen", "Mot de passe oublié", "Забыли пароль"],
+"Destek ve iletişim": ["Support and contact", "Hilfe und Kontakt", "Aide et contact", "Поддержка и контакты"],
+"Verilerimi indir": ["Download my data", "Meine Daten herunterladen", "Télécharger mes données", "Скачать мои данные"],
+"Hakkında": ["About", "Über die App", "À propos", "О приложении"],
+"Çıkış yap": ["Sign out", "Abmelden", "Se déconnecter", "Выйти"],
+"Hesabı ve verileri sil": ["Delete account and data", "Konto und Daten löschen", "Supprimer le compte et les données", "Удалить аккаунт и данные"],
+"Hesabımı sil": ["Delete my account", "Mein Konto löschen", "Supprimer mon compte", "Удалить мой аккаунт"],
+"Topladığımız veriler": ["Data we collect", "Welche Daten wir erheben", "Données collectées", "Какие данные мы собираем"],
+"Neden kullanıyoruz": ["Why we use it", "Wofür wir sie nutzen", "Pourquoi nous les utilisons", "Зачем мы их используем"],
+"Randevuyu oluşturmak, bildirim göndermek ve destek vermek için. Reklam için satmayız, uygulamalar arası takip yapmayız.": ["To create the appointment, send alerts and give support. We do not sell it for ads or track people across apps.", "Um Termine anzulegen, Hinweise zu senden und zu helfen. Wir verkaufen sie nicht für Werbung und verfolgen niemanden über Apps hinweg.", "Pour créer le rendez-vous, envoyer les alertes et aider. Nous ne les vendons pas à la publicité et ne suivons personne entre les applications.", "Чтобы создавать записи, отправлять уведомления и помогать. Мы не продаём данные для рекламы и не отслеживаем людей в других приложениях."],
+"Kimlerle paylaşılır": ["Who receives it", "Wer sie erhält", "Avec qui nous les partageons", "С кем мы делимся"],
+"Sunucu, Apple ve Google bildirim hizmetleri ile WhatsApp. Her biri aynı düzeyde koruma sağlamalıdır.": ["Our server, Apple and Google notification services, and WhatsApp. Each must provide equal protection.", "Server, Mitteilungsdienste von Apple und Google sowie WhatsApp. Alle müssen den gleichen Schutz bieten.", "Le serveur, les services de notification d’Apple et Google, et WhatsApp. Chacun doit offrir la même protection.", "Сервер, службы уведомлений Apple и Google, а также WhatsApp. Все должны обеспечивать такую же защиту."],
+"Konum": ["Location", "Standort", "Localisation", "Местоположение"],
+"Uygulama müşterinin konumunu almaz. Yakınlık hatırlatmasını telefondaki Wallet yapar.": ["The app does not receive the customer’s location. Wallet on their phone handles the nearby reminder.", "Die App erhält keinen Standort des Kunden. Die Erinnerung in der Nähe übernimmt Wallet auf dessen Telefon.", "L’application ne reçoit pas la position du client. Wallet gère le rappel de proximité sur son téléphone.", "Приложение не получает местоположение клиента. Напоминание рядом показывает Wallet на его телефоне."],
+"Saklama ve silme": ["Storage and deletion", "Speicherung und Löschung", "Conservation et suppression", "Хранение и удаление"],
+"Hesap silinince veriler silinir. Süreler avukat onayından sonra yazılacak.": ["Data is deleted with the account. Periods will be added after legal review.", "Mit dem Konto werden die Daten gelöscht. Fristen folgen nach rechtlicher Prüfung.", "Les données sont supprimées avec le compte. Les durées seront ajoutées après avis juridique.", "Данные удаляются вместе с аккаунтом. Сроки добавим после проверки юристом."],
+"İzni geri alma": ["Withdrawing consent", "Einwilligung widerrufen", "Retirer son accord", "Отзыв согласия"],
+"Bildirim ve kampanya izni istenildiği an kapatılabilir.": ["Alert and offer permissions can be switched off at any time.", "Hinweise und Angebote lassen sich jederzeit abschalten.", "Les alertes et les offres peuvent être désactivées à tout moment.", "Уведомления и предложения можно отключить в любой момент."],
+"Veri sorumlusu": ["Data controller", "Verantwortlicher", "Responsable des données", "Ответственный за данные"],
+"Randevu aldığınız işletme": ["The business you book with", "Das Geschäft, bei dem Sie buchen", "L’établissement où vous réservez", "Компания, где вы записаны"],
+"JEMZO veriyi işletme adına işler.": ["JEMZO processes the data on its behalf.", "JEMZO verarbeitet die Daten in dessen Auftrag.", "JEMZO traite les données pour son compte.", "JEMZO обрабатывает данные от её имени."],
+"Amaç ve hukuki sebep": ["Purpose and legal basis", "Zweck und Rechtsgrundlage", "Finalité et base légale", "Цель и правовое основание"],
+"Randevunuzu oluşturmak ve hatırlatmak. Kampanya mesajı için ayrıca izin istenir.": ["To create your appointment and remind you. Offers need separate consent.", "Termin anlegen und daran erinnern. Für Angebote ist eine eigene Einwilligung nötig.", "Créer votre rendez-vous et vous le rappeler. Les offres demandent un accord séparé.", "Создать запись и напомнить о ней. Для рекламных сообщений нужно отдельное согласие."],
+"Aktarım": ["Sharing", "Weitergabe", "Transmission", "Передача"],
+"Yalnızca hizmet için gereken altyapı sağlayıcılarına.": ["Only to providers needed to run the service.", "Nur an Anbieter, die für den Dienst nötig sind.", "Uniquement aux prestataires nécessaires au service.", "Только поставщикам, необходимым для работы сервиса."],
+"Haklarınız": ["Your rights", "Ihre Rechte", "Vos droits", "Ваши права"],
+"Bilgi alma, düzeltme ve silme isteyebilirsiniz: info@jemzo.online": ["You can ask for access, correction or deletion: info@jemzo.online", "Sie können Auskunft, Berichtigung oder Löschung verlangen: info@jemzo.online", "Vous pouvez demander l’accès, la correction ou la suppression : info@jemzo.online", "Вы можете запросить доступ, исправление или удаление: info@jemzo.online"],
+"Hizmet": ["Service", "Leistung", "Prestation", "Услуга"],
+"JEMZO Randevu işletmelere randevu takvimi ve bildirim sağlar. Tıbbi kayıt veya teşhis aracı değildir.": ["JEMZO Randevu gives businesses an appointment calendar and alerts. It is not a medical record or diagnostic tool.", "JEMZO Randevu bietet Geschäften einen Terminkalender und Hinweise. Es ist keine Patientenakte und kein Diagnosewerkzeug.", "JEMZO Randevu fournit un agenda et des alertes aux établissements. Ce n’est ni un dossier médical ni un outil de diagnostic.", "JEMZO Randevu даёт бизнесу календарь записей и уведомления. Это не медицинская карта и не средство диагностики."],
+"Hesap": ["Account", "Konto", "Compte", "Аккаунт"],
+"Her çalışan kendi hesabıyla girer. Şifre paylaşılmaz.": ["Each staff member uses their own account. Passwords are not shared.", "Jeder nutzt sein eigenes Konto. Passwörter werden nicht geteilt.", "Chacun utilise son propre compte. Les mots de passe ne se partagent pas.", "Каждый сотрудник входит в свой аккаунт. Паролями не делятся."],
+"İşletmenin sorumluluğu": ["Business responsibility", "Verantwortung des Geschäfts", "Responsabilité de l’établissement", "Ответственность бизнеса"],
+"Müşteriye gönderilen mesajların içeriği ve gerekli izinler işletmeye aittir.": ["The business is responsible for message content and the required consents.", "Das Geschäft verantwortet Inhalte und nötige Einwilligungen.", "L’établissement répond du contenu des messages et des accords nécessaires.", "За содержание сообщений и нужные согласия отвечает бизнес."],
+"Haklar": ["Rights", "Rechte", "Droits", "Права"],
+"Uygulama, tasarım ve JEMZO adı JEMZO’ya aittir. İşletme verisi işletmenindir.": ["The app, design and JEMZO name belong to JEMZO. Business data belongs to the business.", "App, Design und Name gehören JEMZO. Geschäftsdaten gehören dem Geschäft.", "L’application, le design et le nom appartiennent à JEMZO. Les données restent à l’établissement.", "Приложение, дизайн и название принадлежат JEMZO. Данные бизнеса принадлежат бизнесу."],
+"E-posta": ["Email", "E-Mail", "E-mail", "Почта"],
+"Bildirim gelmiyor mu?": ["No alerts arriving?", "Keine Hinweise?", "Pas d’alertes ?", "Не приходят уведомления?"],
+"Bildirim iznini ve telefonun sessiz modunu kontrol edin.": ["Check notification permission and silent mode.", "Prüfen Sie die Mitteilungen und den Stummmodus.", "Vérifiez l’autorisation et le mode silencieux.", "Проверьте разрешение и беззвучный режим."],
+"Şifre unutuldu": ["Forgot password", "Passwort vergessen", "Mot de passe oublié", "Забыли пароль"],
+"Sürüm": ["Version", "Version", "Version", "Версия"],
+"Açık kaynak lisansları": ["Open source licences", "Open-Source-Lizenzen", "Licences open source", "Лицензии открытого кода"],
+"Gerçek uygulamada kullanılan kütüphaneler burada listelenir.": ["The real app lists its libraries here.", "Die echte App listet hier ihre Bibliotheken auf.", "La vraie application listera ici ses bibliothèques.", "В настоящем приложении здесь будет список библиотек."],
+"Uygulamadan size gelir": ["Sent to you by the app", "Von der App an Sie", "Envoyé par l’application", "Приходит вам из приложения"],
+"Mesafe": ["Distance", "Entfernung", "Distance", "Расстояние"],
+"Ne zaman?": ["When?", "Wann?", "Quand ?", "Когда?"],
+"(birden fazla seçilebilir)": ["(choose more than one)", "(mehrere möglich)", "(plusieurs choix possibles)", "(можно несколько)"],
+"Müşteri randevu kartını Apple veya Google Wallet’a ekler. Uygulama indirmez. Tam anı telefon belirler, Google Wallet’ta metin sabittir.": ["The customer adds the appointment card to Apple or Google Wallet, with no app to install. The phone picks the exact moment, and Google Wallet uses fixed text.", "Der Kunde legt die Terminkarte in Apple oder Google Wallet ab, ganz ohne App. Den Moment bestimmt das Telefon, bei Google Wallet ist der Text fest.", "Le client ajoute la carte à Apple ou Google Wallet, sans application. Le téléphone choisit le moment et Google Wallet impose son texte.", "Клиент добавляет карту записи в Apple или Google Wallet, без приложения. Момент выбирает телефон, а в Google Wallet текст фиксированный."],
+"Önerilen mesajlar": ["Suggested messages", "Vorgeschlagene Nachrichten", "Messages suggérés", "Готовые сообщения"],
+"Kampanya, müşteri izni gerekir": ["Offer, needs customer consent", "Angebot, Einwilligung nötig", "Offre, accord du client requis", "Реклама, нужно согласие клиента"],
+"Mesajı düzenle": ["Edit message", "Nachricht bearbeiten", "Modifier le message", "Изменить сообщение"],
+"otomatik dolar.": ["fill in automatically.", "werden automatisch ausgefüllt.", "se remplissent automatiquement.", "заполняются сами."],
+"Telefonda göster": ["Show on phone", "Auf dem Telefon zeigen", "Voir sur le téléphone", "Показать на телефоне"],
+"Tamam": ["Done", "Fertig", "OK", "Готово"],
+"Elle randevu ekle": ["Add appointment manually", "Termin manuell eintragen", "Ajouter un rendez-vous", "Добавить запись вручную"],
+"Randevuyu değiştir": ["Change appointment", "Termin ändern", "Modifier le rendez-vous", "Изменить запись"],
+"Randevu": ["Appointment", "Termin", "Rendez-vous", "Запись"],
+"Saati kapat": ["Block time", "Zeit sperren", "Bloquer un créneau", "Закрыть время"],
+"Mola veya izin için. Sitede bu saatler görünmez.": ["For breaks or leave. These times are hidden on the site.", "Für Pausen oder Urlaub. Diese Zeiten erscheinen nicht online.", "Pour une pause ou un congé. Ces heures sont masquées sur le site.", "Для перерыва или отпуска. На сайте это время скрыто."],
+"Telefonla veya kapıdan gelen müşteri için.": ["For customers who call or walk in.", "Für Kunden am Telefon oder an der Tür.", "Pour les clients au téléphone ou sur place.", "Для клиентов, которые позвонили или зашли."],
+"Süre": ["Duration", "Dauer", "Durée", "Длительность"],
+"1 saat": ["1 hour", "1 Stunde", "1 heure", "1 час"],
+"# saat": ["# hours", "# Stunden", "# heures", "# ч"],
+"Ad soyad": ["Full name", "Vor- und Nachname", "Nom complet", "Имя и фамилия"],
+"Telefon": ["Phone", "Telefon", "Téléphone", "Телефон"],
+"Hekim": ["Doctor", "Arzt", "Médecin", "Врач"],
+"Gün": ["Day", "Tag", "Jour", "День"],
+"Boş saatler": ["Free times", "Freie Zeiten", "Créneaux libres", "Свободное время"],
+"Bu gün boş saat yok.": ["No free times this day.", "An diesem Tag ist nichts frei.", "Aucun créneau libre ce jour.", "В этот день нет свободного времени."],
+"Kaydet": ["Save", "Speichern", "Enregistrer", "Сохранить"],
+"Vazgeç": ["Cancel", "Abbrechen", "Annuler", "Отмена"],
+"Kapalı saat": ["Blocked time", "Gesperrte Zeit", "Créneau bloqué", "Закрытое время"],
+"Yeniden aç": ["Open again", "Wieder freigeben", "Rouvrir", "Открыть снова"],
+"Zaman": ["Time", "Zeit", "Horaire", "Время"],
+"Kaynak": ["Source", "Quelle", "Origine", "Источник"],
+"Web sitesi": ["Website", "Website", "Site web", "Сайт"],
+"Elle eklendi": ["Added manually", "Manuell eingetragen", "Ajout manuel", "Добавлено вручную"],
+"Durum": ["Status", "Status", "Statut", "Статус"],
+"Değiştir": ["Change", "Ändern", "Modifier", "Изменить"],
+"WhatsApp mesajı": ["WhatsApp message", "WhatsApp-Nachricht", "Message WhatsApp", "Сообщение WhatsApp"],
+"Gerçek uygulamada mesaj doğrudan WhatsApp’ta açılır.": ["In the real app the message opens directly in WhatsApp.", "In der echten App öffnet sich die Nachricht direkt in WhatsApp.", "Dans la vraie application, le message s’ouvre dans WhatsApp.", "В настоящем приложении сообщение откроется сразу в WhatsApp."],
+"Kopyalandı": ["Copied", "Kopiert", "Copié", "Скопировано"],
+"Kopyala": ["Copy", "Kopieren", "Copier", "Копировать"],
+"Taslak, avukat onayı gerekir": ["Draft, needs legal review", "Entwurf, rechtliche Prüfung nötig", "Brouillon, avis juridique requis", "Черновик, нужна проверка юриста"],
+"Randevuyu kaçırmayın": ["Never miss an appointment", "Keinen Termin verpassen", "Ne manquez aucun rendez-vous", "Не пропустите ни одной записи"],
+"Yeni randevu ve hatırlatmalar için bildirim izni isteriz. İzin vermeseniz de uygulama çalışır, istediğinizde kapatırsınız.": ["We ask permission to alert you about new bookings and reminders. The app works without it, and you can turn it off any time.", "Wir bitten um Erlaubnis für neue Buchungen und Erinnerungen. Die App läuft auch ohne, und Sie können es jederzeit abschalten.", "Nous demandons l’autorisation pour les réservations et les rappels. L’application marche aussi sans, et vous pouvez la retirer à tout moment.", "Мы просим разрешение на уведомления о новых записях и напоминания. Приложение работает и без него, отключить можно в любой момент."],
+"Bildirimleri aç": ["Turn on alerts", "Hinweise einschalten", "Activer les alertes", "Включить уведомления"],
+"Şimdi değil": ["Not now", "Jetzt nicht", "Pas maintenant", "Не сейчас"],
+"Yeni hizmet": ["New service", "Neue Leistung", "Nouvelle prestation", "Новая услуга"],
+"Hizmeti düzenle": ["Edit service", "Leistung bearbeiten", "Modifier la prestation", "Изменить услугу"],
+"Hizmet adı": ["Service name", "Name der Leistung", "Nom de la prestation", "Название услуги"],
+"Verilerim": ["My data", "Meine Daten", "Mes données", "Мои данные"],
+"Gerçek uygulamada dosya olarak iner. Burada kopyalayabilirsiniz.": ["The real app downloads a file. Here you can copy it.", "Die echte App lädt eine Datei. Hier können Sie kopieren.", "La vraie application télécharge un fichier. Ici, vous pouvez copier.", "Настоящее приложение скачает файл. Здесь можно скопировать."],
+"Son bildirimler": ["Recent alerts", "Letzte Hinweise", "Alertes récentes", "Последние уведомления"],
+"Size": ["To you", "An Sie", "À vous", "Вам"],
+"Müşteriye": ["To customer", "An Kunden", "Au client", "Клиенту"],
+"Henüz bildirim yok. Müşteri sitesinden randevu alın.": ["No alerts yet. Book from the customer site.", "Noch keine Hinweise. Buchen Sie auf der Kundenseite.", "Aucune alerte. Réservez depuis le site client.", "Уведомлений пока нет. Запишитесь через сайт клиента."],
+"Hesap silinsin mi?": ["Delete the account?", "Konto löschen?", "Supprimer le compte ?", "Удалить аккаунт?"],
+"Tüm randevular ve müşteriler silinir. Bu demoda örnek veriler geri yüklenir.": ["All appointments and customers are deleted. This demo then restores the sample data.", "Alle Termine und Kunden werden gelöscht. Die Demo lädt danach wieder Beispieldaten.", "Tous les rendez-vous et clients sont supprimés. La démo recharge ensuite les exemples.", "Все записи и клиенты будут удалены. В демо затем вернутся примеры."],
+"Evet, sil": ["Yes, delete", "Ja, löschen", "Oui, supprimer", "Да, удалить"],
+"İşletme sahibi": ["Owner", "Inhaber", "Gérant", "Владелец"],
+"Randevunuz alındı": ["You’re booked", "Ihr Termin steht", "C’est réservé", "Вы записаны"],
+"Karta eklendi": ["Card added", "Karte hinzugefügt", "Carte ajoutée", "Карта добавлена"],
+"Wallet’a ekle": ["Add to Wallet", "Zu Wallet hinzufügen", "Ajouter à Wallet", "Добавить в Wallet"],
+"Kartı ekleyen müşteri, işletmeye yaklaşınca kilit ekranında hatırlatma görebilir. Uygulama gerekmez.": ["With this card, a reminder can appear on the lock screen when you are nearby. No app needed.", "Mit dieser Karte kann in der Nähe eine Erinnerung auf dem Sperrbildschirm erscheinen. Ganz ohne App.", "Avec cette carte, un rappel peut s’afficher sur l’écran verrouillé à proximité. Sans application.", "С этой картой рядом с нами на экране блокировки может появиться напоминание. Приложение не нужно."],
+"Yeni randevu al": ["Book another", "Weiteren Termin buchen", "Réserver à nouveau", "Записаться ещё раз"],
+"İşletmenin kendi sitesi. Müşteri buradan randevu alır. İşletme ve isimler örnektir.": ["The business’s own site, where customers book. Business and names are examples.", "Die eigene Seite des Geschäfts, hier buchen Kunden. Geschäft und Namen sind Beispiele.", "Le site de l’établissement, où les clients réservent. L’établissement et les noms sont des exemples.", "Собственный сайт компании, здесь записываются клиенты. Компания и имена вымышлены."],
+"Kimden?": ["With whom?", "Bei wem?", "Avec qui ?", "К кому?"],
+"Fark etmez": ["No preference", "Egal", "Peu importe", "Не важно"],
+"Saat": ["Time", "Uhrzeit", "Heure", "Время"],
+"Bu gün dolu, başka gün seçin.": ["Fully booked, choose another day.", "Ausgebucht, bitte anderen Tag wählen.", "Complet, choisissez un autre jour.", "Всё занято, выберите другой день."],
+"KVKK aydınlatma metnini okudum.": ["I have read the KVKK privacy notice.", "Ich habe den KVKK-Datenschutzhinweis gelesen.", "J’ai lu la notice de protection des données KVKK.", "Я прочитал(а) уведомление о данных KVKK."],
+"Metni göster": ["Show text", "Text anzeigen", "Afficher le texte", "Показать текст"],
+"Kampanya mesajları almak istiyorum (isteğe bağlı).": ["I want to receive offers (optional).", "Ich möchte Angebote erhalten (freiwillig).", "Je souhaite recevoir des offres (facultatif).", "Хочу получать предложения (по желанию)."],
+"Randevu al": ["Book appointment", "Termin buchen", "Réserver", "Записаться"],
+"Uygulama": ["App", "App", "Appli", "Приложение"],
+"Müşteri sitesi": ["Customer site", "Kundenseite", "Site client", "Сайт"],
+"Kuaför": ["Salon", "Salon", "Salon", "Салон"],
+"Diş kliniği": ["Dental clinic", "Zahnarztpraxis", "Cabinet dentaire", "Стоматология"],
+"Ad soyad yazın.": ["Enter your full name.", "Bitte Namen eingeben.", "Saisissez le nom.", "Введите имя и фамилию."],
+"Geçerli bir telefon yazın.": ["Enter a valid phone number.", "Bitte gültige Telefonnummer eingeben.", "Saisissez un numéro valide.", "Введите верный номер телефона."],
+"Bir saat seçin.": ["Choose a time.", "Bitte Uhrzeit wählen.", "Choisissez une heure.", "Выберите время."],
+"Tarih;Saat;Müşteri;Telefon;Hizmet;Personel;Durum": ["Date;Time;Customer;Phone;Service;Staff;Status", "Datum;Uhrzeit;Kunde;Telefon;Leistung;Mitarbeiter;Status", "Date;Heure;Client;Téléphone;Prestation;Équipe;Statut", "Дата;Время;Клиент;Телефон;Услуга;Сотрудник;Статус"],
+"Hizmet adını yazın.": ["Enter the service name.", "Bitte Namen der Leistung eingeben.", "Saisissez le nom de la prestation.", "Введите название услуги."],
+"yaklaşan randevu var, önce taşıyın": ["upcoming appointments, move them first", "anstehende Termine, bitte zuerst verschieben", "rendez-vous à venir, déplacez-les d’abord", "предстоящих записей, сначала перенесите их"],
+"Bu saat doldu, yeni saat seçin.": ["That time is taken, choose another.", "Diese Zeit ist vergeben, bitte neu wählen.", "Ce créneau est pris, choisissez-en un autre.", "Это время занято, выберите другое."],
+"Lütfen KVKK kutusunu işaretleyin.": ["Please tick the privacy notice box.", "Bitte das Feld zum Datenschutz ankreuzen.", "Cochez la case de protection des données.", "Отметьте поле о защите данных."],
+"Takvim": ["Calendar", "Kalender", "Agenda", "Календарь"],
+"Bildirimler": ["Alerts", "Hinweise", "Alertes", "Уведомления"],
+"Müşteriler": ["Clients", "Kunden", "Clients", "Клиенты"],
+"Ayarlar": ["Settings", "Optionen", "Réglages", "Настройки"],
+"Dil": ["Language", "Sprache", "Langue", "Язык"],
+"Telefonun dili": ["Phone language", "Telefonsprache", "Langue du téléphone", "Язык телефона"],
+"Uygulama telefonun diliyle açılır. Müşteri kendi dilini görür, mesajı da o dilde alır.": ["The app opens in the phone’s language. Customers see their own language and get messages in it.", "Die App startet in der Telefonsprache. Kunden sehen ihre eigene Sprache und erhalten Nachrichten darin.", "L’application s’ouvre dans la langue du téléphone. Le client voit sa langue et reçoit ses messages dans celle-ci.", "Приложение открывается на языке телефона. Клиент видит свой язык и получает сообщения на нём."],
+"Müşterinin dili": ["Customer’s language", "Sprache des Kunden", "Langue du client", "Язык клиента"],
+"Mesaj dili": ["Message language", "Sprache der Nachricht", "Langue du message", "Язык сообщения"],
+"Her müşteri mesajı kendi dilinde alır.": ["Each customer gets the message in their own language.", "Jeder Kunde erhält die Nachricht in seiner Sprache.", "Chaque client reçoit le message dans sa langue.", "Каждый клиент получает сообщение на своём языке."],
+"Siteden yeni randevu": ["New booking from site", "Neue Online-Buchung", "Nouvelle réservation du site", "Новая запись с сайта"],
+"İptal veya değişiklik": ["Cancelled or changed", "Storniert oder geändert", "Annulation ou modification", "Отмена или изменение"],
+"Randevu yaklaşınca": ["Before an appointment", "Vor dem Termin", "Avant le rendez-vous", "Перед записью"],
+"Sabah günün özeti": ["Morning summary", "Überblick am Morgen", "Résumé du matin", "Утренний план"],
+"Randevu onayı": ["Booking confirmation", "Terminbestätigung", "Confirmation", "Подтверждение записи"],
+"Randevudan az önce": ["Shortly before", "Kurz vorher", "Peu avant", "Незадолго до записи"],
+"Müşteri yakındayken": ["When customer is nearby", "Wenn der Kunde in der Nähe ist", "Quand le client est proche", "Когда клиент рядом"],
+"Ziyaretten sonra": ["After the visit", "Nach dem Besuch", "Après la visite", "После визита"],
+"Uzun süre gelmeyince": ["After a long absence", "Nach langer Pause", "Après une longue absence", "После долгого перерыва"],
+"# m": ["# m", "# m", "# m", "# м"],
+"# km": ["# km", "# km", "# km", "# км"],
+"# saat sonra": ["# hours later", "# Stunden später", "# heures après", "через # ч"],
+"1 gün sonra": ["1 day later", "1 Tag später", "1 jour après", "через 1 день"],
+"# gün": ["# days", "# Tage", "# jours", "# дн."],
+"# ay": ["# months", "# Monate", "# mois", "# мес."],
+"1 yıl": ["1 year", "1 Jahr", "1 an", "1 год"],
+"#:#": ["#:#", "#:#", "#:#", "#:#"],
+"Saç kesimi": ["Haircut", "Haarschnitt", "Coupe", "Стрижка"],
+"Fön": ["Blow-dry", "Föhnen", "Brushing", "Укладка"],
+"Boya": ["Colour", "Färben", "Coloration", "Окрашивание"],
+"Manikür": ["Manicure", "Maniküre", "Manucure", "Маникюр"],
+"Muayene": ["Check-up", "Untersuchung", "Consultation", "Осмотр"],
+"Diş temizliği": ["Teeth cleaning", "Zahnreinigung", "Détartrage", "Чистка зубов"],
+"Dolgu": ["Filling", "Füllung", "Plombage", "Пломба"],
+"İmplant görüşmesi": ["Implant consultation", "Implantatberatung", "Consultation implant", "Консультация по имплантации"],
+" ve ": [" and ", " und ", " et ", " и "],
+", ": [", ", ", ", ", ", ", "],
+"İşletmenizi seçin": ["Choose your business", "Wählen Sie Ihren Betrieb", "Choisissez votre activité", "Выберите тип бизнеса"],
+"Kuaför ve güzellik salonu": ["Hair and beauty salon", "Friseur- und Beautysalon", "Salon de coiffure et beauté", "Салон красоты"],
+"Ekip, takvim, hatırlatmalar": ["Team, calendar, reminders", "Team, Kalender, Erinnerungen", "Équipe, agenda, rappels", "Команда, календарь, напоминания"],
+"Hekimler, randevular, hatırlatmalar": ["Doctors, appointments, reminders", "Ärzte, Termine, Erinnerungen", "Praticiens, rendez-vous, rappels", "Врачи, приёмы, напоминания"],
+"Giriş yap": ["Sign in", "Anmelden", "Se connecter", "Войти"],
+"Kullanıcı adı": ["Username", "Benutzername", "Nom d’utilisateur", "Имя пользователя"],
+"Şifre": ["Password", "Passwort", "Mot de passe", "Пароль"],
+"Göster": ["Show", "Anzeigen", "Afficher", "Показать"],
+"Gizle": ["Hide", "Verbergen", "Masquer", "Скрыть"],
+"Geri": ["Back", "Zurück", "Retour", "Назад"],
+"Hesabınız yok mu?": ["No account?", "Noch kein Konto?", "Pas de compte ?", "Нет аккаунта?"],
+"Bize yazın": ["Contact us", "Schreiben Sie uns", "Contactez-nous", "Напишите нам"],
+"Hesapları JEMZO açar. İşletme adınızı ve şehrinizi bize yazın.": ["Accounts are created by JEMZO. Send us your business name and city.", "Konten werden von JEMZO erstellt. Senden Sie uns Name und Stadt Ihres Betriebs.", "Les comptes sont créés par JEMZO. Envoyez-nous le nom et la ville de votre établissement.", "Аккаунты создаёт JEMZO. Напишите нам название и город вашего бизнеса."],
+"E-postayı kopyala": ["Copy email", "E-Mail kopieren", "Copier l’e-mail", "Скопировать почту"],
+"Demo hesapları": ["Demo accounts", "Demokonten", "Comptes démo", "Демоаккаунты"],
+"Kullanıcı adı veya şifre yanlış.": ["Wrong username or password.", "Benutzername oder Passwort ist falsch.", "Nom d’utilisateur ou mot de passe incorrect.", "Неверное имя пользователя или пароль."],
+"Face ID ile giriş": ["Sign in with Face ID", "Mit Face ID anmelden", "Connexion avec Face ID", "Вход по Face ID"],
+"Yüzünüz tanınıyor…": ["Recognising your face…", "Gesicht wird erkannt…", "Reconnaissance du visage…", "Распознаём лицо…"],
+"info@jemzo.online adresine yazın, yeni şifre verelim.": ["Write to info@jemzo.online and we will set a new password.", "Schreiben Sie an info@jemzo.online, wir setzen ein neues Passwort.", "Écrivez à info@jemzo.online, nous définirons un nouveau mot de passe.", "Напишите на info@jemzo.online, и мы выдадим новый пароль."],
+"İşletme hesabı: kullanıcı adı, işletme adı ve iletişim bilgisi. Müşteri: ad, telefon, dil, randevu saati, hizmet ve personel. Kamera ve fotoğraflara erişilmez. Face ID telefonunuzda kalır.": ["Business account: username, business name and contact details. Customer: name, phone, language, appointment time, service and staff. The app does not access your camera or photos. Face ID stays on your phone.", "Geschäftskonto: Benutzername, Name des Betriebs und Kontaktdaten. Kunde: Name, Telefon, Sprache, Terminzeit, Leistung und Mitarbeiter. Die App greift nicht auf Kamera oder Fotos zu. Face ID bleibt auf Ihrem Telefon.", "Compte professionnel : nom d’utilisateur, nom de l’établissement et coordonnées. Client : nom, téléphone, langue, heure du rendez-vous, prestation et employé. L’application n’accède ni à l’appareil photo ni aux photos. Face ID reste sur votre téléphone.", "Аккаунт бизнеса: имя пользователя, название и контакты. Клиент: имя, телефон, язык, время записи, услуга и сотрудник. Приложение не получает доступ к камере и фото. Данные Face ID остаются на телефоне."]};
+const ML={"ar": ["مرحباً {isim}، تم حجز موعدك: {gün} الساعة {saat} مع {personel}. نسعد بزيارتك!",
+"{salon}: تم تأكيد موعدك {gün} الساعة {saat}. لتغيير الموعد يرجى الرد على هذه الرسالة.",
+"{isim}، نذكّرك بموعدك غداً الساعة {saat}. هل الموعد مناسب؟ 1: نعم، 2: تغيير الموعد",
+"موعدك مع {personel} غداً الساعة {saat}. نسعد بزيارتك.",
+"{isim}، اقترب موعدك: الساعة {saat}. نحن بانتظارك.",
+"اقترب موعدك الساعة {saat}. في حال التأخر تكفينا رسالة منك.",
+"{isim}، الصالون على بُعد خطوات. نحن بانتظارك في موعدك الساعة {saat}.",
+"الوصول المبكر أهلاً وسهلاً به، والقهوة علينا.",
+"الصالون قريب منك الآن! ما رأيك بإضافة عناية بالشعر اليوم؟",
+"{isim}، شكراً لزيارتك اليوم. يسعدنا تقييمك القصير على Google.",
+"كيف وجدت الإطلالة الجديدة؟ لأي سؤال نحن هنا.",
+"{isim}، اشتقنا لزيارتك. هل نحجز لك موعداً مناسباً هذا الأسبوع؟",
+"ربما حان وقت العناية بشعرك. للحجز يكفي الرد على هذه الرسالة.",
+"مرحباً {isim}، تم حجز موعدك: {gün} الساعة {saat} مع {personel}.",
+"{salon}: تم تأكيد موعدك {gün} الساعة {saat}. لتغيير الموعد يرجى الرد على هذه الرسالة.",
+"{isim}، نذكّرك بموعدك غداً الساعة {saat}. هل الموعد مناسب؟ 1: نعم، 2: تغيير الموعد",
+"يرجى إحضار الهوية إلى موعدك غداً الساعة {saat}.",
+"{isim}، موعدك الساعة {saat}. يرجى الحضور قبل الموعد بعشر دقائق.",
+"اقترب موعدك الساعة {saat}. في حال التأخر تكفينا رسالة منك.",
+"العيادة على بُعد خطوات. يكفي ذكر الاسم عند المدخل.",
+"أهلاً وسهلاً {isim}. نحن بانتظارك في موعدك الساعة {saat}.",
+"عند الوصول المبكر، صالة الانتظار بخدمتك.",
+"{isim}، نتمنى لك السلامة. لأي سؤال يكفي الرد على هذه الرسالة.",
+"كيف كانت زيارتك اليوم؟ رأيك يهمنا.",
+"{isim}، حان وقت الفحص الدوري. هل نحجز لك موعداً مناسباً؟",
+"مضى وقت على زيارتك الأخيرة. لحجز موعد الفحص يكفي الرد على هذه الرسالة."], "en": ["Hello {isim}, you’re booked: {gün} {saat} with {personel}. See you soon!",
+"{salon}: your appointment on {gün} at {saat} is confirmed. Reply to this message to change it.",
+"{isim}, you have an appointment tomorrow at {saat}. Are you coming? 1: Yes, 2: I want to change it",
+"{personel} is expecting you tomorrow at {saat}.",
+"{isim}, almost time: {saat}. We look forward to seeing you.",
+"Your {saat} appointment is coming up. If you’re running late, just write to us.",
+"{isim}, you’re very close to the salon. We’re ready for your {saat} appointment.",
+"If you’re early, come on in. Coffee is on us.",
+"You’re nearby! Would you like to add a hair treatment today?",
+"{isim}, thank you for visiting us today. If you were happy, would you leave us a short Google review?",
+"How is the new hair? If you have any questions, we’re here.",
+"{isim}, we’ve missed you. Shall we find you a time this week?",
+"Your hair may be due for some care. Reply to book.",
+"Hello {isim}, you’re booked: {gün} {saat} with {personel}.",
+"{salon}: your appointment on {gün} at {saat} is confirmed. Reply to this message to change it.",
+"{isim}, you have an appointment tomorrow at {saat}. Are you coming? 1: Yes, 2: I want to change it",
+"Please remember to bring your ID to your appointment tomorrow at {saat}.",
+"{isim}, your appointment is at {saat}. Please arrive 10 minutes early.",
+"Your {saat} appointment is coming up. If you’re running late, just write to us.",
+"You’re close to the clinic. Just give your name at the entrance.",
+"Welcome, {isim}. We’re ready for your {saat} appointment.",
+"If you’re early, please relax in our waiting area.",
+"{isim}, we wish you well. If you have a question, reply to this message.",
+"How was your visit today? Your opinion matters to us.",
+"{isim}, it’s time for your check-up. Shall we find you a suitable time?",
+"It has been a while since your last visit. Write to us for a check-up."], "de": ["Hallo {isim}, Ihr Termin steht: {gün} {saat} bei {personel}. Bis bald!",
+"{salon}: Ihr Termin am {gün} um {saat} ist bestätigt. Zum Ändern einfach antworten.",
+"{isim}, Sie haben morgen um {saat} einen Termin. Kommen Sie? 1: Ja, 2: Ich möchte ändern",
+"{personel} erwartet Sie morgen um {saat}.",
+"{isim}, gleich ist es so weit: {saat}. Wir freuen uns auf Sie.",
+"Ihr Termin um {saat} steht an. Falls Sie sich verspäten, schreiben Sie uns kurz.",
+"{isim}, Sie sind ganz in der Nähe. Wir erwarten Sie zu Ihrem Termin um {saat}.",
+"Sie sind früh dran? Kommen Sie herein, der Kaffee geht auf uns.",
+"Sie sind in der Nähe! Möchten Sie heute eine Haarpflege dazu?",
+"{isim}, danke für Ihren Besuch. Wenn Sie zufrieden waren, freuen wir uns über eine kurze Google-Bewertung.",
+"Wie gefällt Ihnen die neue Frisur? Bei Fragen sind wir da.",
+"{isim}, wir haben Sie vermisst. Sollen wir diese Woche einen Termin finden?",
+"Vielleicht braucht Ihr Haar wieder Pflege. Antworten Sie für einen Termin.",
+"Hallo {isim}, Ihr Termin steht: {gün} {saat} bei {personel}.",
+"{salon}: Ihr Termin am {gün} um {saat} ist bestätigt. Zum Ändern einfach antworten.",
+"{isim}, Sie haben morgen um {saat} einen Termin. Kommen Sie? 1: Ja, 2: Ich möchte ändern",
+"Bitte bringen Sie morgen um {saat} Ihren Ausweis mit.",
+"{isim}, Ihr Termin ist um {saat}. Bitte kommen Sie 10 Minuten früher.",
+"Ihr Termin um {saat} steht an. Falls Sie sich verspäten, schreiben Sie uns kurz.",
+"Sie sind gleich da. Nennen Sie am Eingang einfach Ihren Namen.",
+"Willkommen, {isim}. Wir erwarten Sie zu Ihrem Termin um {saat}.",
+"Sie sind früh dran? Machen Sie es sich im Wartebereich bequem.",
+"{isim}, alles Gute. Bei Fragen antworten Sie einfach auf diese Nachricht.",
+"Wie war Ihr Besuch heute? Ihre Meinung ist uns wichtig.",
+"{isim}, Ihre Kontrolle steht an. Sollen wir einen passenden Termin finden?",
+"Ihr letzter Besuch ist eine Weile her. Schreiben Sie uns für eine Kontrolle."], "fr": ["Bonjour {isim}, c’est réservé : {gün} à {saat} avec {personel}. À bientôt !",
+"{salon} : votre rendez-vous du {gün} à {saat} est confirmé. Répondez à ce message pour le modifier.",
+"{isim}, vous avez rendez-vous demain à {saat}. Vous venez ? 1 : Oui, 2 : Je veux modifier",
+"{personel} vous attend demain à {saat}.",
+"{isim}, c’est bientôt l’heure : {saat}. Nous vous attendons.",
+"Votre rendez-vous de {saat} approche. En cas de retard, écrivez-nous.",
+"{isim}, vous êtes tout près du salon. Nous vous attendons à {saat}.",
+"En avance ? Entrez, le café est offert.",
+"Vous êtes tout près ! Envie d’ajouter un soin des cheveux aujourd’hui ?",
+"{isim}, merci de votre visite. Si elle vous a plu, laissez-nous un court avis sur Google.",
+"Et cette nouvelle coiffure ? Une question ? Nous sommes là.",
+"{isim}, vous nous avez manqué. On vous trouve un créneau cette semaine ?",
+"Vos cheveux ont peut-être besoin d’un soin. Répondez pour réserver.",
+"Bonjour {isim}, c’est réservé : {gün} à {saat} avec {personel}.",
+"{salon} : votre rendez-vous du {gün} à {saat} est confirmé. Répondez à ce message pour le modifier.",
+"{isim}, vous avez rendez-vous demain à {saat}. Vous venez ? 1 : Oui, 2 : Je veux modifier",
+"Pensez à apporter votre pièce d’identité demain à {saat}.",
+"{isim}, votre rendez-vous est à {saat}. Merci d’arriver 10 minutes en avance.",
+"Votre rendez-vous de {saat} approche. En cas de retard, écrivez-nous.",
+"Vous êtes tout près de la clinique. Donnez simplement votre nom à l’entrée.",
+"Bienvenue {isim}. Nous vous attendons à {saat}.",
+"En avance ? Installez-vous dans notre salle d’attente.",
+"{isim}, prenez soin de vous. Une question ? Répondez à ce message.",
+"Comment s’est passée votre visite ? Votre avis compte.",
+"{isim}, c’est le moment de votre contrôle. On vous trouve un créneau ?",
+"Votre dernière visite date un peu. Écrivez-nous pour un contrôle."], "ru": ["Здравствуйте, {isim}! Вы записаны: {gün}, {saat}, специалист {personel}. До встречи!",
+"{salon}: ваша запись подтверждена: {gün}, {saat}. Чтобы изменить её, ответьте на это сообщение.",
+"{isim}, напоминаем: завтра в {saat} у вас запись. Вы придёте? 1: Да, 2: Хочу изменить",
+"Завтра в {saat} вас ждёт {personel}.",
+"{isim}, скоро ваше время: {saat}. Мы вас ждём.",
+"Ваша запись на {saat} уже скоро. Если опаздываете, просто напишите нам.",
+"{isim}, вы совсем рядом с салоном. Ждём вас в {saat}.",
+"Пришли раньше? Заходите, кофе за наш счёт.",
+"Вы рядом! Хотите добавить сегодня уход для волос?",
+"{isim}, спасибо за визит. Если вам понравилось, оставьте, пожалуйста, короткий отзыв в Google.",
+"Как вам новая причёска? Если есть вопросы, мы на связи.",
+"{isim}, мы по вам соскучились. Подобрать время на этой неделе?",
+"Возможно, волосам пора подарить уход. Ответьте, чтобы записаться.",
+"Здравствуйте, {isim}! Вы записаны: {gün}, {saat}, врач {personel}.",
+"{salon}: ваша запись подтверждена: {gün}, {saat}. Чтобы изменить её, ответьте на это сообщение.",
+"{isim}, напоминаем: завтра в {saat} у вас запись. Вы придёте? 1: Да, 2: Хочу изменить",
+"Пожалуйста, возьмите с собой документ на приём завтра в {saat}.",
+"{isim}, ваш приём в {saat}. Пожалуйста, приходите на 10 минут раньше.",
+"Ваша запись на {saat} уже скоро. Если опаздываете, просто напишите нам.",
+"Вы рядом с клиникой. На входе просто назовите своё имя.",
+"Добро пожаловать, {isim}. Ждём вас в {saat}.",
+"Пришли раньше? Отдохните в зоне ожидания.",
+"{isim}, будьте здоровы. Если есть вопросы, ответьте на это сообщение.",
+"Как прошёл ваш визит? Нам важно ваше мнение.",
+"{isim}, пора на плановый осмотр. Подобрать удобное время?",
+"С вашего последнего визита прошло время. Напишите нам, чтобы записаться на осмотр."]};
+const arN=(n,o,t,f,m)=>n==1?o:n==2?t:n%100>2&&n%100<11?n+' '+f:n+' '+m,aD=n=>arN(n,'يوم','يومين','أيام','يوماً'),aH=n=>arN(n,'ساعة','ساعتين','ساعات','ساعة'),aM=n=>arN(n,'دقيقة','دقيقتين','دقائق','دقيقة');
+/* isolate Latin names and times inside Arabic sentences; accept Arabic digits; accent-free search */
+const iso8=(x,l=lc)=>l=='ar'?'\u2068'+x+'\u2069':x,ND=s=>(s||'').replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt()&15),NS=s=>ND(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0655]/g,'').replace(/ı/g,'i').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const phone=()=>{for(const l of navigator.languages||[navigator.language]){const c=(l||'').slice(0,2).toLowerCase();if(LN[c])return c}return'en'};
+const appL=()=>S.lp&&S.lp!='auto'?S.lp:phone(),siteL=()=>S.sp&&S.sp!='auto'?S.sp:phone(),dirOf=l=>l=='ar'?'rtl':'ltr';let lc=appL();
+const L=(t,a)=>{if(lc=='ar')return a;if(lc=='tr')return t;const i=lc=='en'?0:{de:1,fr:2,ru:3}[lc];if(D[t])return D[t][i];const n=t.match(/\d+/g)||[],k=D[t.replace(/\d+/g,'#')];if(!k){(window.missing??=new Set).add(t);return t}let j=0;return k[i].replace(/#/g,()=>n[j++])};
+const langSel=(id,v)=>`<select id="${id}" data-c="${id}" aria-label="${L('Dil','اللغة')}"><option value="auto">${({ar:'تلقائي',tr:'Otomatik',ru:'Авто'})[lc]||'Auto'} (${phone().toUpperCase()})</option>${Object.entries(LN).map(([k,n])=>`<option value="${k}" ${k==v?'selected':''}>${n}</option>`).join('')}</select>`;
+const B=()=>S.biz[S.b],C=()=>L(', ','، '),svn=v=>L(...B().sv[v]);
+const fmt=(d,o,l)=>new Intl.DateTimeFormat(l||LO[lc],o).format(new Date(d+'T12:00'));
+const dn=d=>d==today()?L('Bugün','اليوم'):d==add(today(),1)?L('Yarın','غداً'):fmt(d,{weekday:'short',day:'numeric',month:'short'});
+const act=a=>a.st!='x',live=a=>act(a)&&!a.blk,dur=a=>a.dur||B().sv[a.v][2],sf=()=>B().staff.map((x,i)=>[i,x]).filter(([i])=>!B().xs.includes(i)),svs=()=>B().sv.map((x,i)=>i).filter(i=>!B().xv.includes(i)),wd=d=>new Date(d+'T12:00').getDay(),mine=a=>S.role<0||a.s==S.role,opt=k=>k=='back'?BK[S.b]:R[k][4];
+const sorted=()=>B().ap.filter(a=>!a.blk&&mine(a)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.t-b.t);
+const nextA=()=>sorted().find(a=>a.st=='ok'&&(a.d>today()||a.d==today()&&a.t>now()))||sorted()[0];
+const fill=(m,a,l='tr')=>m.replace(/\*$/,'').replace(/\{(isim|saat|gün|personel|salon)\}/g,(_,k)=>iso8(({isim:a.n.split(' ')[0],saat:hm(a.t),gün:fmt(a.d,{day:'numeric',month:'long',weekday:'long'},LO[l]),personel:B().staff[a.s],salon:B().name})[k],l));
+const OF={ok:0,d1:2,h1:4,near:6,post:9,back:11},stock=(k,i,l)=>l=='tr'?M[S.b][k][i].replace(/\*$/,''):ML[l][(S.b=='d'?13:0)+OF[k]+i];
+const mt=(k,l)=>B().r[k].e?.[l]??stock(k,B().r[k].i||0,l);
+function free(s,d,v,skip,len){const b=B(),m=len||b.sv[v][2],r=[];if(b.cl.includes(wd(d)))return r;for(let t=b.open;t+m<=b.close;t+=15){if(d<today()||d==today()&&t<=now())continue;if(!b.ap.some(a=>a.id!=skip&&act(a)&&a.s==s&&a.d==d&&t<a.t+dur(a)&&a.t<t+m))r.push(t)}return r}
+function chime(){if(!B().sound)return;try{aud??=new AudioContext;aud.resume();[[784,0],[1047,.14],[1568,.28]].forEach(([h,t])=>{const o=aud.createOscillator(),g=aud.createGain(),z=aud.currentTime+t;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(0,z);g.gain.linearRampToValueAtTime(.2,z+.02);g.gain.exponentialRampToValueAtTime(.001,z+.6);o.connect(g).connect(aud.destination);o.start(z);o.stop(z+.65)})}catch{}}
+const info=a=>`${dn(a.d)} ${iso8(hm(a.t))}${C()}${iso8(B().staff[a.s])}`+(B().priv?'':`${C()}${iso8(a.n)}${C()}${iso8(svn(a.v))}`);
+const ttl=k=>k=='pre'?L('Randevu yaklaşıyor','موعد قريب'):k=='day'?L('Günaydın, bugünün özeti','صباح الخير، ملخص اليوم'):L(R[k][1],R[k][2]);
+const body=(k,a)=>k=='day'?L('Randevu sayısı','عدد المواعيد')+': '+sorted().filter(x=>x.d==today()&&live(x)).length:info(a);
+function fire(k,a,test){const b=B();if(!b.r[k].on&&!test)return;if(!test){b.log.unshift({k,id:a.id,s:a.s,at:hm(now()),seen:false});b.log.length>40&&b.log.pop()}
+if(R[k][3]!='app'||S.role>=0&&a.s!=S.role)return;S.push={id:a.id,h:ttl(k),x:body(k,a)};chime();clearTimeout(ptm);ptm=setTimeout(()=>{S.push=null;draw()},7000)}
+/* lock-screen journey */
+function steps(only,lang){const a=nextA(),r=B().r,H=v=>+v[0]||0,all=[['new',now()],['ok',now()],['d1',a.t],['h1',a.t-H(r.h1.v)],['pre',a.t-Math.min(...r.pre.v,999)],['near',a.t-10],['post',a.t+B().sv[a.v][2]+H(r.post.v)],['back',660]];return all.filter(([k])=>only?k==only:r[k].on).map(([k,t])=>({k,t,a,l:lang||a.l||'tr'}))}
+const when=k=>({new:L('Müşteri siteden randevu aldı','حجز العميل من الموقع'),ok:L('Hemen ardından','بعد الحجز مباشرة'),d1:L('Bir gün önce','قبل يوم'),near:L('Kapıya yaklaşınca','عند الاقتراب من الباب')})[k]||optTxt(k);
+const optTxt=k=>{const o=opt(k);return o?[...B().r[k].v].sort((a,b)=>b-a).map(v=>L(...o[v])).join(L(' ve ',' و')):({new:L('Hemen, sesli','فوراً، مع صوت'),chg:L('Hemen, sesli','فوراً، مع صوت'),ok:L('Hemen','فوراً'),d1:L('Aynı saatte','في الساعة نفسها')})[k]};
+function lock(l){clearTimeout(ltm);S.lock={l,i:0};S.push=null;S.f=l.length>1?null:S.f;if(l.length)go();else S.lock=null}
+function go(){chime();clearTimeout(ltm);if(S.lock.l.length>1)ltm=setTimeout(()=>{A.nx();draw()},matchMedia('(prefers-reduced-motion:reduce)').matches?6000:3400)}
+function lockV(){const o=S.lock,x=o.l[o.i],me=R[x.k][3]=='app',ch=R[x.k][3];return`<div class="lock"><div class="dots">${o.l.length>1?o.l.map((_,i)=>`<i class="${i<o.i?'d':i==o.i?'n':''}"></i>`).join(''):''}</div><time>${hm(x.t)}</time><p style="margin-top:12px;font-size:20px;font-weight:600">${me?L('Sizin telefonunuz','هاتفك'):L('Müşterinin telefonu','هاتف العميل')+' ('+LN[x.l]+')'}</p><p class="mut">${when(x.k)}</p><div class="st"><div class="note drop"><span class="lg">${me?`<img src="${LOGO}" alt="">`:ic(R[x.k][0])}</span><span ${me?'':`dir="${dirOf(x.l)}" lang="${x.l}"`}><b>${me?ttl(x.k):esc(B().name)+', '+ch}</b>${esc(me?body(x.k,x.a):fill(mt(x.k,x.l),x.a,x.l))}</span></div></div>${o.l.length>1?`<button class="btn" data-a="nx">${o.i<o.l.length-1?L('Sonraki','التالي'):L('Bitir','إنهاء')}</button>`:''}<button class="btn alt" data-a="unlock">${L('Kapat','إغلاق')}</button></div>`}
+const stn=()=>({ok:L('Onaylı','مؤكد'),came:L('Geldi','حضر'),no:L('Gelmedi','لم يحضر'),x:L('İptal','ملغى')});
+const row=a=>`<button class="row ${a.st=='x'?'off':''}" data-a="open" data-v="${a.id}"><time>${hm(a.t)}</time><span><b>${esc(a.n)}</b><span class="mut sm">${svn(a.v)}${C()}${esc(B().staff[a.s])}</span></span><span class="tag ${a.st=='x'||a.st=='no'?'red':''}">${a.st=='ok'?(a.src=='web'?L('Siteden','من الموقع'):L('Elle','يدوي')):stn()[a.st]}</span></button>`;
+const days=(cur,act)=>`<div class="chips">${[...Array(14)].map((_,i)=>{const d=add(today(),i);return`<button class="chip day" data-a="${act}" data-v="${d}" aria-pressed="${d==cur}"><small>${i?fmt(d,{weekday:'short'}):L('Bugün','اليوم')}</small>${fmt(d,{day:'numeric'})}</button>`}).join('')}</div>`;
+const chips=(l,act,cur,w)=>`<div class="chips ${w?'wrap':''}">${l.map(([v,t])=>`<button class="chip" data-a="${act}" data-v="${v}" aria-pressed="${(Array.isArray(cur)?cur.map(String):[String(cur)]).includes(String(v))}">${esc(t)}</button>`).join('')}</div>`;
+const sw=(a,v,on,l)=>`<button class="sw" role="switch" aria-checked="${!!on}" aria-label="${l}" data-a="${a}" data-v="${v}"></button>`;
+const left=a=>{const m=Math.round((new Date(a.d+'T'+hm(a.t))-new Date)/6e4),h=m/60|0;return m<=0?'':h>=24?L(`${h/24|0} gün kaldı`,'بعد '+aD(h/24|0)):h?L(`${h} sa ${m%60} dk kaldı`,'بعد '+aH(h)+(m%60?' و'+aM(m%60).replace(/^(\d)/,'$1'):'')):L(`${m} dk kaldı`,'بعد '+aM(m))};
+const T={
+home(){const l=sorted(),t=l.filter(a=>a.d==today()),n=nextA(),w=l.filter(a=>a.d==add(today(),1));
+return(n?`<button class="hero" data-a="open" data-v="${n.id}"><canvas id="rib" width="540" height="540" aria-hidden="true"></canvas><span>${L('Sıradaki','الموعد التالي')}${C()}${dn(n.d)}</span><span class="big">${hm(n.t)}</span><span style="font-size:19px;font-weight:600">${esc(n.n)}${C()}${svn(n.v)}</span><span class="left">${left(n)}</span></button>`:'')+
+`<div class="trio"><div><b>${t.filter(live).length}</b><span>${L('Bugün','اليوم')}</span></div><div><b>${w.filter(live).length}</b><span>${L('Yarın','غداً')}</span></div><div><b>${l.filter(a=>a.src=='web'&&live(a)).length}</b><span>${L('Siteden','من الموقع')}</span></div></div>
+<h3>${L('Bugün','اليوم')}</h3><div>${t.map(row).join('')||`<p class="mut">${L('Bugün randevu yok.','لا توجد مواعيد اليوم.')}</p>`}</div><h3 style="margin-top:24px">${L('Yarın','غداً')}</h3><div>${w.map(row).join('')}</div>`},
+cal(){const b=B(),d=S.day||today(),H=72,o=b.open/60|0,c=Math.ceil(b.close/60),st=sf().map(x=>x[0]).filter(i=>S.role<0?(S.only==null||S.only==i):i==S.role);
+return days(d,'day')+(S.role<0?chips([['',L('Herkes','الكل')],...sf()],'only',S.only??''):'')+
+`<div class="cal"><div class="hrs">${[...Array(c-o)].map((_,i)=>`<div>${hm((o+i)*60)}</div>`).join('')}</div>${st.map(s=>`<div class="col"><h3>${esc(b.staff[s])}</h3><div class="grid" style="height:${(c-o)*H}px">${[...Array((c-o)*2)].map((_,i)=>{const t=o*60+i*30;return`<button style="top:${i*36}px;height:36px" data-a="slot" data-v="${s}|${t}" aria-label="${esc(b.staff[s])} ${hm(t)} ${L('randevu ekle','إضافة موعد')}"></button>`}).join('')}${b.ap.filter(a=>a.s==s&&a.d==d&&act(a)).map(a=>`<button class="ev ${a.blk?'blk':a.src}" data-a="open" data-v="${a.id}" style="top:${(a.t-o*60)*H/60+1}px;height:${dur(a)*H/60-3}px"><b>${a.blk?L('Kapalı','مغلق'):esc(a.n)}</b>${dur(a)>30?`<span>${hm(a.t)}${a.blk?'':' '+svn(a.v)}</span>`:''}</button>`).join('')}</div></div>`).join('')}</div>`},
+ntf(){const r=B().r,it=k=>`<div class="rule"><button data-a="rule" data-v="${k}">${ic(R[k][0])}<span><b>${L(R[k][1],R[k][2])}</b><span class="mut sm">${optTxt(k)}${R[k][3]=='app'?'':C()+R[k][3]}</span></span></button>${sw('tog',k,r[k].on,L(R[k][1],R[k][2]))}</div>`;
+if(S.role>=0)return`<h3 style="margin-bottom:10px">${L('Size gelen bildirimler','الإشعارات التي تصلك')}</h3><p class="mut">${L('Yalnızca kendi randevularınız için bildirim alırsınız. Ayarları işletme sahibi yapar.','تصلك إشعارات مواعيدك فقط. والمالك هو من يدير الإعدادات.')}</p>`;
+return`<button class="play" data-a="tour"><span>${ic('play')}</span><span><b>${L('Müşteri yolculuğunu izle','شاهد رحلة العميل')}</b>${L('Açık bildirimler sırayla gelir','تظهر الإشعارات المفعّلة بالترتيب')}</span></button><h3 style="margin-bottom:10px">${L('Size gelir','تصلك أنت')}</h3><div>${['new','pre','chg','day'].map(it).join('')}</div><h3 style="margin:22px 0 10px">${L('Müşteriye gider','تصل إلى العميل')}</h3><div>${['ok','d1','h1','near','post','back'].map(it).join('')}</div>`},
+cus(){const b=B(),m={},g=b.r.back.v[0];for(const a of b.ap.filter(live).filter(mine)){const c=m[a.p]??={n:a.n,p:a.p,l:a.d};if(a.d>c.l)c.l=a.d}
+const old=S.role<0?b.old:[],q=NS(S.q),hit=(n,p)=>NS(n+' '+p).includes(q)||/^\d+$/.test(q.replace(/\s/g,''))&&p.replace(/\D/g,'').includes(q.replace(/\s/g,'')),lost=old.filter(o=>o[1]>=g&&hit(o[0],o[3])),r=[...Object.values(m),...old.filter(o=>o[1]<g).map(o=>({n:o[0],p:o[3],l:add(today(),-o[1])}))].filter(c=>hit(c.n,c.p));
+return`<input id="q" data-f="q" value="${esc(S.q)}" placeholder="${L('İsim veya telefon ara','البحث بالاسم أو الرقم')}" aria-label="${L('Ara','بحث')}">`+(lost.length?`<h3 style="margin-top:20px">${S.b=='k'?L('Uzun süredir gelmeyenler','لم يزورونا منذ فترة'):L('Kontrol zamanı gelenler','حان وقت الفحص')}</h3><div>${lost.map(o=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(o[0])}</b><span class="mut sm">${L(o[1]+' gündür gelmedi','آخر زيارة قبل '+aD(o[1]))}</span></span><button class="chip" data-a="miss" data-v="${esc(o[3])}">${L('Geri çağır','دعوة')}</button></div>`).join('')}</div>`:'')+
+`<h3 style="margin-top:24px">${L('Tüm müşteriler','كل العملاء')}</h3><div>${r.map(c=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(c.n)}</b><bdi class="mut sm">${esc(c.p)}</bdi></span><span class="mut sm">${dn(c.l)}</span></div>`).join('')||`<p class="mut">${L('Sonuç yok.','لا توجد نتائج.')}</p>`}</div>`},
+set(){const b=B(),own=S.role<0,hr=(id,v)=>`<select id="${id}" data-c="${id}">${[...Array(33)].map((_,i)=>420+i*30).map(t=>`<option value="${t}" ${t==v?'selected':''}>${hm(t)}</option>`).join('')}</select>`,ln=(t,a,k,on)=>`<div class="set"><b>${L(t,a)}</b>${sw('flag',k,on,L(t,a))}</div>`;
+const mn=(t,a,k,x='')=>`<button class="menu" data-a="doc" data-v="${k}">${L(t,a)}<span>${x}</span></button>`,rem=(a,v,l)=>`<button class="rm" data-a="${a}" data-v="${v}" aria-label="${L('Kaldır','حذف')} ${esc(l)}">${ic('x')}</button>`;
+return`<h3>${L('Dil','اللغة')}</h3><div>${chips([['auto',L('Telefonun dili','لغة الهاتف')],...Object.entries(LN)],'lang',S.lp||'auto',1)}<p class="mut sm" style="margin-bottom:14px">${L('Uygulama telefonun diliyle açılır. Müşteri kendi dilini görür, mesajı da o dilde alır.','يُفتح التطبيق بلغة الهاتف. ويرى العميل لغته وتصله الرسائل بها.')}</p></div><div>${ln('Siyah tema','المظهر الأسود','look',S.look=='dark')}${ln('Bildirim sesi','صوت الإشعار','sound',b.sound)}<div class="set"><b>${L('Face ID ile giriş','الدخول عبر Face ID')}</b>${sw('fid','',S.fid?.[S.b]===S.role,L('Face ID ile giriş','الدخول عبر Face ID'))}</div>${ln('Bildirimde ismi gizle','إخفاء الاسم في الإشعار','priv',b.priv)}</div>${own?`<h3 style="margin-top:26px">${L('Hizmetler','الخدمات')}</h3><div>${svs().map(i=>`<div class="set"><button data-a="sv" data-v="${i}" style="flex:1;text-align:start"><b>${esc(svn(i))}</b> <span class="mut">${b.sv[i][2]}${L(' dk',' دقيقة')}</span></button>${svs().length>1?rem('rmsv',i,svn(i)):''}</div>`).join('')}<button class="btn alt" data-a="sv" data-v="new">${L('Hizmet ekle','إضافة خدمة')}</button></div>
+<h3 style="margin-top:26px">${S.b=='k'?L('Personel','الموظفون'):L('Hekimler','الأطباء')}</h3><div>${sf().map(([i,x])=>`<div class="set"><b>${esc(x)}</b>${sf().length>1?rem('rmst',i,x):''}</div>`).join('')}<label for="ns">${L('Yeni kişi','شخص جديد')}</label><input id="ns" data-f="ns" value="${esc(S.ns)}" maxlength="24"><button class="btn alt" data-a="addstaff">${L('Ekle','إضافة')}</button>${S.warn?`<p class="err" role="alert">${esc(S.warn)}</p>`:''}</div>
+<h3 style="margin-top:26px">${L('Çalışma saatleri','ساعات العمل')}</h3><div class="two"><div><label for="open">${L('Açılış','يفتح')}</label>${hr('open',b.open)}</div><div><label for="close">${L('Kapanış','يغلق')}</label>${hr('close',b.close)}</div></div><div><p class="lb">${L('Kapalı günler','أيام العطلة')}</p>${chips([1,2,3,4,5,6,0].map(d=>[d,fmt(add('2026-12-20',d),{weekday:'short'})]),'cl',b.cl,1)}</div>`:''}
+<h3 style="margin-top:26px">${L('Gizlilik ve destek','الخصوصية والدعم')}</h3><div>${mn('Bildirim izni','إذن الإشعارات','perm',S.perm=='yes'?L('Açık','مفعّل'):L('İzin yok','غير مفعّل'))}${S.perm!='yes'?`<p class="mut sm">${L('Bildirimler kapalı. iPhone Ayarlar > Bildirimler bölümünden açın.','الإشعارات متوقفة. فعّلها من إعدادات iPhone ثم الإشعارات.')}</p>`:''}${mn('Gizlilik politikası','سياسة الخصوصية','priv')}${mn('KVKK aydınlatma metni','إشعار حماية البيانات KVKK','kvkk')}${mn('Kullanım koşulları','شروط الاستخدام','terms')}${mn('Destek ve iletişim','الدعم والتواصل','help')}${own?mn('Verilerimi indir','تنزيل بياناتي','exp'):''}${mn('Hakkında','عن التطبيق','about','1.0')}</div>
+<div style="margin-top:20px"><button class="btn alt" data-a="out">${L('Çıkış yap','تسجيل الخروج')}</button><button class="btn red" data-a="askdel">${own?L('Hesabı ve verileri sil','حذف الحساب والبيانات'):L('Hesabımı sil','حذف حسابي')}</button></div>`}};
+/* legal drafts [title, body] */
+const DOC={
+priv:()=>[L('Gizlilik politikası','سياسة الخصوصية'),[[L('Topladığımız veriler','البيانات التي نجمعها'),L('İşletme hesabı: kullanıcı adı, işletme adı ve iletişim bilgisi. Müşteri: ad, telefon, dil, randevu saati, hizmet ve personel. Kamera ve fotoğraflara erişilmez. Face ID telefonunuzda kalır.','حساب النشاط: اسم المستخدم واسم المنشأة وبيانات التواصل. العميل: الاسم والهاتف واللغة ووقت الموعد والخدمة والموظف. لا يصل التطبيق إلى الكاميرا أو الصور، وبيانات Face ID تبقى في هاتفك.')],[Z('Otel rezervasyonları','حجوزات الفنادق','Hotel bookings','Hotelbuchungen','Réservations d’hôtel','Бронирования отелей'),Z('Ad, telefon, dil, giriş ve çıkış tarihi, kişi sayısı, oda. Kimlik veya pasaport numarası toplanmaz.','الاسم والهاتف واللغة وتاريخ الوصول والمغادرة وعدد الضيوف والغرفة. لا تُجمع أرقام الهوية أو جوازات السفر.','Name, phone, language, arrival and departure dates, number of guests, room. No ID or passport numbers are collected.','Name, Telefon, Sprache, An- und Abreisedatum, Personenzahl, Zimmer. Keine Ausweisnummern.','Nom, téléphone, langue, dates d’arrivée et de départ, nombre de personnes, chambre. Aucun numéro de pièce d’identité.','Имя, телефон, язык, даты заезда и выезда, число гостей, номер. Номера документов не собираются.')],[L('Neden kullanıyoruz','لماذا نستخدمها'),L('Randevuyu oluşturmak, bildirim göndermek ve destek vermek için. Reklam için satmayız, uygulamalar arası takip yapmayız.','لإنشاء الموعد وإرسال الإشعارات وتقديم الدعم. لا نبيعها لأغراض الإعلان ولا نتتبع المستخدم بين التطبيقات.')],[L('Kimlerle paylaşılır','مع من نشاركها'),L('Sunucu, Apple ve Google bildirim hizmetleri ile WhatsApp. Her biri aynı düzeyde koruma sağlamalıdır.','الخادم وخدمات إشعارات Apple وGoogle وتطبيق WhatsApp. وعلى كل جهة توفير مستوى الحماية نفسه.')],[L('Konum','الموقع الجغرافي'),L('Uygulama müşterinin konumunu almaz. Yakınlık hatırlatmasını telefondaki Wallet yapar.','لا يحصل التطبيق على موقع العميل. تذكير القرب يعمل عبر Wallet في هاتفه.')],[L('Saklama ve silme','الحفظ والحذف'),L('Hesap silinince veriler silinir. Süreler avukat onayından sonra yazılacak.','تُحذف البيانات مع حذف الحساب. وتُضاف المدد بعد المراجعة القانونية.')],[L('İzni geri alma','سحب الموافقة'),L('Bildirim ve kampanya izni istenildiği an kapatılabilir.','يمكن إيقاف إذن الإشعارات والعروض في أي وقت.')]]],
+kvkk:()=>[L('KVKK aydınlatma metni','إشعار حماية البيانات KVKK'),[[L('Veri sorumlusu','المسؤول عن البيانات'),L('Randevu aldığınız işletme','الجهة التي تحجز لديها')+': '+B().name+'. '+L('JEMZO veriyi işletme adına işler.','وتعالج JEMZO البيانات نيابة عنها.')],[L('Amaç ve hukuki sebep','الغرض والأساس القانوني'),L('Randevunuzu oluşturmak ve hatırlatmak. Kampanya mesajı için ayrıca izin istenir.','إنشاء موعدك والتذكير به. رسائل العروض تتطلب موافقة منفصلة.')],[L('Aktarım','نقل البيانات'),L('Yalnızca hizmet için gereken altyapı sağlayıcılarına.','فقط إلى مزودي الخدمة الضروريين.')],[L('Haklarınız','حقوقك'),L('Bilgi alma, düzeltme ve silme isteyebilirsiniz: info@jemzo.online','يحق لك طلب الاطلاع أو التصحيح أو الحذف: info@jemzo.online')]]],
+terms:()=>[L('Kullanım koşulları','شروط الاستخدام'),[[L('Hizmet','الخدمة'),L('JEMZO Randevu işletmelere randevu takvimi ve bildirim sağlar. Tıbbi kayıt veya teşhis aracı değildir.','يوفر JEMZO Randevu للأنشطة تقويم مواعيد وإشعارات. وليس سجلاً طبياً أو أداة تشخيص.')],[L('Hesap','الحساب'),L('Her çalışan kendi hesabıyla girer. Şifre paylaşılmaz.','لكل موظف حسابه الخاص. ولا تجوز مشاركة كلمة المرور.')],[L('İşletmenin sorumluluğu','مسؤولية النشاط'),L('Müşteriye gönderilen mesajların içeriği ve gerekli izinler işletmeye aittir.','محتوى الرسائل والموافقات اللازمة من مسؤولية النشاط.')],[L('Haklar','الحقوق'),L('Uygulama, tasarım ve JEMZO adı JEMZO’ya aittir. İşletme verisi işletmenindir.','التطبيق والتصميم والاسم ملك JEMZO. وبيانات النشاط ملك لصاحبه.')]]],
+help:()=>[L('Destek ve iletişim','الدعم والتواصل'),[[L('E-posta','البريد الإلكتروني'),'info@jemzo.online'],[L('Bildirim gelmiyor mu?','لا تصلك الإشعارات؟'),L('Bildirim iznini ve telefonun sessiz modunu kontrol edin.','تحقق من إذن الإشعارات ومن الوضع الصامت.')],[L('Şifre unutuldu','نسيت كلمة المرور'),L('info@jemzo.online adresine yazın, yeni şifre verelim.','راسلنا على info@jemzo.online لنمنحك كلمة مرور جديدة.')]]],
+about:()=>['JEMZO Randevu',[[L('Sürüm','الإصدار'),'1.0'],[L('Haklar','الحقوق'),'© 2026 JEMZO AI'],[L('Açık kaynak lisansları','تراخيص المصدر المفتوح'),L('Gerçek uygulamada kullanılan kütüphaneler burada listelenir.','يعرض التطبيق الفعلي هنا المكتبات المستخدمة.')]]]};
+function sheet(nw){const f=S.f;if(!f)return'';if(S.b=='h'){const x=hsheet(nw);if(x!=null)return x}const b=B();let h='';
+if(f.k=='rule'){const k=f.r,r=b.r[k],o=opt(k),cu=R[k][3]!='app',cur=nextA();
+h=`<h2>${L(R[k][1],R[k][2])}</h2><p class="mut">${cu?L('Müşteriye gider','تصل إلى العميل')+C()+R[k][3]:L('Uygulamadan size gelir','تصلك من التطبيق')}</p>${o?`<p class="lb">${k=='near'?L('Mesafe','المسافة'):L('Ne zaman?','متى؟')}${R[k][6]?' '+L('(birden fazla seçilebilir)','(يمكن اختيار أكثر من وقت)'):''}</p>${chips(Object.entries(o).map(([v,t])=>[v,L(...t)]),'rv',r.v,1)}`:''}
+${k=='near'?`<p class="mut sm">${L('Müşteri randevu kartını Apple veya Google Wallet’a ekler. Uygulama indirmez. Tam anı telefon belirler, Google Wallet’ta metin sabittir.','يضيف العميل بطاقة الموعد إلى Apple Wallet أو Google Wallet دون تنزيل تطبيق. الهاتف يحدد اللحظة، والنص ثابت في Google Wallet.')}</p>`:''}
+${cu?`<p class="lb">${L('Mesaj dili','لغة الرسالة')}</p>${chips(Object.entries(LN),'rl',f.l)}<p class="mut sm">${L('Her müşteri mesajı kendi dilinde alır.','تصل الرسالة إلى كل عميل بلغته.')}</p><p class="lb">${L('Önerilen mesajlar','رسائل مقترحة')}</p>${M[S.b][k].map((m,i)=>`<button class="sug" data-a="rm" data-v="${i}" aria-pressed="${(r.i||0)==i&&!r.e?.[f.l]}"><span dir="${dirOf(f.l)}" lang="${f.l}" style="display:block">${esc(fill(stock(k,i,f.l),cur,f.l))}</span>${m.endsWith('*')?`<span class="tag">${L('Kampanya, müşteri izni gerekir','عرض ترويجي، يتطلب موافقة العميل')}</span>`:''}</button>`).join('')}<label for="rt">${L('Mesajı düzenle','تعديل الرسالة')} (${LN[f.l]})</label><textarea id="rt" data-r="${k}" dir="${dirOf(f.l)}" lang="${f.l}" maxlength="240">${esc(mt(k,f.l))}</textarea><p class="mut sm" style="margin-top:6px"><bdi>{isim} {saat} {gün} {personel} {salon}</bdi> ${L('otomatik dolar.','تُملأ تلقائياً.')}</p>`:''}
+<button class="btn" data-a="try" data-v="${k}">${L('Telefonda göster','عرض على الهاتف')}</button><button class="btn alt" data-a="x">${L('Tamam','تم')}</button>`}
+else if(f.k=='new'||f.k=='edit'){const ok=free(f.s,f.d,f.v,f.id,f.blk?f.len:0);if(f.t!=null&&!ok.includes(+f.t))f.t=null;
+h=`<h2>${f.k=='new'?L('Elle randevu ekle','إضافة موعد يدوياً'):L('Randevuyu değiştir','تعديل الموعد')}</h2>${f.k=='new'?chips([['',L('Randevu','موعد')],['1',L('Saati kapat','إغلاق وقت')]],'fb',f.blk||'')+`<p class="mut">${f.blk?L('Mola veya izin için. Sitede bu saatler görünmez.','للاستراحة أو الإجازة. لا يظهر هذا الوقت في الموقع.'):L('Telefonla veya kapıdan gelen müşteri için.','للعميل الذي اتصل أو حضر مباشرة.')}</p>`:''}${f.blk?`<p class="lb">${L('Süre','المدة')}</p>${chips([[30,L('30 dk','30 دقيقة')],[60,L('1 saat','ساعة')],[120,L('2 saat','ساعتان')],[240,L('4 saat','4 ساعات')]],'fl',f.len)}`:`<label for="fn">${L('Ad soyad','الاسم الكامل')}</label><input id="fn" data-g="n" value="${esc(f.n)}" maxlength="60"><label for="fp">${L('Telefon','الهاتف')}</label><input id="fp" data-g="p" type="tel" dir="ltr" value="${esc(f.p)}" maxlength="20"><p class="lb">${L('Müşterinin dili','لغة العميل')}</p>${chips(Object.entries(LN),'cul',f.l||'tr')}<p class="lb">${L('Hizmet','الخدمة')}</p>${chips(svs().map(i=>[i,svn(i)]),'fv',f.v)}`}${S.role<0?`<p class="lb">${S.b=='k'?L('Personel','الموظفون'):L('Hekim','الطبيب')}</p>${chips(sf(),'fs',f.s)}`:''}<p class="lb">${L('Gün','اليوم')}</p>${days(f.d,'fd')}<p class="lb">${L('Boş saatler','الأوقات المتاحة')}</p>${ok.length?chips(ok.map(t=>[t,hm(t)]),'ft',f.t??'-'):`<p class="mut">${L('Bu gün boş saat yok.','لا توجد أوقات متاحة في هذا اليوم.')}</p>`}${f.err?`<p class="err" role="alert">${f.err}</p>`:''}<button class="btn" data-a="savef">${L('Kaydet','حفظ')}</button><button class="btn alt" data-a="x">${L('Vazgeç','إلغاء')}</button>`}
+else if(f.k=='view'){const a=b.ap.find(a=>a.id==f.id);if(!a){S.f=null;return''}if(a.blk)h=`<h2>${L('Kapalı saat','وقت مغلق')}</h2><p>${dn(a.d)} ${hm(a.t)}${C()}${esc(b.staff[a.s])}</p><button class="btn red" data-a="unblk" data-v="${a.id}">${L('Yeniden aç','إعادة الفتح')}</button><button class="btn alt" data-a="x">${L('Tamam','تم')}</button>`;else
+h=`<h2>${esc(a.n)}</h2>${[[L('Zaman','الوقت'),dn(a.d)+' '+hm(a.t)],[L('Hizmet','الخدمة'),svn(a.v)+' ('+b.sv[a.v][2]+L(' dk',' دقيقة')+')'],[S.b=='k'?L('Personel','الموظفون'):L('Hekim','الطبيب'),b.staff[a.s]],[L('Telefon','الهاتف'),a.p],[L('Müşterinin dili','لغة العميل'),LN[a.l||'tr']],[L('Kaynak','المصدر'),a.src=='web'?L('Web sitesi','الموقع'):L('Elle eklendi','إضافة يدوية')]].map(([k,v])=>`<div class="kv"><span class="mut">${k}</span><b><bdi>${esc(v)}</bdi></b></div>`).join('')}<p class="lb">${L('Durum','الحالة')}</p>${chips(Object.entries(stn()),'st',a.st,1)}<div class="two"><button class="btn alt" data-a="msg" data-v="${a.id}">WhatsApp</button><button class="btn alt" data-a="edit" data-v="${a.id}">${L('Değiştir','تعديل')}</button></div><button class="btn" data-a="x">${L('Tamam','تم')}</button>`}
+else if(f.k=='msg')h=`<h2>${L('WhatsApp mesajı','رسالة WhatsApp')}</h2><p class="msg" dir="${dirOf(f.l)}" lang="${f.l}">${esc(f.x)}</p><p class="mut sm" style="margin-top:10px">${L('Gerçek uygulamada mesaj doğrudan WhatsApp’ta açılır.','في التطبيق الفعلي تُفتح الرسالة مباشرة في WhatsApp.')}</p><button class="btn" data-a="copy">${f.c?L('Kopyalandı','تم النسخ'):L('Kopyala','نسخ')}</button><button class="btn alt" data-a="x">${L('Kapat','إغلاق')}</button>`;
+else if(f.k=='doc'){const[t,p]=DOC[f.d]();h=`<div class="doc"><h2>${t}</h2>${['priv','kvkk','terms'].includes(f.d)?`<p><span class="tag">${L('Taslak, avukat onayı gerekir','مسودة، تتطلب مراجعة قانونية')}</span></p>`:''}${p.map(([a,b])=>`<h3>${a}</h3><p class="mut">${esc(b)}</p>`).join('')}</div><button class="btn" data-a="x">${L('Kapat','إغلاق')}</button>`}
+else if(f.k=='perm')h=`<h2>${L('Randevuyu kaçırmayın','لا يفوتك أي موعد')}</h2><p>${L('Yeni randevu ve hatırlatmalar için bildirim izni isteriz. İzin vermeseniz de uygulama çalışır, istediğinizde kapatırsınız.','نطلب إذن الإشعارات للحجوزات الجديدة والتذكير. يعمل التطبيق من دونه أيضاً، ويمكنك إيقافه في أي وقت.')}</p><button class="btn" data-a="perm" data-v="yes">${L('Bildirimleri aç','تفعيل الإشعارات')}</button><button class="btn alt" data-a="perm" data-v="no">${L('Şimdi değil','ليس الآن')}</button>`;
+else if(f.k=='sv')h=`<h2>${f.i=='new'?L('Yeni hizmet','خدمة جديدة'):L('Hizmeti düzenle','تعديل الخدمة')}</h2><label for="svn">${L('Hizmet adı','اسم الخدمة')}</label><input id="svn" data-g="n" value="${esc(f.n)}" maxlength="40"><p class="lb">${L('Süre','المدة')}</p>${chips([15,30,45,60,90,120,180].map(m=>[m,m+L(' dk',' دقيقة')]),'svd',f.m,1)}${f.err?`<p class="err" role="alert">${f.err}</p>`:''}<button class="btn" data-a="svs">${L('Kaydet','حفظ')}</button><button class="btn alt" data-a="x">${L('Vazgeç','إلغاء')}</button>`;
+else if(f.k=='exp')h=`<h2>${L('Verilerim','بياناتي')}</h2><p class="mut">${L('Gerçek uygulamada dosya olarak iner. Burada kopyalayabilirsiniz.','يُنزَّل كملف في التطبيق الفعلي. ويمكنك نسخه هنا.')}</p><textarea id="ex" readonly dir="ltr" style="height:210px;margin-top:12px">${esc(f.x)}</textarea><button class="btn" data-a="copy">${f.c?L('Kopyalandı','تم النسخ'):L('Kopyala','نسخ')}</button><button class="btn alt" data-a="x">${L('Kapat','إغلاق')}</button>`;
+else if(f.k=='bell')h=`<h2>${L('Son bildirimler','آخر الإشعارات')}</h2>${b.log.filter(n=>S.role<0||n.s==S.role).map(n=>{const a=b.ap.find(a=>a.id==n.id);return a?`<button class="row" data-a="open" data-v="${a.id}"><time>${n.at}</time><span><b>${ttl(n.k)}</b><span class="mut sm">${esc(info(a))}</span></span><span class="tag">${R[n.k][3]=='app'?L('Size','إليك'):L('Müşteriye','للعميل')}</span></button>`:''}).join('')||`<p class="mut">${L('Henüz bildirim yok. Müşteri sitesinden randevu alın.','لا توجد إشعارات بعد. جرّب الحجز من موقع العميل.')}</p>`}<button class="btn" data-a="x">${L('Kapat','إغلاق')}</button>`;
+else if(f.k=='del')h=`<h2>${L('Hesap silinsin mi?','هل تريد حذف الحساب؟')}</h2><p>${L('Tüm randevular ve müşteriler silinir. Bu demoda örnek veriler geri yüklenir.','ستُحذف كل المواعيد والعملاء. وفي هذه النسخة التجريبية تعود البيانات الأصلية.')}</p><button class="btn red" data-a="dodel">${L('Evet, sil','نعم، حذف')}</button><button class="btn alt" data-a="x">${L('Vazgeç','إلغاء')}</button>`;
+return`<div class="shade" data-a="shade"><div class="sheet ${nw?'in':''}" role="dialog" aria-modal="true">${h}</div></div>`}
+const ART={k:'<svg class="art" viewBox="0 0 24 24" aria-hidden="true"><g class="b1"><circle class="d" pathLength="1" cx="6" cy="6" r="3"/><path class="d" pathLength="1" d="M8.3 7.9L20 18"/></g><g class="b2"><circle class="d" pathLength="1" cx="6" cy="18" r="3"/><path class="d" pathLength="1" d="M8.3 16.1L20 6"/></g></svg>',d:'<svg class="art" viewBox="0 0 24 24" aria-hidden="true"><path class="d" pathLength="1" d="M12 6C10 3.5 4.5 3.5 4.5 9c0 3 1.3 4.3 2 7.2C7 18.7 7.6 21 9 21c1.7 0 1.2-5.5 3-5.5s1.3 5.5 3 5.5c1.4 0 2-2.3 2.5-4.8.7-2.9 2-4.2 2-7.2C19.500 3.5 14 3.5 12 6z"/><path class="tw" d="M19 1v6M16 4h6"/></svg>'};
+let LF={u:'',p:''},busy=false;
+const uname=i=>i<0?(S.b=='h'?'otel.demo':S.b=='k'?'salon.demo':'klinik.demo'):NS(B().staff[i]).replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'');
+const pickView=()=>`<main class="ob ${splash?'wait':''}"><span class="brand">JEMZO AI</span><h2>${L('İşletmenizi seçin','اختر نوع عملك')}</h2><div class="pick">${[['k',L('Kuaför ve güzellik salonu','صالون حلاقة وتجميل'),L('Ekip, takvim, hatırlatmalar','الفريق والتقويم والتذكيرات')],['d',L('Diş kliniği','عيادة أسنان'),L('Hekimler, randevular, hatırlatmalar','الأطباء والمواعيد والتذكيرات')],['h',Z('Otel ve pansiyon','فندق ونُزل','Hotel and guesthouse','Hotel und Pension','Hôtel et pension','Отель и гостевой дом'),Z('Odalar, giriş ve çıkışlar','الغرف والوصول والمغادرة','Rooms, arrivals, departures','Zimmer, An- und Abreise','Chambres, arrivées, départs','Номера, заезды и выезды')]].map(([k,t,x])=>`<button class="opt" data-a="pick" data-v="${k}">${ART[k]}<b>${t}</b><small>${x}</small></button>`).join('')}</div></main>`;
+const loginView=()=>`<main class="ob"><button class="brand" data-a="back">${L('Geri','رجوع')}</button><div class="mark">${ART[S.b]}</div><h2 style="text-align:center">${S.b=='h'?Z('Otel ve pansiyon','فندق ونُزل','Hotel and guesthouse','Hotel und Pension','Hôtel et pension','Отель и гостевой дом'):S.b=='k'?L('Kuaför ve güzellik salonu','صالون حلاقة وتجميل'):L('Diş kliniği','عيادة أسنان')}</h2>
+<form class="login ${LF.shake?'shake':''}" data-form="login" novalidate><label for="lu">${L('Kullanıcı adı','اسم المستخدم')}</label><input id="lu" data-l="u" value="${esc(LF.u)}" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"><label for="lp2">${L('Şifre','كلمة المرور')}</label><div class="pw"><input id="lp2" data-l="p" type="${LF.show?'text':'password'}" value="${esc(LF.p)}" autocomplete="current-password"><button type="button" data-a="eye">${LF.show?L('Gizle','إخفاء'):L('Göster','إظهار')}</button></div>${LF.err?`<p class="err" role="alert">${L('Kullanıcı adı veya şifre yanlış.','اسم المستخدم أو كلمة المرور غير صحيحة.')}</p>`:''}${LF.net&&!navigator.onLine?`<p class="err" role="alert">${L('İnternet yok. Bağlanıp tekrar deneyin.','لا يوجد إنترنت. اتصل بالشبكة وحاول مجدداً.')}</p>`:''}<button class="btn" type="submit">${L('Giriş yap','تسجيل الدخول')}</button>${S.fid?.[S.b]!=null?`<button class="btn alt" type="button" data-a="face">${L('Face ID ile giriş','الدخول عبر Face ID')}</button>`:''}</form>
+<p class="mut sm" style="margin-top:18px">${L('Demo hesapları','حسابات تجريبية')}</p><div class="chips wrap">${[-1,...sf().map(x=>x[0])].map(i=>`<button class="chip" data-a="demo" data-v="${i}" dir="ltr">${esc(uname(i))}</button>`).join('')}</div>
+<div class="ask"><span class="mut">${L('Hesabınız yok mu?','ليس لديك حساب؟')}</span><button class="link" data-a="ask">${L('Bize yazın','راسلنا')}</button>${LF.ask?`<div class="card2"><p>${L('Hesapları JEMZO açar. İşletme adınızı ve şehrinizi bize yazın.','الحسابات ينشئها فريق JEMZO. أرسل لنا اسم منشأتك ومدينتك.')}</p><a href="mailto:info@jemzo.online?subject=JEMZO%20Randevu">info@jemzo.online</a><button class="btn alt" data-a="mail">${LF.copied?L('Kopyalandı','تم النسخ'):L('E-postayı kopyala','نسخ البريد')}</button></div>`:''}<p class="legal"><button class="link" data-a="doc" data-v="help">${L('Şifremi unuttum','نسيت كلمة المرور')}</button><button class="link" data-a="doc" data-v="priv">${L('Gizlilik politikası','سياسة الخصوصية')}</button></p></div></main>`;
+const off=()=>navigator.onLine?'':`<p class="net" role="status">${L('Bağlantı yok. Son kaydedilen liste gösteriliyor.','لا يوجد اتصال بالإنترنت. تظهر آخر قائمة محفوظة.')}</p>`;
+addEventListener('online',()=>draw());addEventListener('offline',()=>draw());
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function enter(role){busy=false;LF={u:'',p:''};S.role=role;S.in=true;S.tab='home';S.only=null;S.day=null;if(S.perm==null)S.f={k:'perm'};draw()}
+function signIn(){if(busy)return;const u=LF.u.trim().toLowerCase(),i=[-1,...sf().map(x=>x[0])].find(i=>uname(i)==u);if(i==null||!LF.p){LF.err=LF.shake=true;draw();LF.shake=false;return}LF.err=false;LF.net=!navigator.onLine;if(LF.net){draw();return}busy=true;$('.login .btn')?.classList.add('busy');setTimeout(()=>enter(i),still()?0:900)}
+function app(nt,ns){if(S.in&&S.b=='h')return happ(nt,ns);const b=B(),sp=splash?`<div id="splash" data-a="skip"><div class="orb"><i></i><i></i><div class="badge"><img src="${LOGO}" alt=""></div></div><div class="word" aria-label="JEMZO AI">${[...'JEMZO AI'].map((c,i)=>`<span class="${i>5?'g':''}" style="animation-delay:${.45+i*.08}s">${c}</span>`).join('')}</div><div class="line"></div><div class="sub">Randevu</div></div>`:'';if(!S.in)return sp+(S.on=='login'?loginView():pickView())+sheet(ns);
+const un=b.log.filter(n=>!n.seen&&R[n.k][3]=='app'&&(S.role<0||n.s==S.role)).length;
+return`<header><div><h2>${esc(b.name)}</h2><span class="mut sm">${S.role<0?L('İşletme sahibi','المالك'):esc(b.staff[S.role])}</span></div><button class="ic" data-a="new" aria-label="${L('Elle randevu ekle','إضافة موعد يدوياً')}">${ic('plus')}</button><button class="ic" data-a="bell" aria-label="${L('Son bildirimler','آخر الإشعارات')}">${ic('bell')}${un?`<i>${un}</i>`:''}</button></header>${off()}<main class="${nt?'in':''}">${T[S.tab]()}</main><nav>${[['home','home','Bugün','اليوم'],['cal','cal','Takvim','التقويم'],['ntf','bell','Bildirimler','الإشعارات'],['cus','usr','Müşteriler','العملاء'],['set','set','Ayarlar','الإعدادات']].map(([k,i,t,a])=>`<button data-a="tab" data-v="${k}" class="${k=='ntf'?'mid':''}" ${S.tab==k?'aria-current="page"':''}><span>${ic(i)}</span>${L(t,a)}</button>`).join('')}</nav>${sheet(ns)}${S.lock?lockV():''}${S.push?`<div class="push drop" role="status"><button class="note" data-a="open" data-v="${S.push.id}"><span class="lg"><img src="${LOGO}" alt=""></span><span><b>${S.push.h}</b>${esc(S.push.x)}</span></button></div>`:''}${sp}`}
+const anyFree=(d,v,s)=>{const m=new Map;(s===''?sf().map(x=>x[0]):[+s]).forEach(i=>free(i,d,v).forEach(t=>m.has(t)||m.set(t,i)));return m};
+function site(){if(S.b=='h')return hsite();const b=B(),k=S.bk,bar=`<div style="display:flex;justify-content:flex-end;margin-bottom:12px">${langSel('sl',S.sp)}</div>`;if(k.v==null||b.xv.includes(k.v))k.v=svs()[0];if(k.s==null||b.xs.includes(+k.s)&&k.s!=='')k.s='';
+const da=k.done&&b.ap.find(a=>a.id==k.done);if(da)return bar+`<h2>${L('Randevunuz alındı','تم حجز موعدك')}</h2><div class="pass"><span>${esc(b.name)}</span><b>${dn(da.d)} ${hm(da.t)}</b><span>${svn(da.v)}${C()}${esc(b.staff[da.s])}</span></div><button class="btn" data-a="wal">${k.w?L('Karta eklendi','تمت إضافة البطاقة'):L('Wallet’a ekle','إضافة إلى Wallet')}</button><p class="mut" style="margin-top:12px">${L('Kartı ekleyen müşteri, işletmeye yaklaşınca kilit ekranında hatırlatma görebilir. Uygulama gerekmez.','مع هذه البطاقة قد يظهر تذكير على شاشة القفل عند الاقتراب من المكان، دون الحاجة إلى تطبيق.')}</p><button class="btn alt" data-a="again">${L('Yeni randevu al','حجز موعد آخر')}</button>`;
+if(!k.d||k.d<today()){k.d=today();while(!anyFree(k.d,k.v,k.s).size&&k.d<add(today(),13))k.d=add(k.d,1)}
+const m=anyFree(k.d,k.v,k.s);if(k.t!=null&&!m.has(+k.t))k.t=null;
+return bar+`<h2>${esc(b.name)}</h2><p class="mut">${L('İşletmenin kendi sitesi. Müşteri buradan randevu alır. İşletme ve isimler örnektir.','موقع النشاط الخاص، ومنه يحجز العميل. النشاط والأسماء للتجربة فقط.')}</p><p class="lb">${L('Hizmet','الخدمة')}</p>${chips(svs().map(i=>[i,svn(i)+C()+b.sv[i][2]+L(' dk',' دقيقة')]),'bv',k.v,1)}<p class="lb">${S.b=='k'?L('Kimden?','مع من؟'):L('Hekim','الطبيب')}</p>${chips([['',L('Fark etmez','لا فرق')],...sf()],'bs',k.s,1)}<p class="lb">${L('Gün','اليوم')}</p>${days(k.d,'bd')}<p class="lb">${L('Saat','الساعة')}</p>${m.size?chips([...m.keys()].sort((a,b)=>a-b).filter(t=>t%30==0).map(t=>[t,hm(t)]),'bt',k.t??'-',1):`<p class="mut">${L('Bu gün dolu, başka gün seçin.','هذا اليوم ممتلئ، يرجى اختيار يوم آخر.')}</p>`}<label for="bn">${L('Ad soyad','الاسم الكامل')}</label><input id="bn" data-b="n" value="${esc(k.n)}" maxlength="60" autocomplete="off"><label for="bp">${L('Telefon','الهاتف')}</label><input id="bp" data-b="p" type="tel" dir="ltr" value="${esc(k.p)}" maxlength="20" autocomplete="off"><label class="set" style="border:0;justify-content:flex-start;font-weight:400;padding-bottom:0"><input type="checkbox" id="bk" data-b="ok" ${k.ok?'checked':''}>${L('KVKK aydınlatma metnini okudum.','قرأت إشعار حماية البيانات (KVKK).')}</label><details><summary style="padding:8px 0;font-weight:600;cursor:pointer">${L('Metni göster','عرض النص')}</summary>${DOC.kvkk()[1].map(([a,b])=>`<p class="mut" style="margin-bottom:8px"><b>${a}:</b> ${esc(b)}</p>`).join('')}</details>${S.b=='k'?`<label class="set" style="border:0;justify-content:flex-start;font-weight:400"><input type="checkbox" id="bo" data-b="promo" ${k.promo?'checked':''}>${L('Kampanya mesajları almak istiyorum (isteğe bağlı).','أرغب في تلقي العروض (اختياري).')}</label>`:''}${k.err?`<p class="err" role="alert">${k.err}</p>`:''}<button class="btn" data-a="book">${L('Randevu al','حجز الموعد')}</button>`}
+let last='',lastF='',lastL='',lastP='';
+function draw(){const r=document.documentElement;lc=appL();r.lang=lc;r.dir=dirOf(lc);const sl=siteL();$('#site').lang=sl;$('#site').dir=dirOf(sl);r.dataset.look=S.look;document.body.dataset.view=S.view;
+const sg=(q,a,l,c)=>$(q).innerHTML=l.map(([v,t])=>`<button data-a="${a}" data-v="${v}" aria-pressed="${v==c}">${t}</button>`).join('');
+sg('#vseg','view',[['app',L('Uygulama','التطبيق')],['site',L('Müşteri sitesi','موقع العميل')]],S.view);sg('#bseg','biz',[['k',L('Kuaför','صالون')],['d',L('Diş kliniği','عيادة أسنان')],['h',Z('Otel','فندق','Hotel','Hotel','Hôtel','Отель')]],S.b);$('#lsw').innerHTML=langSel('lp',S.lp);
+const Q='main,.sheet,.chips,.cal',id=document.activeElement?.id,pos=[],key=S.b+S.tab+S.in+S.on+lc+S.view,fk=S.f?S.f.k+(S.f.r||S.f.d&&S.f.k=='doc'&&S.f.d||''):'',same=key==last&&fk==lastF;
+if(same)document.querySelectorAll(Q).forEach(e=>pos.push([e.scrollTop,e.scrollLeft]));const mt=key==last?$('#app main')?.scrollTop:0;
+lc=sl;$('#site').innerHTML=site();lc=appL();$('#app').innerHTML=app(key!=last,fk&&fk!=lastF);
+if(S.push&&S.push.x+S.push.h==lastP)$('.push')?.classList.remove('drop');lastP=S.push?S.push.x+S.push.h:'';
+if(same)document.querySelectorAll(Q).forEach((e,i)=>pos[i]&&([e.scrollTop,e.scrollLeft]=pos[i]));else if(mt)$('#app main').scrollTop=mt;if(!same&&!still())document.querySelectorAll('#app .trio b').forEach(e=>{const n=+e.textContent,t0=performance.now();if(!n)return;const f=t=>{const k=Math.min(1,(t-t0)/700);e.textContent=Math.round(n*k*(2-k));if(k<1)requestAnimationFrame(f)};e.textContent=0;requestAnimationFrame(f)});last=key;lastF=fk;if(id)document.getElementById(id)?.focus({preventScroll:true});save()}
+/* green ring, in the style of the JEMZO site */
+let ph=0,lt=0;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function ring(t){requestAnimationFrame(ring);const c=$('#rib');if(!c||document.hidden||S.lock||!c.clientWidth||t-lt<33||calm.matches&&c.dataset.k)return;lt=t;c.dataset.k=1;ph+=.012;const x=c.getContext('2d'),N=84;x.clearRect(0,0,540,540);x.lineWidth=1.6;
+for(let i=0;i<N;i++){const a=i/N*Math.PI*2,q=a+ph,px=270+Math.cos(a)*150,py=270+Math.sin(a)*150,w=74+Math.sin(a*2+ph*2)*16,h=22+18*Math.sin(q),s=.5+.5*Math.sin(q+.8);x.strokeStyle=S.look=='dark'?`rgba(${40+s*170|0},${140+s*110|0},${80+s*120|0},${.18+s*.42})`:`rgba(${10+s*50|0},${96+s*110|0},${50+s*80|0},${.2+s*.4})`;x.beginPath();x.ellipse(px,py,w,Math.abs(h)+5,a,0,7);x.stroke()}}
+requestAnimationFrame(ring);
+const digits=s=>ND(s).replace(/\D/g,'').length,bad=f=>!(f.n||'').trim()?L('Ad soyad yazın.','يرجى كتابة الاسم.'):digits(f.p)<8?L('Geçerli bir telefon yazın.','يرجى كتابة رقم هاتف صحيح.'):f.t==null?L('Bir saat seçin.','يرجى اختيار الوقت.'):'';
+function form(s,t){const f={k:'new',n:'',p:'',v:svs()[0],len:60,s:S.role<0?(s??sf()[0][0]):S.role,d:S.day||today(),t:t??null};while(t==null&&!free(f.s,f.d,f.v).length&&f.d<add(today(),13))f.d=add(f.d,1);S.f=f}
+const find=v=>B().ap.find(a=>a.id==v);
+const setL=(k,v)=>{S[k]=v;S.push=null;if(S.f)S.f.err='';S.bk.err='';S.warn=''};
+const A={view:v=>S.view=v,biz:v=>{S.b=v;S.role=-1;S.f=S.push=S.lock=S.only=null;S.bk={};S.q='';LF={u:'',p:''};if(!S.in)S.on='login'},lang:v=>setL('lp',v),tab:v=>{S.tab=v;S.warn=''},day:v=>S.day=v,only:v=>S.only=v===''?null:+v,
+open:v=>{S.push=null;B().log.forEach(n=>{if(n.id==v)n.seen=true});S.f={k:'view',id:v}},bell:()=>{B().log.forEach(n=>n.seen=true);S.f={k:'bell'}},x:()=>S.f=null,new:()=>form(),slot:v=>{const[s,t]=v.split('|').map(Number);form(s,t)},
+rule:v=>S.f={k:'rule',r:v,l:lc},rl:v=>S.f.l=v,tog:v=>B().r[v].on=!B().r[v].on,rv:v=>{const k=S.f.r,r=B().r[k];v=+v;if(R[k][6]){r.v=r.v.includes(v)?r.v.filter(x=>x!=v):[...r.v,v];if(!r.v.length)r.v=[v]}else r.v=[v]},rm:v=>{const x=B().r[S.f.r];x.i=+v;x.e={}},
+try:v=>{if(v=='chg'||v=='day'||R[v][3]=='app'){S.f=null;fire(v,nextA(),1)}else lock(steps(v,S.f?.l))},tour:()=>lock(steps()),nx:()=>{if(!S.lock)return;if(S.lock.i<S.lock.l.length-1){S.lock.i++;go()}else A.unlock()},unlock:()=>{clearTimeout(ltm);S.lock=null},
+fb:v=>{S.f.blk=v;S.f.err=''},fl:v=>S.f.len=+v,unblk:v=>{B().ap=B().ap.filter(a=>a.id!=v);S.f=null},
+doc:v=>{S.f=v=='perm'?{k:'perm'}:v=='exp'?{k:'exp',x:L('Tarih;Saat;Müşteri;Telefon;Hizmet;Personel;Durum','التاريخ;الوقت;العميل;الهاتف;الخدمة;الموظف;الحالة')+'\n'+sorted().map(a=>[a.d,hm(a.t),a.n,a.p,svn(a.v),B().staff[a.s],stn()[a.st]].join(';')).join('\n')}:{k:'doc',d:v}},perm:v=>{S.perm=v;S.f=null},
+sv:v=>{const x=v=='new'?null:B().sv[v];S.f={k:'sv',i:v,n:x?svn(v):'',m:x?x[2]:30}},svd:v=>S.f.m=+v,svs(){const f=S.f,n=f.n.trim(),b=B();if(!n){f.err=L('Hizmet adını yazın.','يرجى كتابة اسم الخدمة.');return}if(f.i=='new')b.sv.push([n,n,f.m]);else{const x=b.sv[f.i];b.ap.forEach(a=>{if(a.v==f.i&&!a.dur)a.dur=x[2]});if(n!=svn(f.i))x[0]=x[1]=n;x[2]=f.m}S.f=null},
+rmsv:v=>B().xv.push(+v),rmst:v=>{const n=sorted().filter(a=>a.s==v&&a.st=='ok'&&(a.d>today()||a.d==today()&&a.t>now())).length;if(n){S.warn=`${B().staff[v]}: ${n} `+L('yaklaşan randevu var, önce taşıyın','من المواعيد القادمة، يرجى نقلها أولاً');return}S.warn='';B().xs.push(+v);S.only=null},cl:v=>{const c=B().cl;v=+v;B().cl=c.includes(v)?c.filter(x=>x!=v):[...c,v]},flag:v=>{if(v=='look')S.look=S.look=='light'?'dark':'light';else B()[v]=!B()[v]},cul:v=>S.f.l=v,fv:v=>S.f.v=+v,fs:v=>S.f.s=+v,fd:v=>S.f.d=v,ft:v=>S.f.t=+v,
+savef(){const f=S.f,e=f.blk?(f.t==null?L('Bir saat seçin.','يرجى اختيار الوقت.'):''):bad(f);if(e){f.err=e;return}const b=B();if(f.blk)b.ap.push({id:'b'+Date.now(),blk:1,dur:f.len,n:'',p:'',v:0,s:f.s,d:f.d,t:f.t,src:'app',st:'ok'});else if(f.k=='edit'){const a=find(f.id);Object.assign(a,{n:f.n.trim(),p:ND(f.p),l:f.l||'tr',v:f.v,s:f.s,d:f.d,t:f.t,st:'ok'})}else b.ap.push({id:'a'+Date.now(),n:f.n.trim(),p:ND(f.p),v:f.v,s:f.s,d:f.d,t:f.t,l:f.l||'tr',src:'app',st:'ok'});S.day=f.d;S.tab='cal';S.f=null},
+st:v=>{const a=find(S.f.id),b=B();if(a.st=='x'&&v!='x'&&b.ap.some(o=>o!=a&&act(o)&&o.s==a.s&&o.d==a.d&&a.t<o.t+dur(o)&&o.t<a.t+dur(a))){A.edit(a.id);S.f.err=L('Bu saat doldu, yeni saat seçin.','هذا الوقت محجوز، يرجى اختيار وقت آخر.');return}a.st=v},
+edit:v=>{const a=find(v);S.f={k:'edit',id:a.id,n:a.n,p:a.p,l:a.l,v:a.v,s:a.s,d:a.d<today()?today():a.d,t:a.t}},msg:v=>{const a=find(v),l=a.l||'tr';S.f={k:'msg',l,x:fill(mt('h1',l),a,l)}},miss:v=>{const o=B().old.find(o=>o[3]==v);S.f={k:'msg',l:'tr',x:fill(mt('back','tr'),{n:o[0],t:B().open,d:today(),s:0})}},
+copy:()=>{const f=S.f;navigator.clipboard?.writeText(f.x).then(()=>{f.c=1;draw()},()=>{})},addstaff:()=>{const n=(S.ns||'').trim();if(n&&sf().length<8){B().staff.push(n);S.ns=''}},out:()=>{S.in=false;S.on='pick';S.f=null;LF={u:'',p:''}},
+skip:()=>{},pick:v=>{if(busy)return'keep';busy=true;$('.pick').classList.add('go');$(`.opt[data-v="${v}"]`).classList.add('win');setTimeout(()=>{busy=false;S.b=v;S.on='login';LF={u:'',p:''};S.bk={};draw()},still()?0:850);return'keep'},back:()=>{S.on='pick';LF={u:'',p:''}},eye:()=>{LF.show=!LF.show},demo:v=>{LF.u=uname(+v);LF.p='demo1234';LF.err=false},ask:()=>{LF.ask=!LF.ask},mail:()=>{navigator.clipboard?.writeText('info@jemzo.online').then(()=>{LF.copied=true;draw()},()=>{})},
+face:()=>{if(busy)return'keep';busy=true;const role=S.fid[S.b],d=document.createElement('div');d.className='scan';d.innerHTML=`<div class="box"><svg viewBox="0 0 24 24"><path d="M9 9v2M15 9v2M12 9v4h-1M9 16c2 1.500 4 1.500 6 0"/></svg></div><b>${L('Yüzünüz tanınıyor…','جارٍ التعرف على الوجه…')}</b>`;$('#app').append(d);setTimeout(()=>enter(role),still()?0:1400);return'keep'},fid:()=>{S.fid??={};if(S.fid[S.b]===S.role)delete S.fid[S.b];else S.fid[S.b]=S.role},askdel:()=>S.f={k:'del'},dodel:()=>{S.biz[S.b]=seed()[S.b];S.f=null;S.in=false;S.on='pick';delete S.fid?.[S.b];S.bk={}},
+bv:v=>S.bk.v=+v,bs:v=>S.bk.s=v,bd:v=>S.bk.d=v,bt:v=>S.bk.t=+v,again:()=>S.bk={},wal:()=>S.bk.w=1,
+book(){const k=S.bk,e=bad(k)||(!k.ok?L('Lütfen KVKK kutusunu işaretleyin.','يرجى تأكيد قراءة إشعار حماية البيانات.'):'');if(e){k.err=e;return}const s=anyFree(k.d,k.v,k.s).get(+k.t),a={id:'w'+Date.now(),n:k.n.trim(),p:ND(k.p),v:k.v,s,d:k.d,t:k.t,src:'web',l:siteL(),st:'ok',promo:!!k.promo};B().ap.push(a);S.bk={done:a.id};if(!S.in)S.role=-1;S.in=true;S.f=S.lock=null;S.tab='home';S.day=a.d;S.view='app';lc=appL();fire('ok',a);fire('new',a);scrollTo(0,0)}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;splash=false;lc=t.closest('#site')?siteL():appL();if(a=='shade'){if(e.target!==t)return;S.f=null}else if(A[a](t.dataset.v)==='keep')return;draw()});
+document.addEventListener('submit',e=>{e.preventDefault();splash=false;lc=appL();signIn()});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.l){LF[d.l]=t.value;return}if(d.r)(B().r[d.r].e??={})[S.f.l]=t.value;else if(d.g)S.f[d.g]=t.value;else if(d.b)S.bk[d.b]=t.type=='checkbox'?t.checked:t.value;else if(d.f){S[d.f]=t.value;if(d.f=='q'&&!e.isComposing){const p=t.selectionStart;draw();$('#q').setSelectionRange(p,p)}}save()});
+document.addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;if(c=='lp'||c=='sl'){setL(c=='lp'?'lp':'sp',e.target.value);draw();return}const b=B(),v=+e.target.value;if(c=='open'?v<b.close:v>b.open)b[c]=v;draw()});
+addEventListener('languagechange',()=>draw());
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&(S.f||S.lock)){S.lock?A.unlock():S.f=null;draw()}});
+setInterval(()=>{if(S.lock||S.f)return;const b=B();b.done??={};let hit=0;for(const a of b.ap){const m=a.t-now();if(a.d!=today()||a.st!='ok'||m<=0)continue;for(const v of b.r.pre.v){const k=a.id+a.d+a.t+'|'+v;if(m<=v&&m>v-5&&!b.done[k]){b.done[k]=1;fire('pre',a);hit=1}}}if(hit||S.tab=='home'&&!document.activeElement?.matches('input,select'))draw()},20000);
+/* ---------- hotel: rooms and nights instead of staff and time slots ---------- */
+const Z=(...v)=>v[{tr:0,ar:1,en:2,de:3,fr:4,ru:5}[lc]];
+ART.h='<svg class="art" viewBox="0 0 24 24" aria-hidden="true"><path class="d" pathLength="1" d="M2 21h20"/><path class="d" pathLength="1" d="M6 21V3h12v18"/><path class="d" pathLength="1" d="M2.5 21V10H6M18 10h3.5v11"/><path class="d" pathLength="1" d="M9.5 6.5h.01M14.5 6.5h.01M9.5 10h.01M14.5 10h.01M9.5 13.500h.01M14.5 13.500h.01"/><path class="d" pathLength="1" d="M10 21v-4h4v4"/></svg>';
+const TY=()=>[[Z('Standart','قياسية','Standard','Standard','Standard','Стандарт'),2],[Z('Deluxe','ديلوكس','Deluxe','Deluxe','Deluxe','Делюкс'),3],[Z('Aile odası','غرفة عائلية','Family room','Familienzimmer','Chambre familiale','Семейный'),4]];
+function hseed(){const t=today(),r=(a,rm,nights,g,n,l,src,st)=>({id:'h'+a+'_'+rm,rm,in:add(t,a),nights,g,n,p:'0555 000 01 '+(10+rm),l,src,st});
+return{name:'Deniz Otel',at:t,open:0,close:1440,cin:840,cout:720,sound:true,priv:false,staff:['Resepsiyon','Kat Hizmetleri'],sv:[],ap:[],xs:[],xv:[],cl:[],old:[],log:[],r:rules('k'),xr:[],
+hr:{new:1,cancel:1,arr:1,dep:1,clean:1,ok:1,pre:1,near:1,out:1,thx:1},msg:{},
+rooms:[['101',0,'clean'],['102',0,'dirty'],['103',0,'clean'],['201',1,'clean'],['202',1,'clean'],['301',2,'out']].map(([n,ty,cl])=>({n,ty,cl})),
+res:[r(-2,0,2,2,'Ayşe Demir','tr','web','in'),r(0,1,3,2,'Canan Er','de','web','ok'),r(0,3,2,3,'Nour Hassan','ar','web','ok'),r(-1,4,3,2,'Olga Ivanova','ru','web','in'),r(1,2,4,1,'Rana Yılmaz','en','app','ok'),r(3,0,2,2,'Mehmet Kaya','tr','web','ok')]}}
+S.biz.h??=hseed();
+{const h=S.biz.h;if(h.at<today()){const n=Math.round((new Date(today()+'T12:00')-new Date(h.at+'T12:00'))/864e5);h.res.forEach(a=>a.in=add(a.in,n));h.at=today()}}
+const H=()=>S.biz.h,hout=a=>add(a.in,a.nights),hact=a=>a.st=='ok'||a.st=='in';
+const hfree=(rm,d,n,skip)=>H().rooms[rm].cl!='out'&&!H().xr.includes(rm)&&!H().res.some(a=>a.id!=skip&&a.rm==rm&&hact(a)&&d<hout(a)&&a.in<add(d,n));
+const hrooms=()=>H().rooms.map((x,i)=>[i,x]).filter(([i])=>!H().xr.includes(i));
+const nN=n=>Z(n+' gece',aN(n),n+(n>1?' nights':' night'),n+(n>1?' Nächte':' Nacht'),n+(n>1?' nuits':' nuit'),n+' '+ru3(n,'ночь','ночи','ночей'));
+const aN=n=>arN(n,'ليلة','ليلتان','ليالٍ','ليلة'),ru3=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+const gP=n=>Z(n+' kişi',arN(n,'ضيف واحد','ضيفان','ضيوف','ضيفاً'),n+(n>1?' guests':' guest'),n+(n>1?' Gäste':' Gast'),n+(n>1?' personnes':' personne'),n+' '+ru3(n,'гость','гостя','гостей'));
+const rn=i=>Z('Oda','غرفة','Room','Zimmer','Chambre','Номер')+' '+iso8(H().rooms[i].n);
+/* guest messages in the guest's own language: tr ar en de fr ru */
+const HM={
+ok:['Merhaba {ad}, {otel} rezervasyonunuz alındı. Giriş: {tarih}, {gece}. Giriş saati {giris}.','مرحباً {ad}، تم تأكيد حجزك في {otel}. تاريخ الوصول: {tarih}، المدة: {gece}. الدخول من الساعة {giris}.','Hello {ad}, your booking at {otel} is confirmed. Arrival: {tarih}, {gece}. Check-in from {giris}.','Hallo {ad}, Ihre Buchung im {otel} ist bestätigt. Anreise: {tarih}, {gece}. Check-in ab {giris}.','Bonjour {ad}, votre réservation à {otel} est confirmée. Arrivée : {tarih}, {gece}. Arrivée possible dès {giris}.','Здравствуйте, {ad}! Ваша бронь в {otel} подтверждена. Заезд: {tarih}, {gece}. Заселение с {giris}.'],
+pre:['{ad}, yarın sizi bekliyoruz. Giriş saati {giris}. Tahmini varış saatinizi yazar mısınız?','{ad}، بانتظارك غداً. الدخول من الساعة {giris}. هل يمكنك إخبارنا بوقت وصولك المتوقع؟','{ad}, we look forward to seeing you tomorrow. Check-in from {giris}. What time do you expect to arrive?','{ad}, wir freuen uns auf morgen. Check-in ab {giris}. Wann werden Sie ungefähr ankommen?','{ad}, à demain. Arrivée possible dès {giris}. À quelle heure pensez-vous arriver ?','{ad}, ждём вас завтра. Заселение с {giris}. Во сколько вас ожидать?'],
+near:['{ad}, {otel} çok yakınınızda. Resepsiyonda adınızı söylemeniz yeterli.','{ad}، أنت قريب من {otel}. يكفي أن تذكر اسمك عند الاستقبال.','{ad}, you are close to {otel}. Just give your name at reception.','{ad}, Sie sind fast beim {otel}. Nennen Sie einfach an der Rezeption Ihren Namen.','{ad}, vous êtes tout près de {otel}. Donnez simplement votre nom à la réception.','{ad}, вы уже рядом с {otel}. Просто назовите своё имя на ресепшене.'],
+out:['{ad}, çıkış bugün saat {cikis}. Geç çıkış isterseniz bize yazın.','{ad}، موعد المغادرة اليوم الساعة {cikis}. إذا رغبت بمغادرة متأخرة فراسلنا.','{ad}, check-out is today at {cikis}. Message us if you need a late check-out.','{ad}, der Check-out ist heute um {cikis}. Schreiben Sie uns, falls Sie später abreisen möchten.','{ad}, le départ est aujourd’hui à {cikis}. Écrivez-nous pour un départ tardif.','{ad}, сегодня выезд в {cikis}. Если нужен поздний выезд, напишите нам.'],
+thx:['{ad}, {otel} olarak teşekkür ederiz. Memnun kaldıysanız kısa bir yorum yazar mısınız?','{ad}، شكراً لإقامتك في {otel}. إذا أعجبتك الإقامة، هل تكتب لنا تقييماً قصيراً؟','{ad}, thank you for staying at {otel}. If you enjoyed it, would you leave a short review?','{ad}, danke für Ihren Aufenthalt im {otel}. Wenn es Ihnen gefallen hat, schreiben Sie uns eine kurze Bewertung?','{ad}, merci pour votre séjour à {otel}. S’il vous a plu, pourriez-vous laisser un court avis ?','{ad}, спасибо, что остановились в {otel}. Если вам понравилось, оставьте короткий отзыв.']};
+const li={tr:0,ar:1,en:2,de:3,fr:4,ru:5};
+const htpl=(k,l)=>H().msg[k+l]??HM[k][li[l]];
+function hfill(k,a,l){const keep=lc;lc=l;const x=htpl(k,l).replace(/\{(ad|otel|tarih|gece|giris|cikis)\}/g,(_,v)=>iso8({ad:a.n.split(' ')[0],otel:H().name,tarih:fmt(a.in,{day:'numeric',month:'long'},LO[l]),gece:nN(a.nights),giris:hm(H().cin),cikis:hm(H().cout)}[v],l));lc=keep;return x}
+/* [icon, to staff?, title] */
+const HR={new:['bell',1,()=>Z('Siteden yeni rezervasyon','حجز جديد من الموقع','New online booking','Neue Online-Buchung','Nouvelle réservation en ligne','Новая бронь с сайта')],
+cancel:['swap',1,()=>Z('İptal veya değişiklik','إلغاء أو تعديل','Cancellation or change','Storno oder Änderung','Annulation ou modification','Отмена или изменение')],
+arr:['sun',1,()=>Z('Bugünkü girişler','الواصلون اليوم','Today’s arrivals','Heutige Anreisen','Arrivées du jour','Заезды сегодня')],
+dep:['clk',1,()=>Z('Çıkış saati yaklaşıyor','اقترب موعد المغادرة','Check-out time is near','Check-out steht an','L’heure du départ approche','Скоро время выезда')],
+clean:['ok',1,()=>Z('Temizlenecek oda','غرفة بحاجة إلى تنظيف','Room to clean','Zimmer zu reinigen','Chambre à nettoyer','Номер нужно убрать')],
+ok:['ok',0,()=>Z('Rezervasyon onayı','تأكيد الحجز','Booking confirmation','Buchungsbestätigung','Confirmation de réservation','Подтверждение брони')],
+pre:['cal',0,()=>Z('Girişten bir gün önce','قبل الوصول بيوم','Day before arrival','Tag vor der Anreise','La veille de l’arrivée','За день до заезда')],
+near:['pin',0,()=>Z('Misafir yakındayken','عند اقتراب الضيف','Guest is nearby','Gast ist in der Nähe','Client à proximité','Гость рядом')],
+out:['back',0,()=>Z('Çıkış günü hatırlatması','تذكير يوم المغادرة','Check-out reminder','Check-out-Erinnerung','Rappel de départ','Напоминание о выезде')],
+thx:['star',0,()=>Z('Konaklamadan sonra','بعد الإقامة','After the stay','Nach dem Aufenthalt','Après le séjour','После проживания')]};
+const hinfo=a=>`${rn(a.rm)}${C()}${dn(a.in)}${C()}${nN(a.nights)}`+(H().priv?'':`${C()}${iso8(a.n)}`);
+function hfire(k,a,test){const b=H();if(!b.hr[k]&&!test)return;if(!test){b.log.unshift({k,id:a.id,at:hm(now()),seen:false});b.log.length>40&&b.log.pop()}
+S.push={id:a.id,h:HR[k][2](),x:k=='clean'?rn(a.rm):hinfo(a)};chime();clearTimeout(ptm);ptm=setTimeout(()=>{S.push=null;draw()},7000)}
+const HST={ok:()=>Z('Bekleniyor','منتظر','Expected','Erwartet','Attendu','Ожидается'),in:()=>Z('İçeride','مقيم','In house','Im Haus','Sur place','Проживает'),out:()=>Z('Çıktı','غادر','Left','Abgereist','Parti','Выехал'),x:()=>Z('İptal','ملغى','Cancelled','Storniert','Annulé','Отменено')};
+const CL={clean:()=>Z('Temiz','نظيفة','Clean','Sauber','Propre','Убран'),dirty:()=>Z('Temizlenecek','تحتاج تنظيفاً','To clean','Zu reinigen','À nettoyer','Убрать'),out:()=>Z('Kullanım dışı','خارج الخدمة','Out of order','Gesperrt','Hors service','Не работает')};
+const hrow=(a,btn)=>`<div class="hrow"><button data-a="open" data-v="${a.id}"><b>${esc(a.n)}</b><span class="mut sm">${rn(a.rm)}${C()}${nN(a.nights)}${C()}${gP(a.g)}</span></button>${btn||`<span class="tag">${HST[a.st]()}</span>`}</div>`;
+const none=()=>`<p class="mut">${Z('Kayıt yok.','لا يوجد.','Nothing here.','Nichts vorhanden.','Rien pour le moment.','Пока пусто.')}</p>`;
+function hroomList(){return(S.hw?`<p class="err" role="alert">${esc(S.hw)}</p>`:'')+hrooms().map(([i,x])=>{const occ=H().res.find(a=>a.rm==i&&a.st=='in');return`<div class="hrow"><span><b>${rn(i)}</b><span class="mut sm">${TY()[x.ty][0]}${occ?C()+iso8(esc(occ.n)):''}</span></span><button class="chip cl-${x.cl}" data-a="hcl" data-v="${i}">${CL[x.cl]()}</button></div>`}).join('')+`<p class="mut sm" style="margin-top:12px">${Z('Durumu değiştirmek için dokunun.','اضغط على الحالة لتغييرها.','Tap a status to change it.','Zum Ändern auf den Status tippen.','Touchez l’état pour le changer.','Нажмите на статус, чтобы изменить.')}</p>`}
+const hmn=(t,a,k)=>`<button class="menu" data-a="doc" data-v="${k}">${L(t,a)}<span></span></button>`,hrem=(a,v,l)=>`<button class="rm" data-a="${a}" data-v="${v}" aria-label="${L('Kaldır','حذف')} ${esc(l)}">${ic('x')}</button>`;
+const HT={
+home(){const t=today(),l=H().res,arr=l.filter(a=>a.in==t&&hact(a)),dep=l.filter(a=>hout(a)<=t&&a.st=='in'),inn=l.filter(a=>a.st=='in'),
+ci=a=>`<button class="chip go" data-a="hin" data-v="${a.id}">${Z('Giriş yap','تسجيل دخول','Check in','Einchecken','Arrivée','Заселить')}</button>`,co=a=>`<button class="chip go" data-a="hout" data-v="${a.id}">${Z('Çıkış yap','تسجيل مغادرة','Check out','Auschecken','Départ','Выселить')}</button>`;
+return`<div class="trio"><div><b>${arr.filter(a=>a.st=='ok').length}</b><span>${Z('Giriş','وصول','Arrivals','Anreisen','Arrivées','Заезды')}</span></div><div><b>${dep.length}</b><span>${Z('Çıkış','مغادرة','Departures','Abreisen','Départs','Выезды')}</span></div><div><b>${hrooms().filter(([i,x])=>x.cl!='out'&&!inn.some(a=>a.rm==i)).length}</b><span>${Z('Boş oda','غرف شاغرة','Vacant','Frei','Libres','Свободно')}</span></div></div>`
++(S.hw?`<p class="err" role="alert">${esc(S.hw)}</p>`:'')
++`<h3>${HR.arr[2]()}</h3>${arr.map(a=>hrow(a,a.st=='ok'?ci(a):'')).join('')||none()}<h3 style="margin-top:22px">${Z('Bugünkü çıkışlar','المغادرون اليوم','Today’s departures','Heutige Abreisen','Départs du jour','Выезды сегодня')}</h3>${dep.map(a=>hrow(a,co(a))).join('')||none()}<h3 style="margin-top:22px">${HST.in()}</h3>${inn.filter(a=>hout(a)>t).map(a=>hrow(a)).join('')||none()}`},
+cal(){const t=today(),ds=[...Array(14)].map((_,i)=>add(t,i));return`<div class="hcal"><div class="hg"><span></span>${ds.map(d=>`<small>${fmt(d,{weekday:'short'})}<b>${fmt(d,{day:'numeric'})}</b></small>`).join('')}${hrooms().map(([i,x])=>`<span><b>${esc(x.n)}</b></span>`+ds.map(d=>{const a=H().res.find(a=>a.rm==i&&hact(a)&&a.in<=d&&d<hout(a));return a?`<button class="bk ${a.st}" data-a="open" data-v="${a.id}" aria-label="${esc(a.n)}">${a.in==d||d==t?esc(a.n.split(' ')[0]):''}</button>`:x.cl=='out'?'<i></i>':`<button data-a="hcell" data-v="${i}|${d}" aria-label="${x.n} ${d}"></button>`}).join('')).join('')}</div></div><p class="mut sm" style="margin-top:12px">${Z('Boş kutuya dokunup rezervasyon ekleyin.','اضغط على خانة فارغة لإضافة حجز.','Tap an empty box to add a booking.','Leeres Feld antippen, um zu buchen.','Touchez une case vide pour réserver.','Нажмите пустую клетку, чтобы забронировать.')}</p>`},
+ntf(){if(S.role>=0)return`<p class="mut">${Z('Bildirimleri işletme sahibi ayarlar.','المالك هو من يضبط الإشعارات.','The owner manages alerts.','Der Inhaber verwaltet die Hinweise.','Le propriétaire gère les alertes.','Уведомления настраивает владелец.')}</p>`;
+const it=k=>`<div class="rule"><button data-a="hrule" data-v="${k}">${ic(HR[k][0])}<span><b>${HR[k][2]()}</b></span></button>${sw('htog',k,H().hr[k],HR[k][2]())}</div>`;
+return`<h3 style="margin-bottom:10px">${Z('Size gelir','تصلك أنت','Sent to you','An Sie','Pour vous','Вам')}</h3>${Object.keys(HR).filter(k=>HR[k][1]).map(it).join('')}<h3 style="margin:22px 0 10px">${Z('Misafire gider','تُرسل إلى الضيف','Sent to the guest','An den Gast','Au client','Гостю')}</h3>${Object.keys(HR).filter(k=>!HR[k][1]).map(it).join('')}`},
+cus(){return hroomList()},
+set(){const own=S.role<0,tm=(id,v)=>`<select id="${id}" data-c="${id}">${[...Array(33)].map((_,i)=>420+i*30).map(x=>`<option value="${x}" ${x==v?'selected':''}>${hm(x)}</option>`).join('')}</select>`;
+return`<h3>${L('Dil','اللغة')}</h3>${chips([['auto',L('Telefonun dili','لغة الهاتف')],...Object.entries(LN)],'lang',S.lp||'auto',1)}`
++(own?`<label for="cin">${Z('Giriş saati','وقت الدخول','Check-in time','Check-in-Zeit','Heure d’arrivée','Время заезда')}</label>${tm('cin',H().cin)}<label for="cout">${Z('Çıkış saati','وقت المغادرة','Check-out time','Check-out-Zeit','Heure de départ','Время выезда')}</label>${tm('cout',H().cout)}
+<h3 style="margin-top:22px">${Z('Odalar','الغرف','Rooms','Zimmer','Chambres','Номера')}</h3>${S.hw?`<p class="err" role="alert">${esc(S.hw)}</p>`:''}${hrooms().map(([i,x])=>`<div class="set"><b>${rn(i)}${C()}${TY()[x.ty][0]}</b>${hrem('hrm',i,x.n)}</div>`).join('')}<label for="nr">${Z('Yeni oda numarası','رقم الغرفة الجديدة','New room number','Neue Zimmernummer','Nouveau numéro de chambre','Номер новой комнаты')}</label><input id="nr" data-f="nr" value="${esc(S.nr||'')}" maxlength="8">${chips(TY().map((x,i)=>[i,x[0]]),'hty',S.hty||0,1)}<button class="btn alt" data-a="hadd">${Z('Oda ekle','إضافة غرفة','Add room','Zimmer hinzufügen','Ajouter une chambre','Добавить номер')}</button>`:'')
++`<p class="mut sm" style="margin-top:22px">${Z('Kimlik bildirimi (KBS) bu uygulamadan yapılmaz. Kimlik veya pasaport numarası kaydedilmez.','هذا التطبيق لا يرسل بلاغ الهوية الرسمي (KBS)، ولا يحفظ أرقام الهوية أو جوازات السفر.','Official guest ID reporting (KBS) is not done by this app. No ID or passport numbers are stored.','Die amtliche Gästemeldung (KBS) erfolgt nicht über diese App. Ausweisnummern werden nicht gespeichert.','La déclaration officielle des clients (KBS) n’est pas faite par cette application. Aucun numéro de pièce d’identité n’est enregistré.','Официальная регистрация гостей (KBS) через это приложение не выполняется. Номера документов не сохраняются.')}</p>
+<h3 style="margin-top:22px">${L('Gizlilik ve destek','الخصوصية والدعم')}</h3>${S.perm!='yes'?`<p class="mut sm">${L('Bildirimler kapalı. iPhone Ayarlar > Bildirimler bölümünden açın.','الإشعارات متوقفة. فعّلها من إعدادات iPhone ثم الإشعارات.')}</p>`:''}${hmn('Gizlilik politikası','سياسة الخصوصية','priv')}${hmn('KVKK aydınlatma metni','إشعار حماية البيانات KVKK','kvkk')}${hmn('Kullanım koşulları','شروط الاستخدام','terms')}${hmn('Destek ve iletişim','الدعم والتواصل','help')}
+<div style="margin-top:20px"><button class="btn alt" data-a="out">${L('Çıkış yap','تسجيل الخروج')}</button><button class="btn red" data-a="askdel">${own?L('Hesabı ve verileri sil','حذف الحساب والبيانات'):L('Hesabımı sil','حذف حسابي')}</button></div>`}};
+function happ(nt,ns){const b=H(),maid=S.role==1;if(maid&&!['cus','set'].includes(S.tab))S.tab='cus';
+const nav=[['home','home',Z('Bugün','اليوم','Today','Heute','Aujourd’hui','Сегодня')],['cal','cal',Z('Takvim','التقويم','Calendar','Kalender','Agenda','Календарь')],['ntf','bell',Z('Bildirimler','الإشعارات','Alerts','Hinweise','Alertes','Уведомл.')],['cus','usr',Z('Odalar','الغرف','Rooms','Zimmer','Chambres','Номера')],['set','set',Z('Ayarlar','الإعدادات','Settings','Optionen','Réglages','Настройки')]].filter(x=>!maid||x[0]=='cus'||x[0]=='set');
+const un=b.log.filter(n=>!n.seen).length;
+return`<header><div><h2>${esc(b.name)}</h2><span class="mut sm">${S.role<0?L('İşletme sahibi','المالك'):esc(b.staff[S.role])}</span></div>${maid?'':`<button class="ic" data-a="new" aria-label="${L('Elle randevu ekle','إضافة موعد يدوياً')}">${ic('plus')}</button><button class="ic" data-a="bell" aria-label="${L('Son bildirimler','آخر الإشعارات')}">${ic('bell')}${un?`<i>${un}</i>`:''}</button>`}</header>${off()}<main class="${nt?'in':''}">${HT[S.tab]()}</main><nav style="grid-template-columns:repeat(${nav.length},1fr)">${nav.map(([k,i,t])=>`<button data-a="tab" data-v="${k}" class="${k=='ntf'?'mid':''}" ${S.tab==k?'aria-current="page"':''}><span>${ic(i)}</span>${t}</button>`).join('')}</nav>${sheet(ns)}${S.push?`<div class="push drop" role="status"><button class="note" data-a="open" data-v="${S.push.id}"><span class="lg"><img src="${LOGO}" alt=""></span><span><b>${S.push.h}</b>${esc(S.push.x)}</span></button></div>`:''}`}
+const bDone=()=>`<button class="btn alt" data-a="x">${L('Tamam','تم')}</button>`;
+const nights=(cur,act)=>chips([1,2,3,4,5,7,10,14].map(n=>[n,nN(n)]),act,cur);
+const lab=(n,p)=>[Z('Ad soyad','الاسم الكامل','Full name','Vor- und Nachname','Nom complet','Имя и фамилия'),Z('Telefon','الهاتف','Phone','Telefon','Téléphone','Телефон')];
+/* returns null for the sheets shared with the other businesses */
+function hsheet(nw){const f=S.f;if(!f||!['hform','view','bell','hrule','hmsg'].includes(f.k))return null;let h='';const b=H();
+if(f.k=='hform'){const free=hrooms().filter(([i])=>hfree(i,f.d,f.nn));if(!free.some(([i])=>i==f.rm))f.rm=free[0]?.[0]??null;
+h=`<h2>${Z('Yeni rezervasyon','حجز جديد','New booking','Neue Buchung','Nouvelle réservation','Новая бронь')}</h2><label for="hn">${lab()[0]}</label><input id="hn" data-g="n" value="${esc(f.n)}" maxlength="60"><label for="hp">${lab()[1]}</label><input id="hp" data-g="p" value="${esc(f.p)}" inputmode="tel" dir="ltr">${days(f.d,'hfd')}${nights(f.nn,'hfn')}${free.length?chips(free.map(([i,x])=>[i,x.n+' '+TY()[x.ty][0]]),'hfr',f.rm,1):`<p class="err">${Z('Bu tarihlerde boş oda yok.','لا توجد غرفة شاغرة في هذه التواريخ.','No room free for these dates.','Kein Zimmer frei.','Aucune chambre libre.','Нет свободных номеров.')}</p>`}${f.err?`<p class="err" role="alert">${esc(f.err)}</p>`:''}<button class="btn" data-a="hsave">${Z('Kaydet','حفظ','Save','Speichern','Enregistrer','Сохранить')}</button><button class="btn alt" data-a="x">${L('Kaldır','حذف')&&Z('Vazgeç','إلغاء','Close','Schließen','Fermer','Закрыть')}</button>`}
+else if(f.k=='view'){const a=b.res.find(a=>a.id==f.id);if(!a){S.f=null;return''}const l=a.l||'tr';
+h=`<h2>${esc(a.n)}</h2><p>${rn(a.rm)}${C()}${TY()[b.rooms[a.rm].ty][0]}<br>${dn(a.in)} ← → ${dn(hout(a))}${C()}${nN(a.nights)}${C()}${gP(a.g)}<br><span dir="ltr">${esc(a.p)}</span>${C()}${LN[l]}${C()}${HST[a.st]()}</p><p class="msg" dir="${dirOf(l)}" lang="${l}" style="margin-top:12px">${esc(hfill(a.st=='out'?'thx':a.st=='in'?'out':'ok',a,l))}</p><p class="mut sm">${L('Gerçek uygulamada mesaj doğrudan WhatsApp’ta açılır.','في التطبيق الفعلي تُفتح الرسالة مباشرة في واتساب.')}</p>${a.st=='ok'?`<button class="btn red" data-a="hcancel" data-v="${a.id}">${Z('Rezervasyonu iptal et','إلغاء الحجز','Cancel booking','Buchung stornieren','Annuler la réservation','Отменить бронь')}</button>`:''}${bDone()}`}
+else if(f.k=='bell')h=`<h2>${L('Son bildirimler','آخر الإشعارات')}</h2>${b.log.map(n=>{const a=b.res.find(a=>a.id==n.id);return a?`<button class="row" data-a="open" data-v="${a.id}"><time>${n.at}</time><span><b>${HR[n.k][2]()}</b><span class="mut sm">${hinfo(a)}</span></span></button>`:''}).join('')||none()}${bDone()}`;
+else if(f.k=='hrule'){const k=f.r;h=`<h2>${HR[k][2]()}</h2>`+(HR[k][1]?`<button class="btn" data-a="htry" data-v="${k}">${L('Telefonda göster','عرض على الهاتف')}</button>`:`<p class="lb">${L('Mesaj dili','لغة الرسالة')}</p>${chips(Object.entries(LN),'hrl',f.l)}<label for="hm">${Z('Mesaj','الرسالة','Message','Nachricht','Message','Сообщение')}</label><textarea id="hm" data-hm="${k}${f.l}" dir="${dirOf(f.l)}" lang="${f.l}" style="height:130px">${esc(htpl(k,f.l))}</textarea><p class="mut sm">${Z('Süslü parantez içindekiler otomatik doldurulur.','الكلمات بين القوسين تُعبّأ تلقائياً.','Words in braces are filled in automatically.','Wörter in Klammern werden automatisch ausgefüllt.','Les mots entre accolades sont remplis automatiquement.','Слова в фигурных скобках подставляются автоматически.')}</p><button class="btn" data-a="hpre" data-v="${k}">${L('Telefonda göster','عرض على الهاتف')}</button>`)+bDone()}
+else h=`<h2>${L('WhatsApp mesajı','رسالة WhatsApp')}</h2><p class="msg" dir="${dirOf(f.l)}" lang="${f.l}">${esc(f.x)}</p>${bDone()}`;
+return`<div class="shade" data-a="shade"><div class="sheet ${nw?'in':''}" role="dialog" aria-modal="true">${h}</div></div>`}
+function hsite(){const b=H(),k=S.bk,bar=`<div style="display:flex;justify-content:flex-end;margin-bottom:12px">${langSel('sl',S.sp)}</div>`,da=k.done&&b.res.find(a=>a.id==k.done);
+if(da)return bar+`<h2>${Z('Rezervasyonunuz alındı','تم تأكيد حجزك','You’re booked','Gebucht','C’est réservé','Бронь принята')}</h2><div class="pass"><span>${esc(b.name)}</span><b>${dn(da.in)}${C()}${nN(da.nights)}</b><span>${TY()[b.rooms[da.rm].ty][0]}${C()}${gP(da.g)}</span></div><button class="btn" data-a="wal">${k.w?L('Karta eklendi','تمت إضافة البطاقة'):L('Wallet’a ekle','إضافة إلى Wallet')}</button><button class="btn alt" data-a="again">${L('Yeni randevu al','حجز موعد آخر')}</button>`;
+k.d||=today();if(k.d<today())k.d=today();k.nn||=2;k.g||=2;const m=new Map;hrooms().forEach(([i,x])=>{if(TY()[x.ty][1]>=k.g&&!m.has(x.ty)&&hfree(i,k.d,k.nn))m.set(x.ty,i)});if(!m.has(k.ty))k.ty=m.keys().next().value;
+return bar+`<h2>${esc(b.name)}</h2><p class="mut">${Z('Otelin kendi sitesi. Otel ve isimler örnektir.','موقع الفندق الخاص. الفندق والأسماء للتجربة فقط.','The hotel’s own site. Hotel and names are examples.','Die Seite des Hotels. Hotel und Namen sind Beispiele.','Le site de l’hôtel. Noms fictifs.','Сайт отеля. Названия и имена вымышлены.')}</p>
+<p class="lb">${Z('Giriş tarihi','تاريخ الوصول','Arrival date','Anreise','Date d’arrivée','Дата заезда')}</p>${days(k.d,'hbd')}<p class="lb">${Z('Gece sayısı','عدد الليالي','Nights','Nächte','Nuits','Ночей')}</p>${nights(k.nn,'hbn')}<p class="lb">${Z('Kişi sayısı','عدد الضيوف','Guests','Gäste','Personnes','Гостей')}</p>${chips([1,2,3,4].map(n=>[n,gP(n)]),'hbg',k.g,1)}<p class="lb">${Z('Oda tipi','نوع الغرفة','Room type','Zimmertyp','Type de chambre','Тип номера')}</p>${m.size?chips([...m.keys()].sort().map(t=>[t,TY()[t][0]]),'hbt',k.ty,1):`<p class="err">${Z('Bu tarihlerde boş oda yok.','لا توجد غرفة شاغرة في هذه التواريخ.','No room free for these dates.','Kein Zimmer frei.','Aucune chambre libre.','Нет свободных номеров.')}</p>`}
+<label for="hsn">${lab()[0]}</label><input id="hsn" data-b="n" value="${esc(k.n||'')}" maxlength="60" autocomplete="name"><label for="hsp">${lab()[1]}</label><input id="hsp" data-b="p" value="${esc(k.p||'')}" inputmode="tel" autocomplete="tel" dir="ltr"><label class="chk"><input type="checkbox" data-b="ok" ${k.ok?'checked':''}> ${L('KVKK aydınlatma metnini okudum.','قرأت إشعار حماية البيانات KVKK.')}</label>${k.err?`<p class="err" role="alert">${esc(k.err)}</p>`:''}<button class="btn" data-a="hbook">${Z('Rezervasyon yap','تأكيد الحجز','Book','Buchen','Réserver','Забронировать')}</button>`}
+const hbad=(n,p)=>!(n||'').trim()?L('Ad soyad yazın.','يرجى كتابة الاسم.'):digits(p)<8?L('Geçerli bir telefon yazın.','يرجى كتابة رقم هاتف صحيح.'):'';
+function hform(rm,d){S.f={k:'hform',n:'',p:'',rm:rm??null,d:d||today(),nn:1}}
+const hfind=v=>H().res.find(a=>a.id==v),dirty=a=>{H().rooms[a.rm].cl='dirty';hfire('clean',a)};
+Object.assign(A,{
+new:()=>S.b=='h'?hform():form(),
+dodel:()=>{S.biz[S.b]=S.b=='h'?hseed():seed()[S.b];S.f=null;S.in=false;S.on='pick';delete S.fid?.[S.b];S.bk={}},
+hcell:v=>{const[r,d]=v.split('|');hform(+r,d)},
+hin:v=>{const a=hfind(v),r=H().rooms[a.rm],busyRoom=H().res.some(o=>o!=a&&o.rm==a.rm&&o.st=='in');S.hw='';if(r.cl!='clean'||busyRoom){S.hw=rn(a.rm)+': '+Z('oda henüz hazır değil.','الغرفة غير جاهزة بعد.','the room is not ready yet.','Zimmer noch nicht fertig.','la chambre n’est pas prête.','номер ещё не готов.');return}a.st='in'},
+hout:v=>{const a=hfind(v);a.st='out';S.hw='';dirty(a)},
+hcl:v=>{const r=H().rooms[+v],o=['clean','dirty','out'];S.hw='';const nx=o[(o.indexOf(r.cl)+1)%3];if(nx=='out'&&H().res.some(a=>a.rm==+v&&hact(a)&&hout(a)>today())){r.cl='clean';S.hw=Z('Bu odada rezervasyon var.','يوجد حجز على هذه الغرفة.','This room has bookings.','Für dieses Zimmer gibt es Buchungen.','Cette chambre a des réservations.','На этот номер есть брони.');return}r.cl=nx},
+hcancel:v=>{const a=hfind(v);a.st='x';S.f=null;hfire('cancel',a)},
+hrule:v=>S.f={k:'hrule',r:v,l:lc},hrl:v=>S.f.l=v,htog:v=>H().hr[v]=!H().hr[v],
+htry:v=>{S.f=null;const a=H().res.find(hact)||H().res[0];if(a)hfire(v,a,1)},
+hpre:v=>{const a=H().res.find(hact)||H().res[0];if(!a)return;const l=S.f.l;S.f={k:'hmsg',l,x:hfill(v,a,l)}},
+hfd:v=>S.f.d=v,hfn:v=>S.f.nn=+v,hfr:v=>S.f.rm=+v,
+hsave:()=>{const f=S.f,e=hbad(f.n,f.p)||(f.rm==null||!hfree(f.rm,f.d,f.nn)?Z('Bu tarihlerde boş oda yok.','لا توجد غرفة شاغرة في هذه التواريخ.','No room free for these dates.','Kein Zimmer frei.','Aucune chambre libre.','Нет свободных номеров.'):'');if(e){f.err=e;return}H().res.push({id:'m'+Date.now(),rm:f.rm,in:f.d,nights:f.nn,g:1,n:f.n.trim(),p:ND(f.p),l:'tr',src:'app',st:'ok'});S.f=null;S.tab='cal'},
+hbd:v=>S.bk.d=v,hbn:v=>S.bk.nn=+v,hbg:v=>S.bk.g=+v,hbt:v=>S.bk.ty=+v,
+hbook:()=>{const k=S.bk;let e=hbad(k.n,k.p)||(!k.ok?L('Lütfen KVKK kutusunu işaretleyin.','يرجى تأكيد قراءة إشعار حماية البيانات.'):'');const r=hrooms().find(([i,x])=>x.ty==k.ty&&TY()[x.ty][1]>=k.g&&hfree(i,k.d,k.nn));if(!e&&!r)e=Z('Bu tarihlerde boş oda yok.','لا توجد غرفة شاغرة في هذه التواريخ.','No room free for these dates.','Kein Zimmer frei.','Aucune chambre libre.','Нет свободных номеров.');if(e){k.err=e;return}
+const a={id:'w'+Date.now(),rm:r[0],in:k.d,nights:k.nn,g:k.g,n:k.n.trim(),p:ND(k.p),l:siteL(),src:'web',st:'ok'};H().res.push(a);if(!S.in)S.role=-1;S.in=true;S.bk={done:a.id};lc=appL();hfire('new',a)},
+hty:v=>S.hty=+v,
+hadd:()=>{const n=(S.nr||'').trim();if(!n||H().rooms.some((x,i)=>x.n==n&&!H().xr.includes(i)))return;H().rooms.push({n,ty:S.hty||0,cl:'clean'});S.nr=''},
+hrm:v=>{S.hw='';if(H().res.some(a=>a.rm==+v&&hact(a))){S.hw=Z('Bu odada rezervasyon var.','يوجد حجز على هذه الغرفة.','This room has bookings.','Für dieses Zimmer gibt es Buchungen.','Cette chambre a des réservations.','На этот номер есть брони.');return}H().xr.push(+v)}});
+for(const k of['tab','x','out']){const f=A[k];A[k]=v=>{S.hw='';return f(v)}}
+document.addEventListener('input',e=>{const k=e.target.dataset.hm;if(k)H().msg[k]=e.target.value});
+/* ---------- server sync (salon and dental). Injected into the app build by web.py ---------- */
+const CFG={url:'https://hmuermouausdvaluupzx.supabase.co',key:'sb_publishable_EA180tC1tzuNbC8399pwgQ_VhMtZuyS',domain:'users.jemzo.online'};
+const SK='jemzo-session';
+let ses=null,busyNet=false;
+try{ses=JSON.parse(localStorage.getItem(SK))}catch{}
+const keep=()=>{try{ses?localStorage.setItem(SK,JSON.stringify(ses)):localStorage.removeItem(SK)}catch{}};
+function toast(t){$('#toast')?.remove();const d=document.createElement('div');d.id='toast';d.setAttribute('role','alert');d.textContent=t;d.style.cssText='position:fixed;left:16px;right:16px;bottom:96px;z-index:999;padding:14px 16px;border-radius:14px;background:#b3261e;color:#fff;font-weight:700;text-align:center';document.body.append(d);setTimeout(()=>d.remove(),6000)}
+const tell=()=>Z('Sunucuya kaydedilemedi. Liste yenilendi.','تعذر الحفظ على الخادم. تم تحديث القائمة.','Could not save to the server. The list was reloaded.','Speichern fehlgeschlagen. Liste neu geladen.','Échec de l’enregistrement. Liste rechargée.','Не удалось сохранить. Список обновлён.');
+
+async function auth(grant,body){
+  const r=await fetch(`${CFG.url}/auth/v1/token?grant_type=${grant}`,{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(Error('auth'),{status:r.status});
+  ses={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in-60)*1000,biz:ses?.biz};keep();
+}
+async function api(path,method='GET',body){
+  if(!ses)throw Error('out');
+  if(Date.now()>ses.exp)await auth('refresh_token',{refresh_token:ses.rt});
+  const r=await fetch(`${CFG.url}/rest/v1/${path}`,{method,headers:{apikey:CFG.key,Authorization:'Bearer '+ses.at,'Content-Type':'application/json',Prefer:'return=minimal'},body:body&&JSON.stringify(body)});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw Object.assign(Error(j.message||'http'),{status:r.status,code:j.code})}
+  return r.status==204||method!='GET'?null:r.json();
+}
+
+/* local shapes <-> server rows */
+const ST={ok:'booked',came:'done',no:'no_show',x:'cancelled'},TS={booked:'ok',done:'came',no_show:'no',cancelled:'x'};
+const stamp=(d,t)=>{const x=new Date(d+'T00:00');x.setMinutes(t);return x.toISOString()};
+const tel=p=>ND(p||'').replace(/[^0-9+]/g,'');
+function bookingRow(b,a){
+  const r={id:a.id,business_id:ses.biz,resource_id:b.rid[a.s],starts_at:stamp(a.d,a.t),ends_at:stamp(a.d,a.t+(a.dur||b.sv[a.v][2])),status:ST[a.st]||'booked'};
+  return a.blk?{...r,source:'block',customer_name:null,phone:null,service:null}
+    :{...r,source:a.src=='web'?'website':'app',customer_name:a.n,phone:tel(a.p),service:b.sv[a.v][0]};
+}
+const resRow=(b,i)=>({id:b.rid[i],business_id:ses.biz,name:b.staff[i],active:!b.xs.includes(i)});
+const svRow=(b,i)=>({id:b.vid[i],business_id:ses.biz,name:b.sv[i][0].slice(0,40),name_ar:(b.sv[i][1]||'').slice(0,40),minutes:b.sv[i][2],active:!b.xv.includes(i)});
+const bizRow=b=>({open_min:b.open,close_min:b.close,closed_days:b.cl});
+/* everything this device would store on the server, keyed so it can be compared */
+function rows(b){
+  const m={biz:JSON.stringify(bizRow(b))};
+  b.staff.forEach((_,i)=>{b.rid[i]??=crypto.randomUUID();m['resources/'+b.rid[i]]=JSON.stringify(resRow(b,i))});
+  b.sv.forEach((_,i)=>{b.vid[i]??=crypto.randomUUID();m['services/'+b.vid[i]]=JSON.stringify(svRow(b,i))});
+  for(const a of b.ap){
+    if(!/^[0-9a-f-]{36}$/.test(a.id)){const old=a.id;a.id=crypto.randomUUID();b.log.forEach(n=>{if(n.id==old)n.id=a.id});if(S.f?.id==old)S.f.id=a.id;if(S.push?.id==old)S.push.id=a.id;if(S.bk.done==old)S.bk.done=a.id}
+    m['bookings/'+a.id]=JSON.stringify(bookingRow(b,a));
+  }
+  return m;
+}
+const cloud=()=>ses&&S.in&&S.b!='h'&&S.biz[S.b].cloud;
+const pending=()=>{const b=S.biz[S.b],now=rows(b);return Object.keys({...now,...b.cloud}).filter(k=>now[k]!==b.cloud[k]).map(k=>[k,now[k]])};
+
+async function push(){
+  if(busyNet||!cloud())return;
+  const b=S.biz[S.b];let todo=pending();if(!todo.length)return;
+  busyNet=true;
+  /* staff and services first, then cancellations (they free a slot), then the rest */
+  const rank=([k,v])=>k.startsWith('resources')||k.startsWith('services')?0:!v||JSON.parse(v).status=='cancelled'?1:2;
+  todo.sort((x,y)=>rank(x)-rank(y));
+  try{
+    for(const[k,v]of todo){
+      const[table,id]=k.split('/');
+      if(k=='biz')await api(`businesses?id=eq.${ses.biz}`,'PATCH',JSON.parse(v));
+      else if(!v)await api(`${table}?id=eq.${id}`,'DELETE');
+      else if(b.cloud[k])await api(`${table}?id=eq.${id}`,'PATCH',JSON.parse(v));
+      else await api(table,'POST',JSON.parse(v));
+      v?b.cloud[k]=v:delete b.cloud[k];save();
+    }
+  }catch(e){
+    if(e.status>=400&&e.status<500&&e.status!=401){ /* refused by the server, e.g. slot already taken */
+      S.f=null;try{await pull(true)}catch{}draw();toast(tell());
+    } /* otherwise offline: the change stays pending and is retried */
+  }finally{busyNet=false}
+}
+
+/* discard=true: the server wins (sign-in, refused change). Otherwise unsent changes are never overwritten */
+async function pull(discard){
+  if(!ses)return;
+  const old=S.biz[S.b];
+  if(!discard&&old?.cloud&&ses.biz&&pending().length)return push();
+  const list=await api('businesses?select=id,name,kind,open_min,close_min,closed_days&order=name');
+  if(!list.length||list[0].kind=='hotel')throw Error('nobiz');
+  const z=list.find(x=>x.id==ses.biz)||list[0],q=`business_id=eq.${z.id}`;
+  const since=new Date(Date.now()-60*864e5).toISOString();
+  const[res,svc,bk]=await Promise.all([api(`resources?select=id,name,active&${q}&order=name`),api(`services?select=id,name,name_ar,minutes,active&${q}&order=name`),api(`bookings?select=id,resource_id,customer_name,phone,service,starts_at,ends_at,status,source&${q}&starts_at=gte.${since}&order=starts_at&limit=1000`)]);
+  if(!discard&&S.biz[S.b].cloud&&pending().length)return; /* something changed while loading */
+  ses.biz=z.id;keep();
+  const k=z.kind=='dental'?'d':'k',b=S.biz[k],had=b.cloud?b:null;
+  Object.assign(b,{name:z.name,open:z.open_min,close:z.close_min,cl:z.closed_days,old:[],log:had?b.log:[],priv:had?b.priv:k=='d',
+    staff:res.map(r=>r.name),rid:res.map(r=>r.id),xs:res.flatMap((r,i)=>r.active?[]:[i]),
+    sv:svc.map(s=>[s.name,s.name_ar||s.name,s.minutes]),vid:svc.map(s=>s.id),xv:svc.flatMap((s,i)=>s.active?[]:[i])});
+  const known=had&&!discard?new Set(b.ap.map(a=>a.id)):null;
+  b.ap=bk.map(r=>{
+    const s=new Date(r.starts_at),len=Math.round((new Date(r.ends_at)-s)/6e4);
+    let v=b.sv.findIndex(x=>x[0]==r.service);
+    if(v<0&&r.source!='block'){ /* a service name the list no longer has */
+      b.sv.push([r.service||'—',r.service||'—',Math.min(480,Math.max(10,len))]);v=b.sv.length-1;b.vid[v]=crypto.randomUUID();b.xv.push(v)}
+    const a={id:r.id,d:iso(s),t:s.getHours()*60+s.getMinutes(),s:Math.max(0,b.rid.indexOf(r.resource_id)),v:Math.max(0,v),n:r.customer_name||'',p:r.phone||'',src:r.source=='website'?'web':'app',st:TS[r.status],l:'tr'};
+    if(r.source=='block')a.blk=1;
+    if(r.source=='block'||b.sv[a.v]?.[2]!=len)a.dur=len;
+    return a});
+  S.b=k;b.cloud={};b.cloud=rows(b);save();
+  if(known)b.ap.filter(a=>a.src=='web'&&a.st=='ok'&&!a.blk&&!known.has(a.id)).forEach(a=>fire('new',a));
+}
+
+const fresh=()=>{S.in=false;S.on='pick';S.f=null;LF={u:'',p:''}};
+function leave(){ses=null;keep();for(const k of['k','d']){const b=S.biz[k];if(b.cloud){S.biz[k]=seed()[k]}}fresh();save()}
+
+signIn=function(){
+  if(busy)return;const u=LF.u.trim().toLowerCase();
+  const fail=()=>{busy=false;LF.err=LF.shake=true;draw();LF.shake=false};
+  if(!u||!LF.p)return fail();
+  LF.err=false;LF.net=!navigator.onLine;if(LF.net){draw();return}
+  busy=true;$('.login .btn')?.classList.add('busy');
+  ses=null;
+  auth('password',{email:u.includes('@')?u:`${u}@${CFG.domain}`,password:LF.p})
+    .then(()=>pull(true)).then(()=>enter(-1))
+    .catch(()=>{ses=null;keep();fail()});
+};
+
+/* no demo accounts and no Face ID shortcut in the real app */
+const oldApp=app;
+app=function(nt,ns){return oldApp(nt,ns).replace(L('Tüm randevular ve müşteriler silinir. Bu demoda örnek veriler geri yüklenir.','ستُحذف كل المواعيد والعملاء. وفي هذه النسخة التجريبية تعود البيانات الأصلية.'),Z('Silme isteğiniz info@jemzo.online adresine e-posta ile gönderilir. Hesabınızı ve verilerinizi sileriz.','يُرسل طلب الحذف بالبريد إلى info@jemzo.online، ثم نحذف حسابك وبياناتك.','Your deletion request is sent by email to info@jemzo.online. We then delete your account and data.','Ihre Löschanfrage geht per E-Mail an info@jemzo.online. Danach löschen wir Konto und Daten.','Votre demande est envoyée par e-mail à info@jemzo.online, puis nous supprimons le compte et les données.','Запрос на удаление отправляется на info@jemzo.online, после чего мы удалим аккаунт и данные.')).replace(`data-a="dodel">${L('Evet, sil','نعم، حذف')}`,`data-a="dodel">${Z('İsteği gönder','إرسال الطلب','Send request','Anfrage senden','Envoyer la demande','Отправить запрос')}`).replace(/<p class="mut sm" style="margin-top:18px">[\s\S]*?(?=<div class="ask">)/,'').replace(/<button class="btn alt" type="button" data-a="face">[\s\S]*?<\/button>/,'')};
+const oldDraw=draw;
+draw=function(){oldDraw();if(cloud())push()};
+A.out=()=>{leave()};
+const oldNew=A.new,oldSlot=A.slot;
+const ready=()=>{if(S.b=='h'||sf().length&&svs().length)return true;S.tab='set';draw();toast(Z('Önce personel ve hizmet ekleyin.','أضف موظفاً وخدمة أولاً.','Add staff and a service first.','Zuerst Personal und Leistung hinzufügen.','Ajoutez d’abord un employé et un service.','Сначала добавьте сотрудника и услугу.'));return false};
+A.new=v=>ready()?oldNew(v):'keep';A.slot=v=>ready()?oldSlot(v):'keep';
+/* deleting is done by JEMZO on request; the dialog must say so instead of pretending */
+A.dodel=()=>{S.f=null;location.href='mailto:info@jemzo.online?subject='+encodeURIComponent('JEMZO Randevu: delete account')+'&body='+encodeURIComponent((S.biz[S.b].name||'')+' — please delete our account and data.')};
+const bad4=e=>{if(e.status==400||e.status==401||e.message=='nobiz'){leave();draw()}};
+const refresh=()=>{if(!cloud()||S.f||S.lock||busyNet||document.activeElement?.matches('input,select,textarea'))return;
+  if(pending().length)return push();
+  busyNet=true;pull(false).then(()=>draw()).catch(bad4).finally(()=>busyNet=false)};
+setInterval(refresh,30000);
+addEventListener('online',()=>push());
+/* stay signed in between launches: show the saved list at once, then send and reload */
+if(ses)setTimeout(()=>{if(S.biz[S.b]?.cloud){S.in=true;S.role=-1;S.tab='home';draw();refresh()}},0);
+S.in=false;S.on='pick';S.f=null;draw();setTimeout(()=>{splash=false;$('#splash')?.remove()},3050)}
+</script></body></html>
