@@ -69,7 +69,7 @@ $('#login').onsubmit=async e=>{e.preventDefault();$('#lm').hidden=true;
 $('#gen').onclick=()=>{$('#p').value=gen()};
 $('#new').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;$('#nm').hidden=true;
   try{const p=$('#p').value,j=await api({action:'create',name:$('#n').value,kind:$('#k').value,username:$('#u').value,password:p});
-    $('#new').reset();show($('#nm'),'تم إنشاء الحساب. انسخ هذه المعلومات الآن، لن تظهر مرة ثانية:\nاسم المستخدم: '+j.username+'\nكلمة السر: '+p+'\nمفتاح موقع الحجز: '+j.site_key);$('#nm').style.whiteSpace='pre-wrap';await load();
+    $('#new').reset();show($('#nm'),'تم إنشاء الحساب. انسخ هذه المعلومات الآن، لن تظهر مرة ثانية:\nاسم المستخدم: '+j.username+'\nكلمة السر: '+p+'\nرابط الحجز للزبائن (احفظه):\nhttps://jemzo.online/randevu/?k='+j.site_key);$('#nm').style.whiteSpace='pre-wrap';await load();
   }catch(x){show($('#nm'),x.message,1)}$('#go').disabled=false};
 $('#bye').onclick=out;
 </script></body></html>
