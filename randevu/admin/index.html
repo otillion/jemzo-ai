@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://hmuermouausdvaluupzx.supabase.co; form-action 'none'; base-uri 'none'">
+<title>JEMZO — إدارة المستخدمين</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8f6;color:#14241c;font:18px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px}h1{font-size:28px;color:#0f7a4a;margin:12px 0}h2{font-size:22px}
+.card{background:#fff;border:1px solid #dfe9e3;border-radius:18px;padding:20px;margin:16px 0}
+label{display:block;font-weight:700;margin:14px 0 6px}input,select{width:100%;font:inherit;padding:14px;border:1.5px solid #c9d8cf;border-radius:12px;background:#fff}
+input.ltr{direction:ltr;text-align:left}button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 18px;background:#0f7a4a;color:#fff;cursor:pointer;margin-top:16px}
+button.alt{background:#e6f1ea;color:#0f7a4a}button.wide{width:100%}button:disabled{opacity:.5}
+.msg{padding:14px;border-radius:12px;margin-top:14px;background:#e6f1ea;overflow-wrap:anywhere}.msg.bad{background:#fdeceb;color:#8c1d18}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #eaf0ec;padding:12px 0}.row button{margin:0;padding:10px 14px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>JEMZO — إدارة المستخدمين</h1>
+<form class="card" id="login" autocomplete="on">
+  <h2>دخول المدير</h2>
+  <label for="au">اسم المستخدم</label><input id="au" class="ltr" name="username" autocomplete="username" autocapitalize="none" required>
+  <label for="ap">كلمة السر</label><input id="ap" class="ltr" type="password" name="password" autocomplete="current-password" required>
+  <button class="wide">دخول</button><div id="lm" class="msg bad" hidden></div>
+</form>
+<div id="panel" hidden>
+  <form class="card" id="new" autocomplete="off">
+    <h2>محل جديد</h2>
+    <label for="n">اسم المحل</label><input id="n" required minlength="2" maxlength="80">
+    <label for="k">نوعه</label><select id="k"><option value="salon">صالون / حلاق</option><option value="dental">عيادة أسنان</option></select>
+    <label for="u">اسم المستخدم (إنكليزي بدون فراغات)</label><input id="u" class="ltr" required pattern="[a-z0-9][a-z0-9._\-]{2,29}" autocapitalize="none" autocomplete="off">
+    <label for="p">كلمة السر (12 خانة أو أكثر)</label><input id="p" class="ltr" required minlength="12" maxlength="72" autocomplete="new-password">
+    <button type="button" class="alt" id="gen">ولّد كلمة سر قوية</button>
+    <button class="wide" id="go">إنشاء الحساب</button><div id="nm" class="msg" hidden></div>
+  </form>
+  <div class="card"><h2>المحلات</h2><div id="list">…</div></div>
+  <button class="alt wide" id="bye">خروج</button>
+</div>
+</main>
+<script>
+const URL_='https://hmuermouausdvaluupzx.supabase.co',KEY='sb_publishable_EA180tC1tzuNbC8399pwgQ_VhMtZuyS';
+const $=s=>document.querySelector(s);let token=null;
+const ERR={login:'انتهت الجلسة، ادخل من جديد.',forbidden:'هذا الحساب ليس مديراً.',name:'اسم المحل غير صحيح.',username:'اسم المستخدم: 3 خانات أو أكثر، إنكليزي صغير وأرقام بدون فراغات.',password:'كلمة السر يجب أن تكون 12 خانة على الأقل.',taken_or_weak:'اسم المستخدم مستعمل، أو كلمة السر ضعيفة.'};
+const show=(el,text,bad)=>{el.textContent=text;el.className='msg'+(bad?' bad':'');el.hidden=false};
+async function api(body){
+  const r=await fetch(URL_+'/functions/v1/admin',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(r.status==401)out();throw Error(ERR[j.error]||'تعذر الاتصال بالخادم.')}
+  return j;
+}
+function out(){token=null;$('#panel').hidden=true;$('#login').hidden=false;$('#new').reset();$('#nm').hidden=true;$('#list').textContent='…'}
+function gen(){const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789',m=256-256%a.length;let s='';while(s.length<14){const b=crypto.getRandomValues(new Uint8Array(1))[0];if(b<m)s+=a[b%a.length]}return s}
+async function load(){
+  const {businesses}=await api({action:'list'}),box=$('#list');box.textContent=businesses.length?'':'لا يوجد محلات بعد.';
+  for(const b of businesses)for(const u of b.users.length?b.users:[null]){
+    const row=document.createElement('div');row.className='row';
+    const t=document.createElement('div');t.textContent=b.name+(u?' — '+u.username:' — بدون مستخدم');row.append(t);
+    if(u){const x=document.createElement('button');x.type='button';x.className='alt';x.textContent='كلمة سر جديدة';
+      x.onclick=async()=>{const p=gen();if(!confirm('تغيير كلمة سر '+u.username+'؟'))return;x.disabled=true;
+        try{await api({action:'password',user_id:u.id,password:p});const m=document.createElement('div');m.className='msg';m.dir='ltr';m.textContent=u.username+'  |  '+p;row.after(m)}catch(e){alert(e.message)}x.disabled=false};
+      row.append(x)}
+    box.append(row);
+  }
+}
+$('#login').onsubmit=async e=>{e.preventDefault();$('#lm').hidden=true;
+  try{let n=$('#au').value.trim().toLowerCase();if(!n.includes('@'))n+='@users.jemzo.online';
+    const r=await fetch(URL_+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:n,password:$('#ap').value})});
+    if(!r.ok)throw Error('اسم المستخدم أو كلمة السر غير صحيحة.');
+    token=(await r.json()).access_token;await load();$('#ap').value='';$('#login').hidden=true;$('#panel').hidden=false;
+  }catch(x){token=null;show($('#lm'),x.message,1)}};
+$('#gen').onclick=()=>{$('#p').value=gen()};
+$('#new').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;$('#nm').hidden=true;
+  try{const p=$('#p').value,j=await api({action:'create',name:$('#n').value,kind:$('#k').value,username:$('#u').value,password:p});
+    $('#new').reset();show($('#nm'),'تم إنشاء الحساب. انسخ هذه المعلومات الآن، لن تظهر مرة ثانية:\nاسم المستخدم: '+j.username+'\nكلمة السر: '+p+'\nمفتاح موقع الحجز: '+j.site_key);$('#nm').style.whiteSpace='pre-wrap';await load();
+  }catch(x){show($('#nm'),x.message,1)}$('#go').disabled=false};
+$('#bye').onclick=out;
+</script></body></html>
