@@ -1,43 +1,84 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>JEMZO Randevu</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f5f8f6;color:#14241c;font:19px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}main{max-width:520px;margin:0 auto;padding:20px}
-h1{font-size:32px;color:#0f7a4a;text-align:center;margin:18px 0}.card{background:#fff;border:1px solid #dfe9e3;border-radius:20px;padding:22px}
-.big{display:block;width:100%;margin:16px 0;padding:34px 18px;border-radius:20px;border:0;font:700 24px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:#0f7a4a;color:#fff}.big.alt{background:#fff;color:#0f7a4a;border:2px solid #0f7a4a}
-label{display:block;font-weight:700;margin:14px 0 6px}input,select{width:100%;font:inherit;padding:14px;border:1.5px solid #c9d8cf;border-radius:12px;background:#fff}
-#go{width:100%;font:inherit;font-weight:700;margin-top:20px;padding:16px;border:0;border-radius:12px;background:#0f7a4a;color:#fff}#go:disabled{opacity:.5}
-#msg{margin-top:14px;font-weight:700}nav{display:flex;justify-content:center;gap:8px;margin-top:18px}nav button,#back{font:inherit;background:none;border:0;color:#0f7a4a;cursor:pointer;padding:8px}footer{text-align:center;margin-top:10px}footer a{color:#5c6f64;font-size:15px}[hidden]{display:none!important}</style></head><body><main>
-<h1>JEMZO Randevu</h1>
-<section id="pick"><button class="big" id="cust" data-t="cust"></button><a class="big alt" href="app/" data-t="owner"></a></section>
-<section id="nolink" class="card" hidden><p data-t="nolink"></p><button id="back" type="button" data-t="back"></button></section>
-<section id="book" class="card" hidden><h2 id="title"></h2><form id="f">
-<label for="sv" data-t="sv"></label><select id="sv" required></select><label for="rs" data-t="rs"></label><select id="rs" required></select>
-<label for="day" data-t="day"></label><input id="day" type="date" required><label for="tm" data-t="tm"></label><select id="tm" required></select>
-<label for="nm" data-t="nm"></label><input id="nm" required minlength="2" maxlength="80" autocomplete="name"><label for="ph" data-t="ph"></label><input id="ph" required type="tel" inputmode="tel" autocomplete="tel" dir="ltr">
-<button id="go" data-t="go" disabled></button></form><p id="msg" role="status"></p></section>
-<nav><button type="button" data-l="tr">Türkçe</button><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></nav>
-<footer><a href="privacy.html" data-t="priv"></a></footer></main>
+<style>*{box-sizing:border-box}html{font-size:17px}body{margin:0;background:#f4f7f5;color:#14241c;font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:600px;margin:0 auto;padding:14px 16px}header b{color:#0f7a4a;font-size:1.05rem}.tools{display:flex;gap:6px}
+header select,header button{font:inherit;font-size:.85rem;height:38px;border:1px solid #d5e2da;border-radius:10px;background:#fff;color:#14241c;padding:0 10px;cursor:pointer}
+main{max-width:600px;margin:0 auto;padding:0 16px 30px}.card{background:#fff;border:1px solid #e0eae4;border-radius:18px;padding:18px;margin-bottom:14px}h2{font-size:1.35rem;margin:6px 0 14px}h3{font-size:1.02rem;margin:0 0 10px}
+.list{display:grid;gap:8px}.chips{display:flex;flex-wrap:wrap;gap:8px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.4rem,1fr));gap:8px}.grid .opt{padding:10px 0}
+.opt{font:inherit;background:#fff;border:1.5px solid #d5e2da;border-radius:12px;padding:11px 14px;cursor:pointer;color:inherit}.list .opt{display:flex;justify-content:space-between;gap:10px;text-align:start}.opt small{color:#5c6f64}
+.opt[aria-pressed=true]{background:#0f7a4a;border-color:#0f7a4a;color:#fff}.opt[aria-pressed=true] small{color:#fff}
+.month{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.month button{font:inherit;width:42px;height:42px;border:1px solid #d5e2da;background:#fff;border-radius:10px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal span{font-size:.75rem;color:#5c6f64}.cal button{font:inherit;aspect-ratio:1;border:0;border-radius:10px;background:#eef5f1;cursor:pointer;color:inherit}.cal button:disabled{background:none;color:#b9c6be;cursor:default}.cal button[aria-pressed=true]{background:#0f7a4a;color:#fff}
+label{display:block;font-weight:600;margin:10px 0 5px}input{width:100%;font:inherit;padding:12px;border:1.5px solid #d5e2da;border-radius:12px;background:#fff}
+.main{display:block;width:100%;font:inherit;font-weight:700;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#0f7a4a;color:#fff;cursor:pointer;text-align:center;text-decoration:none}.main:disabled{opacity:.4;cursor:default}.sec{background:#e6f1ea;color:#0f7a4a}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}dt{color:#5c6f64}dd{margin:0;font-weight:700}#msg{font-weight:700;min-height:1.5em;text-align:center}
+footer{display:flex;justify-content:space-between;max-width:600px;margin:0 auto;padding:18px 16px 26px}footer a{color:#7a8b81;font-size:.8rem}[hidden]{display:none!important}</style></head><body>
+<header><b>JEMZO Randevu</b><div class="tools"><button type="button" id="minus">A−</button><button type="button" id="plus">A+</button>
+<select id="lang"><option value="tr">Türkçe</option><option value="ar">العربية</option><option value="en">English</option></select></div></header>
+<main><section id="nolink" class="card" hidden><h2 data-t="welcome"></h2><p data-t="nolink"></p></section>
+<section id="book" hidden><h2 id="title"></h2><p id="demo" data-t="demo" hidden></p>
+<form id="f"><div id="steps">
+<div class="card"><h3 data-t="sv"></h3><div class="list" id="sv"></div></div>
+<div class="card"><h3 data-t="staff"></h3><div class="chips" id="rs"></div></div>
+<div class="card"><h3 data-t="day"></h3><div class="month" dir="ltr"><button type="button" id="prev">‹</button><b id="mon"></b><button type="button" id="next">›</button></div><div class="cal" id="cal" dir="ltr"></div></div>
+<div class="card"><h3 data-t="tm"></h3><p id="hint" data-t="pick"></p><div class="grid" id="tm" dir="ltr"></div></div>
+<div class="card"><h3 data-t="details"></h3><label for="nm" data-t="nm"></label><input id="nm" maxlength="80" autocomplete="name"><label for="ph" data-t="ph"></label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"><button class="main" id="go" data-t="next" disabled></button></div></div>
+<div id="rev" class="card" hidden><h3 data-t="review" id="rh"></h3><dl id="sum"></dl><button type="button" class="main" id="yes" data-t="confirm"></button><button type="button" class="main sec" id="edit" data-t="edit"></button>
+<a class="main sec" id="ics" data-t="cal" target="_blank" rel="noopener" hidden></a></div></form></section>
+<p id="msg" role="status"></p></main>
+<footer><a href="privacy.html" data-t="priv"></a><a href="app/" data-t="ownerlink"></a></footer>
 <script>
 const CFG={url:'https://hmuermouausdvaluupzx.supabase.co',anon:'sb_publishable_EA180tC1tzuNbC8399pwgQ_VhMtZuyS'};
-const T={tr:{empty:'Bu işletme henüz hizmetlerini eklemedi.',cust:'Randevu almak istiyorum',owner:'İşletme sahibiyim',nolink:'Randevu almak için işletmenin size gönderdiği bağlantıyı veya QR kodunu açın.',back:'Geri',sv:'Hizmet',rs:'Personel',day:'Tarih',tm:'Saat',nm:'Ad soyad',ph:'Telefon',go:'Randevu al',priv:'Gizlilik',min:'dk',none:'Bu gün boş saat yok.',ok:'Randevunuz alındı. Teşekkürler.',net:'Bağlantı kurulamadı.',bad:'Bu randevu bağlantısı geçerli değil.',slot_taken:'Bu saat az önce doldu, başka saat seçin.',too_many:'Çok fazla deneme. Lütfen işletmeyi arayın.',closed:'İşletme bu saatte kapalı.',bad_customer:'Ad ve telefonu kontrol edin.',fail:'Randevu alınamadı. Tekrar deneyin.'},
-ar:{empty:'المحل لسا ما ضاف خدماته.',cust:'بدي آخد موعد',owner:'أنا صاحب محل',nolink:'لتاخد موعد، افتح الرابط أو رمز QR اللي أعطاك ياه المحل.',back:'رجوع',sv:'الخدمة',rs:'الموظف',day:'التاريخ',tm:'الساعة',nm:'الاسم الكامل',ph:'رقم الهاتف',go:'احجز الموعد',priv:'الخصوصية',min:'دقيقة',none:'لا يوجد وقت فاضي بهذا اليوم.',ok:'تم حجز موعدك. شكراً.',net:'تعذر الاتصال.',bad:'رابط الحجز غير صالح.',slot_taken:'هذا الوقت انحجز للتو، اختر وقتاً آخر.',too_many:'محاولات كثيرة. اتصل بالمحل.',closed:'المحل مغلق بهذا الوقت.',bad_customer:'تأكد من الاسم ورقم الهاتف.',fail:'تعذر الحجز. حاول مرة ثانية.'},
-en:{empty:'This business has not added its services yet.',cust:'I want to book',owner:'I own a business',nolink:'To book, open the link or QR code your salon or clinic gave you.',back:'Back',sv:'Service',rs:'Staff',day:'Date',tm:'Time',nm:'Full name',ph:'Phone',go:'Book',priv:'Privacy',min:'min',none:'No free time on this day.',ok:'Your booking is confirmed. Thank you.',net:'Could not connect.',bad:'This booking link is not valid.',slot_taken:'That time was just taken, pick another.',too_many:'Too many attempts. Please call the business.',closed:'The business is closed then.',bad_customer:'Check your name and phone.',fail:'Booking failed. Please try again.'}};
-const $=id=>document.getElementById(id),key=new URLSearchParams(location.search).get('k');let M,busy=[],note='',L=(navigator.language||'tr').slice(0,2);if(!T[L])L='en';
+const T={tr:{staff:'Personel',next:'Devam',review:'Randevunuzu kontrol edin',confirm:'Randevuyu onayla',edit:'Değiştir',again:'Yeni randevu',cal:'Takvimime ekle',demo:'Önizleme: randevu gönderilmez.',details:'Bilgileriniz',ownerlink:'İşletme girişi',welcome:'Online randevu',pick:'Önce bir gün seçin.',size:'Yazı boyutu',empty:'Bu işletme henüz hizmetlerini eklemedi.',cust:'Randevu almak istiyorum',owner:'İşletme sahibiyim',nolink:'Randevu almak için işletmenin size gönderdiği bağlantıyı veya QR kodunu açın.',back:'Geri',sv:'Hizmet',rs:'Personel',day:'Tarih',tm:'Saat',nm:'Ad soyad',ph:'Telefon',go:'Randevu al',priv:'Gizlilik',min:'dk',none:'Bu gün boş saat yok.',ok:'Randevunuz alındı. Teşekkürler.',net:'Bağlantı kurulamadı.',bad:'Bu randevu bağlantısı geçerli değil.',slot_taken:'Bu saat az önce doldu, başka saat seçin.',too_many:'Çok fazla deneme. Lütfen işletmeyi arayın.',closed:'İşletme bu saatte kapalı.',bad_customer:'Ad ve telefonu kontrol edin.',fail:'Randevu alınamadı. Tekrar deneyin.'},
+ar:{staff:'الموظف',next:'متابعة',review:'راجع موعدك',confirm:'تأكيد الحجز',edit:'تعديل',again:'حجز جديد',cal:'أضفه لتقويمي',demo:'معاينة: الحجز ما بينبعت.',details:'معلوماتك',ownerlink:'دخول أصحاب المحلات',welcome:'حجز موعد أونلاين',pick:'اختر يوماً أولاً.',size:'حجم الخط',empty:'المحل لسا ما ضاف خدماته.',cust:'بدي آخد موعد',owner:'أنا صاحب محل',nolink:'لتاخد موعد، افتح الرابط أو رمز QR اللي أعطاك ياه المحل.',back:'رجوع',sv:'الخدمة',rs:'الموظف',day:'التاريخ',tm:'الساعة',nm:'الاسم الكامل',ph:'رقم الهاتف',go:'احجز الموعد',priv:'الخصوصية',min:'دقيقة',none:'لا يوجد وقت فاضي بهذا اليوم.',ok:'تم حجز موعدك. شكراً.',net:'تعذر الاتصال.',bad:'رابط الحجز غير صالح.',slot_taken:'هذا الوقت انحجز للتو، اختر وقتاً آخر.',too_many:'محاولات كثيرة. اتصل بالمحل.',closed:'المحل مغلق بهذا الوقت.',bad_customer:'تأكد من الاسم ورقم الهاتف.',fail:'تعذر الحجز. حاول مرة ثانية.'},
+en:{staff:'Staff',next:'Continue',review:'Check your booking',confirm:'Confirm booking',edit:'Change',again:'New booking',cal:'Add to my calendar',demo:'Preview: nothing is sent.',details:'Your details',ownerlink:'Business sign-in',welcome:'Online booking',pick:'Pick a day first.',size:'Text size',empty:'This business has not added its services yet.',cust:'I want to book',owner:'I own a business',nolink:'To book, open the link or QR code your salon or clinic gave you.',back:'Back',sv:'Service',rs:'Staff',day:'Date',tm:'Time',nm:'Full name',ph:'Phone',go:'Book',priv:'Privacy',min:'min',none:'No free time on this day.',ok:'Your booking is confirmed. Thank you.',net:'Could not connect.',bad:'This booking link is not valid.',slot_taken:'That time was just taken, pick another.',too_many:'Too many attempts. Please call the business.',closed:'The business is closed then.',bad_customer:'Check your name and phone.',fail:'Booking failed. Please try again.'}};
+const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search),key=Q.get('k'),DEMO=!key&&Q.has('demo');
+let M,busy=[],note='',S={},L=(navigator.language||'tr').slice(0,2),view,done=false,size=17;if(!T[L])L='en';
+try{const v=localStorage.getItem('jz_lang');if(T[v])L=v;size=+localStorage.getItem('jz_size')||17}catch(_){}
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
 const say=c=>{note=c;$('msg').textContent=c?T[L][c]:''};
-function lang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);say(note);if(M)services()}
-const rpc=async(fn,body)=>{const r=await fetch(`${CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:CFG.anon,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.message);return j};
+const loc=()=>L=='ar'?'ar-u-nu-latn':L;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const two=n=>String(n).padStart(2,'0'),today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:M.timezone}).format(new Date);
+const plus=(iso,n)=>new Date(Date.parse(iso+'T12:00Z')+n*864e5).toISOString().slice(0,10);
+const rpc=async(fn,body)=>{if(DEMO)return fn=='site_menu'?{name:'Demo Salon',timezone:'Europe/Istanbul',open_min:540,close_min:1140,closed_days:[0],services:[{id:'1',name:'Saç kesimi',name_ar:'قص شعر',minutes:30},{id:'2',name:'Boya',name_ar:'صبغة',minutes:90}],resources:[{id:'a',name:'Elif'},{id:'b',name:'Murat'}]}:[];
+ const r=await fetch(`${CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:CFG.anon,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.message);return j};
 const instant=(day,min)=>{const g=Date.parse(day+'T00:00:00Z')+min*6e4;const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:M.timezone,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(g).map(x=>[x.type,x.value]));return new Date(g-(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-g))};
-function services(){const v=$('sv').value;$('sv').replaceChildren(...M.services.map(s=>new Option(`${L=='ar'&&s.name_ar||s.name} (${s.minutes} ${T[L].min})`,s.id)));if(v)$('sv').value=v}
-function times(){const sv=M.services.find(s=>s.id==$('sv').value),day=$('day').value,out=[];
- if(sv&&day&&!M.closed_days.includes(new Date(day+'T12:00Z').getUTCDay()))for(let m=M.open_min;m+sv.minutes<=M.close_min;m+=15){const a=instant(day,m),z=+a+sv.minutes*6e4;
-  if(a>new Date&&!busy.some(b=>b.resource_id==$('rs').value&&b.busy_from&&Date.parse(b.busy_from)<z&&Date.parse(b.busy_to)>+a))out.push(new Option(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),a.toISOString()))}
- $('tm').replaceChildren(...out);$('go').disabled=!out.length;say(out.length||!day?'':'none')}
-async function load(){const d=$('day').value;busy=d?await rpc('site_availability',{p_key:key,p_day:d}):[];times()}
-$('day').onchange=()=>load().catch(()=>say('net'));$('sv').onchange=$('rs').onchange=()=>times();
-$('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;
- try{await rpc('site_book',{p_key:key,p_resource:$('rs').value,p_name:$('nm').value,p_phone:$('ph').value,p_start:$('tm').value,p_service:$('sv').value});await load().catch(()=>{});say('ok')}
- catch(x){await load().catch(()=>{});say(['slot_taken','too_many','closed','bad_customer'].includes(x.message)?x.message:'fail')}};
-$('cust').onclick=()=>{$('pick').hidden=true;$('nolink').hidden=false};$('back').onclick=()=>{$('pick').hidden=false;$('nolink').hidden=true};
-document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang(L);
-if(key)(async()=>{$('pick').hidden=true;$('book').hidden=false;M=await rpc('site_menu',{p_key:key});if(!M){M=null;$('f').hidden=true;return say('bad')}
- $('title').textContent=M.name;if(!M.services.length||!M.resources.length){M=null;$('f').hidden=true;return say('empty')}services();$('rs').replaceChildren(...M.resources.map(r=>new Option(r.name,r.id)));
- $('day').min=$('day').value=new Intl.DateTimeFormat('sv-SE',{timeZone:M.timezone}).format(new Date);await load()})().catch(()=>say('net'));
+const svc=()=>M.services.find(s=>s.id==S.sv),sname=s=>L=='ar'&&s.name_ar||s.name,clock=m=>two(m/60|0)+':'+two(m%60);
+function pick(box,items,cur,set){$(box).replaceChildren(...items.map(([v,a,b])=>{const x=el('button',a,'opt');x.type='button';if(b)x.append(el('small',b));x.setAttribute('aria-pressed',v===cur);x.onclick=()=>set(v);return x}))}
+function calendar(){const t=today(),last=plus(t,89),[y,m]=view.split('-').map(Number),first=new Date(Date.UTC(y,m-1,1,12)),out=[];
+ $('mon').textContent=first.toLocaleDateString(loc(),{month:'long',year:'numeric',timeZone:'UTC'});
+ for(let i=0;i<7;i++)out.push(el('span',new Date(Date.UTC(2026,0,5+i,12)).toLocaleDateString(loc(),{weekday:'narrow',timeZone:'UTC'})));
+ for(let i=0;i<(first.getUTCDay()+6)%7;i++)out.push(el('span',''));
+ for(let d=1;d<=new Date(Date.UTC(y,m,0)).getUTCDate();d++){const iso=view+'-'+two(d),x=el('button',d);x.type='button';x.dataset.d=iso;x.disabled=iso<t||iso>last||M.closed_days.includes(new Date(iso+'T12:00Z').getUTCDay());x.setAttribute('aria-pressed',iso===S.day);x.onclick=()=>{S.day=iso;S.tm=null;busy=null;draw();load()};out.push(x)}
+ $('cal').replaceChildren(...out);$('prev').disabled=view<=t.slice(0,7);$('next').disabled=view>=last.slice(0,7)}
+function slots(){const sv=svc(),out=[];if(sv&&S.day&&busy)for(let m=M.open_min;m+sv.minutes<=M.close_min;m+=15){const a=instant(S.day,m),z=+a+sv.minutes*6e4;
+  if(a>new Date&&!busy.some(b=>b.resource_id==S.rs&&b.busy_from&&Date.parse(b.busy_from)<z&&Date.parse(b.busy_to)>+a))out.push([a.toISOString(),clock(m)])}return out}
+const ready=()=>{$('go').disabled=!(S.tm&&$('nm').value.trim().length>1&&$('ph').value.replace(/\D/g,'').length>6)};
+function draw(){pick('sv',M.services.map(s=>[s.id,sname(s),`${s.minutes} ${T[L].min}`]),S.sv,v=>{S.sv=v;S.tm=null;draw()});
+ pick('rs',M.resources.map(r=>[r.id,r.name]),S.rs,v=>{S.rs=v;S.tm=null;draw()});calendar();
+ const s=slots();if(S.tm&&!s.some(x=>x[0]==S.tm))S.tm=null;pick('tm',s,S.tm,v=>{S.tm=v;draw()});
+ $('hint').hidden=s.length>0;$('hint').textContent=!S.day?T[L].pick:busy?T[L].none:'…';ready();if(!$('rev').hidden)summary()}
+async function load(){const d=S.day;try{const r=await rpc('site_availability',{p_key:key,p_day:d});if(d==S.day){busy=r;draw()}}catch(_){say('net')}}
+function summary(){const s=svc(),when=new Date(S.tm),rows=[[T[L].sv,sname(s)],[T[L].staff,M.resources.find(r=>r.id==S.rs).name],[T[L].day,when.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:M.timezone})],[T[L].tm,when.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:M.timezone})],[T[L].nm,$('nm').value],[T[L].ph,$('ph').value]];
+ $('sum').replaceChildren(...rows.flatMap(([a,b])=>[el('dt',a),el('dd',b)]))}
+const review=on=>{$('steps').hidden=on;$('rev').hidden=!on;scrollTo(0,0)};
+function reset(){done=false;S.tm=null;S.day=null;busy=[];$('yes').hidden=false;$('ics').hidden=true;$('edit').textContent=T[L].edit;$('rh').textContent=T[L].review;say('');review(false);draw()}
+$('f').onsubmit=e=>{e.preventDefault();if($('go').disabled)return;say('');summary();review(true)};
+$('edit').onclick=()=>{if(done)return reset();say('');review(false)};
+$('yes').onclick=async()=>{$('yes').disabled=true;say('');
+ try{if(!DEMO)await rpc('site_book',{p_key:key,p_resource:S.rs,p_name:$('nm').value,p_phone:$('ph').value,p_start:S.tm,p_service:S.sv});
+  done=true;const f=d=>new Date(d).toISOString().replace(/[-:]|\.\d+/g,'');
+  $('ics').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(M.name+' - '+sname(svc()))+'&dates='+f(S.tm)+'/'+f(Date.parse(S.tm)+svc().minutes*6e4);
+  $('ics').hidden=false;$('yes').hidden=true;$('edit').textContent=T[L].again;say(DEMO?'demo':'ok')}
+ catch(x){const c=['slot_taken','too_many','closed','bad_customer'].includes(x.message)?x.message:'fail';review(false);say(c);S.tm=null;busy=null;draw();await load()}
+ $('yes').disabled=false};
+$('nm').oninput=$('ph').oninput=ready;
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+function move(n){const[y,m]=view.split('-').map(Number);view=new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7);calendar()}
+function lang(l){L=l;$('lang').value=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);if(done){$('edit').textContent=T[L].again}say(note);if(M)draw()}
+const zoom=n=>{size=Math.min(23,Math.max(15,size+n));document.documentElement.style.fontSize=size+'px';keep('jz_size',size)};
+$('lang').onchange=e=>{lang(e.target.value);keep('jz_lang',L)};$('plus').onclick=()=>zoom(2);$('minus').onclick=()=>zoom(-2);zoom(0);lang(L);
+if(key||DEMO)(async()=>{$('book').hidden=false;$('demo').hidden=!DEMO;M=await rpc('site_menu',{p_key:key});if(!M||!M.services.length||!M.resources.length){$('f').hidden=true;const c=M?'empty':'bad';M=null;return say(c)}
+ $('title').textContent=M.name;S.sv=M.services[0].id;S.rs=M.resources[0].id;view=today().slice(0,7);draw()})().catch(()=>say('net'));
+else $('nolink').hidden=false;
 </script></body></html>
