@@ -1,0 +1,43 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>JEMZO Randevu</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8f6;color:#14241c;font:19px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}main{max-width:520px;margin:0 auto;padding:20px}
+h1{font-size:32px;color:#0f7a4a;text-align:center;margin:18px 0}.card{background:#fff;border:1px solid #dfe9e3;border-radius:20px;padding:22px}
+.big{display:block;width:100%;margin:16px 0;padding:34px 18px;border-radius:20px;border:0;font:700 24px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:#0f7a4a;color:#fff}.big.alt{background:#fff;color:#0f7a4a;border:2px solid #0f7a4a}
+label{display:block;font-weight:700;margin:14px 0 6px}input,select{width:100%;font:inherit;padding:14px;border:1.5px solid #c9d8cf;border-radius:12px;background:#fff}
+#go{width:100%;font:inherit;font-weight:700;margin-top:20px;padding:16px;border:0;border-radius:12px;background:#0f7a4a;color:#fff}#go:disabled{opacity:.5}
+#msg{margin-top:14px;font-weight:700}nav{display:flex;justify-content:center;gap:8px;margin-top:18px}nav button,#back{font:inherit;background:none;border:0;color:#0f7a4a;cursor:pointer;padding:8px}footer{text-align:center;margin-top:10px}footer a{color:#5c6f64;font-size:15px}[hidden]{display:none!important}</style></head><body><main>
+<h1>JEMZO Randevu</h1>
+<section id="pick"><button class="big" id="cust" data-t="cust"></button><a class="big alt" href="app/" data-t="owner"></a></section>
+<section id="nolink" class="card" hidden><p data-t="nolink"></p><button id="back" type="button" data-t="back"></button></section>
+<section id="book" class="card" hidden><h2 id="title"></h2><form id="f">
+<label for="sv" data-t="sv"></label><select id="sv" required></select><label for="rs" data-t="rs"></label><select id="rs" required></select>
+<label for="day" data-t="day"></label><input id="day" type="date" required><label for="tm" data-t="tm"></label><select id="tm" required></select>
+<label for="nm" data-t="nm"></label><input id="nm" required minlength="2" maxlength="80" autocomplete="name"><label for="ph" data-t="ph"></label><input id="ph" required type="tel" inputmode="tel" autocomplete="tel" dir="ltr">
+<button id="go" data-t="go" disabled></button></form><p id="msg" role="status"></p></section>
+<nav><button type="button" data-l="tr">Türkçe</button><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></nav>
+<footer><a href="privacy.html" data-t="priv"></a></footer></main>
+<script>
+const CFG={url:'https://hmuermouausdvaluupzx.supabase.co',anon:'sb_publishable_EA180tC1tzuNbC8399pwgQ_VhMtZuyS'};
+const T={tr:{empty:'Bu işletme henüz hizmetlerini eklemedi.',cust:'Randevu almak istiyorum',owner:'İşletme sahibiyim',nolink:'Randevu almak için işletmenin size gönderdiği bağlantıyı veya QR kodunu açın.',back:'Geri',sv:'Hizmet',rs:'Personel',day:'Tarih',tm:'Saat',nm:'Ad soyad',ph:'Telefon',go:'Randevu al',priv:'Gizlilik',min:'dk',none:'Bu gün boş saat yok.',ok:'Randevunuz alındı. Teşekkürler.',net:'Bağlantı kurulamadı.',bad:'Bu randevu bağlantısı geçerli değil.',slot_taken:'Bu saat az önce doldu, başka saat seçin.',too_many:'Çok fazla deneme. Lütfen işletmeyi arayın.',closed:'İşletme bu saatte kapalı.',bad_customer:'Ad ve telefonu kontrol edin.',fail:'Randevu alınamadı. Tekrar deneyin.'},
+ar:{empty:'المحل لسا ما ضاف خدماته.',cust:'بدي آخد موعد',owner:'أنا صاحب محل',nolink:'لتاخد موعد، افتح الرابط أو رمز QR اللي أعطاك ياه المحل.',back:'رجوع',sv:'الخدمة',rs:'الموظف',day:'التاريخ',tm:'الساعة',nm:'الاسم الكامل',ph:'رقم الهاتف',go:'احجز الموعد',priv:'الخصوصية',min:'دقيقة',none:'لا يوجد وقت فاضي بهذا اليوم.',ok:'تم حجز موعدك. شكراً.',net:'تعذر الاتصال.',bad:'رابط الحجز غير صالح.',slot_taken:'هذا الوقت انحجز للتو، اختر وقتاً آخر.',too_many:'محاولات كثيرة. اتصل بالمحل.',closed:'المحل مغلق بهذا الوقت.',bad_customer:'تأكد من الاسم ورقم الهاتف.',fail:'تعذر الحجز. حاول مرة ثانية.'},
+en:{empty:'This business has not added its services yet.',cust:'I want to book',owner:'I own a business',nolink:'To book, open the link or QR code your salon or clinic gave you.',back:'Back',sv:'Service',rs:'Staff',day:'Date',tm:'Time',nm:'Full name',ph:'Phone',go:'Book',priv:'Privacy',min:'min',none:'No free time on this day.',ok:'Your booking is confirmed. Thank you.',net:'Could not connect.',bad:'This booking link is not valid.',slot_taken:'That time was just taken, pick another.',too_many:'Too many attempts. Please call the business.',closed:'The business is closed then.',bad_customer:'Check your name and phone.',fail:'Booking failed. Please try again.'}};
+const $=id=>document.getElementById(id),key=new URLSearchParams(location.search).get('k');let M,busy=[],note='',L=(navigator.language||'tr').slice(0,2);if(!T[L])L='en';
+const say=c=>{note=c;$('msg').textContent=c?T[L][c]:''};
+function lang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);say(note);if(M)services()}
+const rpc=async(fn,body)=>{const r=await fetch(`${CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:CFG.anon,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.message);return j};
+const instant=(day,min)=>{const g=Date.parse(day+'T00:00:00Z')+min*6e4;const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:M.timezone,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(g).map(x=>[x.type,x.value]));return new Date(g-(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-g))};
+function services(){const v=$('sv').value;$('sv').replaceChildren(...M.services.map(s=>new Option(`${L=='ar'&&s.name_ar||s.name} (${s.minutes} ${T[L].min})`,s.id)));if(v)$('sv').value=v}
+function times(){const sv=M.services.find(s=>s.id==$('sv').value),day=$('day').value,out=[];
+ if(sv&&day&&!M.closed_days.includes(new Date(day+'T12:00Z').getUTCDay()))for(let m=M.open_min;m+sv.minutes<=M.close_min;m+=15){const a=instant(day,m),z=+a+sv.minutes*6e4;
+  if(a>new Date&&!busy.some(b=>b.resource_id==$('rs').value&&b.busy_from&&Date.parse(b.busy_from)<z&&Date.parse(b.busy_to)>+a))out.push(new Option(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),a.toISOString()))}
+ $('tm').replaceChildren(...out);$('go').disabled=!out.length;say(out.length||!day?'':'none')}
+async function load(){const d=$('day').value;busy=d?await rpc('site_availability',{p_key:key,p_day:d}):[];times()}
+$('day').onchange=()=>load().catch(()=>say('net'));$('sv').onchange=$('rs').onchange=()=>times();
+$('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;
+ try{await rpc('site_book',{p_key:key,p_resource:$('rs').value,p_name:$('nm').value,p_phone:$('ph').value,p_start:$('tm').value,p_service:$('sv').value});await load().catch(()=>{});say('ok')}
+ catch(x){await load().catch(()=>{});say(['slot_taken','too_many','closed','bad_customer'].includes(x.message)?x.message:'fail')}};
+$('cust').onclick=()=>{$('pick').hidden=true;$('nolink').hidden=false};$('back').onclick=()=>{$('pick').hidden=false;$('nolink').hidden=true};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang(L);
+if(key)(async()=>{$('pick').hidden=true;$('book').hidden=false;M=await rpc('site_menu',{p_key:key});if(!M){M=null;$('f').hidden=true;return say('bad')}
+ $('title').textContent=M.name;if(!M.services.length||!M.resources.length){M=null;$('f').hidden=true;return say('empty')}services();$('rs').replaceChildren(...M.resources.map(r=>new Option(r.name,r.id)));
+ $('day').min=$('day').value=new Intl.DateTimeFormat('sv-SE',{timeZone:M.timezone}).format(new Date);await load()})().catch(()=>say('net'));
+</script></body></html>
