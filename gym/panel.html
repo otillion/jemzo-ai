@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Jemzo Gym — لوحة الجيم</title>
+<style>
+:root{--g:#0b6a35;--ink:#10231a;--mut:#5d6f64;--bg:#f4f8f5;--card:#fff;--line:#dbe7df;--bad:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:18px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:30px}h2{font-size:23px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
+input,select,button{font:inherit;border-radius:12px;border:1.5px solid var(--line);padding:12px 16px;min-height:52px;background:#fff;color:var(--ink)}
+input,select{width:100%}
+button{cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:default}
+.pri{background:var(--g);border-color:var(--g);color:#fff}
+.months button{flex:1;font-size:20px;min-height:62px}
+.code{font:800 44px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-align:center;direction:ltr;color:var(--g)}
+.small{font-family:ui-monospace,Menlo,monospace;font-weight:800;font-size:22px;direction:ltr;letter-spacing:.08em}
+.mut{color:var(--mut);font-size:16px}
+.tag{border-radius:99px;padding:4px 14px;font-weight:700;font-size:16px;background:#e3f3e8;color:var(--g);white-space:nowrap}
+.tag.off{background:#fbe9e7;color:var(--bad)}
+.name{font-size:21px;font-weight:800;overflow-wrap:anywhere}
+.item{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.item .acts button{flex:1;min-width:90px}
+#msg{position:fixed;inset-inline:16px;bottom:16px;max-width:600px;margin:auto;background:var(--ink);color:#fff;padding:14px 18px;border-radius:14px;display:none;text-align:center}
+#lang{width:auto;min-height:44px;padding:6px 12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="row"><h1 class="grow" id="title"></h1><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="en">English</option></select></div>
+
+  <form class="card" id="login" hidden>
+    <h2 data-t="signin"></h2>
+    <input id="email" type="email" autocomplete="username" required dir="ltr">
+    <input id="pass" type="password" autocomplete="current-password" required dir="ltr">
+    <button class="pri" data-t="enter"></button>
+  </form>
+
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:16px">
+    <select id="gym" hidden aria-label="Gym"></select>
+    <p class="mut" id="sum"></p>
+    <section class="card">
+      <h2 data-t="newcode"></h2>
+      <p class="mut" data-t="newhelp"></p>
+      <div class="row months"><button class="pri" data-new="1"></button><button class="pri" data-new="2"></button><button class="pri" data-new="3"></button></div>
+      <div id="fresh" hidden><div class="code" id="freshcode"></div><button style="width:100%" id="copy" data-t="copy"></button></div>
+      <div id="codes"></div>
+    </section>
+    <section class="card">
+      <h2 data-t="members"></h2>
+      <input id="q" type="search">
+      <div id="list" style="display:flex;flex-direction:column;gap:12px"></div>
+    </section>
+    <button id="out" data-t="out"></button>
+  </div>
+</main>
+<div id="msg" role="status"></div>
+<script>
+const URL_ = 'https://uevximamiuwmgwjunpap.supabase.co';
+const KEY = 'sb_publishable_mQksF90z1JeGbBRsgDj0sg_QwrYdGPJ'; // public by design: the database checks who is signed in
+const T = {
+  title: ['لوحة الجيم', 'Salon paneli', 'Gym panel'], signin: ['دخول صاحب الجيم', 'Salon sahibi girişi', 'Gym owner sign in'],
+  email: ['الإيميل', 'E-posta', 'Email'], pass: ['كلمة السر', 'Şifre', 'Password'], enter: ['دخول', 'Giriş yap', 'Sign in'], out: ['تسجيل الخروج', 'Çıkış yap', 'Sign out'],
+  wrong: ['الإيميل أو كلمة السر غير صحيحة', 'E-posta veya şifre hatalı', 'Wrong email or password'],
+  nogym: ['هذا الحساب غير مربوط بأي جيم', 'Bu hesap bir salona bağlı değil', 'This account isn’t linked to a gym'],
+  net: ['تعذر الاتصال. حاول مرة أخرى.', 'Bağlanılamadı. Tekrar dene.', 'Couldn’t connect. Try again.'],
+  newcode: ['كود جديد لمشترك', 'Yeni üye kodu', 'New member code'], newhelp: ['اختر مدة الاشتراك. الكود لشخص واحد ويعمل مرة واحدة.', 'Süreyi seç. Kod tek kişi içindir ve bir kez çalışır.', 'Choose the length. A code is for one person and works once.'],
+  m1: ['شهر', '1 ay', '1 month'], m2: ['شهرين', '2 ay', '2 months'], m3: ['3 أشهر', '3 ay', '3 months'],
+  copy: ['نسخ الكود', 'Kodu kopyala', 'Copy code'], copied: ['تم النسخ', 'Kopyalandı', 'Copied'], waiting: ['أكواد لم تُستخدم بعد', 'Henüz kullanılmayan kodlar', 'Unused codes'], del: ['حذف', 'Sil', 'Delete'],
+  members: ['المشتركين', 'Üyeler', 'Members'], search: ['ابحث بالاسم', 'İsimle ara', 'Search by name'], none: ['لا يوجد مشتركين بعد', 'Henüz üye yok', 'No members yet'],
+  active: ['فعّال', 'Aktif', 'Active'], ended: ['منتهي', 'Süresi doldu', 'Ended'], until: ['حتى', 'Bitiş', 'Until'], days: ['يوم باقي', 'gün kaldı', 'days left'],
+  plus: ['+ شهر', '+ 1 ay', '+ 1 month'], minus: ['− شهر', '− 1 ay', '− 1 month'], stop: ['إيقاف', 'Durdur', 'Stop'],
+  ask: ['إيقاف اشتراك {n} الآن؟', '{n} üyeliği şimdi durdurulsun mu?', 'End {n}’s membership now?'],
+  full: ['اكتمل عدد المشتركين المسموح', 'Üye sınırı doldu', 'The member limit is reached'],
+  sum: ['{a} مشترك فعّال من {s}', '{s} kişiden {a} aktif üye', '{a} active members of {s}'],
+  off: ['اشتراك الجيم متوقف. تواصل مع Jemzo.', 'Salon aboneliği kapalı. Jemzo ile iletişime geç.', 'The gym subscription is off. Contact Jemzo.']
+};
+const $ = s => document.querySelector(s);
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} return null; };
+let lang = store('jzp-lang') || ({ ar: 'ar', tr: 'tr' })[(navigator.language || '').slice(0, 2)] || 'en';
+const t = (k, v = {}) => T[k][['ar', 'tr', 'en'].indexOf(lang)].replace(/\{(\w)\}/g, (_, x) => v[x]);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const btn = (text, on, cls) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = on; return b; };
+let session = null, gyms = [], gymId = '', busy = false, timer;
+try { session = JSON.parse(store('jzp-auth')); } catch {}
+const keep = s => { session = s; store('jzp-auth', s ? JSON.stringify(s) : null); };
+const say = m => { $('#msg').textContent = m; $('#msg').style.display = 'block'; clearTimeout(timer); timer = setTimeout(() => { $('#msg').style.display = 'none'; }, 3500); };
+
+async function http(path, body, token) {
+  let r; try { r = await fetch(URL_ + path, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(15000) }); }
+  catch { throw { net: true }; }
+  const text = await r.text(); let data = null; try { data = JSON.parse(text); } catch {}
+  if (!r.ok) throw { status: r.status, message: (data && (data.message || data.msg)) || '' };
+  return data;
+}
+const fromAuth = a => ({ access: a.access_token, refresh: a.refresh_token, expires: Date.now() + (a.expires_in || 3600) * 1000 });
+async function token() {
+  if (session && session.expires - Date.now() > 60000) return session.access;
+  try { keep(fromAuth(await http('/auth/v1/token?grant_type=refresh_token', { refresh_token: session.refresh }))); }
+  catch (e) { if (e.status >= 400 && e.status < 500) { keep(null); paint(); } throw e; }
+  return session.access;
+}
+const rpc = async (name, args) => http('/rest/v1/rpc/' + name, args, await token());
+
+async function load() { if (!session) return paint(); try { gyms = await rpc('panel') || []; if (!gyms.some(g => g.id === gymId)) gymId = gyms[0] ? gyms[0].id : ''; } catch (e) { say(t('net')); } paint(); }
+async function run(fn) { if (busy) return; busy = true; try { await fn(); await load(); } catch (e) { say(t(/full/.test(e.message) ? 'full' : 'net')); } busy = false; }
+
+function paint() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; $('#lang').value = lang;
+  $('#title').textContent = t('title'); document.title = 'Jemzo Gym — ' + t('title');
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  $('#email').placeholder = t('email'); $('#pass').placeholder = t('pass'); $('#q').placeholder = t('search');
+  document.querySelectorAll('[data-new]').forEach(b => b.textContent = t('m' + b.dataset.new));
+  $('#login').hidden = !!session; $('#app').hidden = !session; if (!session) return;
+  const g = gyms.find(x => x.id === gymId);
+  const pick = $('#gym'); pick.hidden = gyms.length < 2; pick.replaceChildren(...gyms.map(x => new Option(x.name, x.id, false, x.id === gymId)));
+  document.querySelectorAll('[data-new]').forEach(b => b.disabled = !g || !g.on);
+  if (!g) { $('#sum').textContent = t('nogym'); $('#list').replaceChildren(); $('#codes').replaceChildren(); return; }
+  $('#title').textContent = g.name;
+  $('#sum').textContent = g.on ? t('sum', { a: g.members.filter(m => m.on).length, s: g.seats }) : t('off');
+
+  const codes = $('#codes'); codes.replaceChildren();
+  if (g.codes.length) codes.append(el('p', 'mut', t('waiting')), ...g.codes.map(c => { const r = el('div', 'row item'); r.style.flexDirection = 'row';
+    r.append(el('span', 'small grow', c.code), el('span', 'mut', t('m' + c.months)), btn(t('del'), () => run(async () => { await rpc('delete_code', { c: c.code }); if ($('#freshcode').textContent === c.code) $('#fresh').hidden = true; }))); return r; }));
+  if (!g.codes.some(c => c.code === $('#freshcode').textContent)) $('#fresh').hidden = true;
+
+  const q = $('#q').value.trim().toLowerCase(), rows = g.members.filter(m => m.name.toLowerCase().includes(q));
+  $('#list').replaceChildren(...(rows.length ? rows.map(m => {
+    const item = el('div', 'item'), head = el('div', 'row'), left = Math.round((Date.parse(m.until) - Date.parse(g.today)) / 864e5), acts = el('div', 'row acts');
+    head.append(el('span', 'name grow', m.name), el('span', 'tag' + (m.on ? '' : ' off'), t(m.on ? 'active' : 'ended')));
+    const info = el('p', 'mut', t('until') + ' ' + m.until.split('-').reverse().join('.') + (m.on ? ' · ' + left + ' ' + t('days') : ''));
+    acts.append(btn(t('plus'), () => run(() => rpc('shift_member', { member: m.id, months: 1 })), 'pri'), btn(t('minus'), () => run(() => rpc('shift_member', { member: m.id, months: -1 }))));
+    if (m.on) acts.append(btn(t('stop'), () => { if (confirm(t('ask', { n: m.name }))) run(() => rpc('renew_member', { member: m.id, months: 0 })); }));
+    item.append(head, info, acts); return item;
+  }) : [el('p', 'mut', t('none'))]));
+}
+
+$('#login').onsubmit = async e => { e.preventDefault(); try { keep(fromAuth(await http('/auth/v1/token?grant_type=password', { email: $('#email').value.trim(), password: $('#pass').value }))); $('#pass').value = ''; await load(); } catch (x) { say(t(x.net ? 'net' : 'wrong')); } };
+document.querySelectorAll('[data-new]').forEach(b => b.onclick = () => run(async () => { const c = await rpc('new_code', { g: gymId, months: +b.dataset.new }); $('#freshcode').textContent = c; $('#fresh').hidden = false; }));
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText($('#freshcode').textContent); say(t('copied')); } catch {} };
+$('#lang').onchange = e => { lang = e.target.value; store('jzp-lang', lang); paint(); };
+$('#gym').onchange = e => { gymId = e.target.value; $('#fresh').hidden = true; paint(); };
+$('#q').oninput = paint;
+$('#out').onclick = () => { keep(null); gyms = []; $('#freshcode').textContent = ''; paint(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && session) load(); });
+paint(); load();
+</script>
+</body>
+</html>
