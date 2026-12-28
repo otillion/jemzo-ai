@@ -10,7 +10,7 @@
 :root{--g:#0b6a35;--ink:#10231a;--mut:#5d6f64;--bg:#f4f8f5;--card:#fff;--line:#dbe7df;--bad:#b3261e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:18px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:720px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:16px}
+main{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 16px 60px;display:flex;flex-direction:column;gap:16px}
 h1{font-size:30px}h2{font-size:23px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
@@ -34,6 +34,7 @@ button{cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:default}
 </head>
 <body>
 <main>
+  <a id="back" href="index.html" data-t="back" hidden></a>
   <div class="row"><h1 class="grow" id="title"></h1><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="en">English</option></select></div>
 
   <form class="card" id="login" hidden>
@@ -43,7 +44,27 @@ button{cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:default}
     <button class="pri" data-t="enter"></button>
   </form>
 
+  <div id="boss" hidden style="display:flex;flex-direction:column;gap:16px">
+    <form class="card" id="add">
+      <h2 data-t="addgym"></h2>
+      <input id="gname" required maxlength="40">
+      <input id="gmail" type="email" required dir="ltr" autocomplete="off">
+      <input id="gpass" required minlength="8" dir="ltr" autocomplete="off" autocapitalize="off">
+      <label class="mut" data-t="limit" for="glimit"></label><select id="glimit"></select>
+      <button class="pri" data-t="create"></button>
+    </form>
+    <section class="card"><h2 data-t="gyms"></h2><div id="glist" style="display:flex;flex-direction:column;gap:12px"></div></section>
+    <button id="out2" data-t="out"></button>
+  </div>
+
   <div id="app" hidden style="display:flex;flex-direction:column;gap:16px">
+    <form class="card" id="brand">
+      <h2 data-t="brand"></h2><p class="mut" data-t="brandhelp"></p>
+      <input id="bname" required maxlength="40">
+      <img id="bimg" alt="" hidden style="width:96px;height:96px;border-radius:24px;border:1px solid #ccc;align-self:center">
+      <label class="mut" data-t="logo" for="blogo"></label><input id="blogo" type="file" accept="image/*">
+      <button class="pri" data-t="save"></button>
+    </form>
     <select id="gym" hidden aria-label="Gym"></select>
     <p class="mut" id="sum"></p>
     <section class="card">
@@ -66,7 +87,7 @@ button{cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:default}
 const URL_ = 'https://uevximamiuwmgwjunpap.supabase.co';
 const KEY = 'sb_publishable_mQksF90z1JeGbBRsgDj0sg_QwrYdGPJ'; // public by design: the database checks who is signed in
 const T = {
-  title: ['لوحة الجيم', 'Salon paneli', 'Gym panel'], signin: ['دخول صاحب الجيم', 'Salon sahibi girişi', 'Gym owner sign in'],
+  title: ['لوحة الجيم', 'Salon paneli', 'Gym panel'], signin: ['دخول الإدارة', 'Yönetim girişi', 'Management sign in'],
   email: ['الإيميل', 'E-posta', 'Email'], pass: ['كلمة السر', 'Şifre', 'Password'], enter: ['دخول', 'Giriş yap', 'Sign in'], out: ['تسجيل الخروج', 'Çıkış yap', 'Sign out'],
   wrong: ['الإيميل أو كلمة السر غير صحيحة', 'E-posta veya şifre hatalı', 'Wrong email or password'],
   nogym: ['هذا الحساب غير مربوط بأي جيم', 'Bu hesap bir salona bağlı değil', 'This account isn’t linked to a gym'],
@@ -80,6 +101,15 @@ const T = {
   ask: ['إيقاف اشتراك {n} الآن؟', '{n} üyeliği şimdi durdurulsun mu?', 'End {n}’s membership now?'],
   full: ['اكتمل عدد المشتركين المسموح', 'Üye sınırı doldu', 'The member limit is reached'],
   sum: ['{a} مشترك فعّال من {s}', '{s} kişiden {a} aktif üye', '{a} active members of {s}'],
+  brand: ['اسم الجيم واللوغو', 'Salon adı ve logosu', 'Gym name and logo'], brandhelp: ['هيك بيشوفه المشتركين جوا التطبيق.', 'Üyeler uygulamada böyle görür.', 'This is what members see in the app.'],
+  logo: ['اختر صورة اللوغو', 'Logo görseli seç', 'Choose the logo picture'], save: ['حفظ', 'Kaydet', 'Save'], saved: ['تم الحفظ', 'Kaydedildi', 'Saved'], badimg: ['ما قدرت أقرأ الصورة، جرّب صورة تانية', 'Görsel okunamadı, başka bir tane dene', 'Couldn’t read that picture, try another'],
+  boss: ['حساب الرئيس', 'Başkan hesabı', 'President account'], back: ['‹ رجوع للتطبيق', '‹ Uygulamaya dön', '‹ Back to the app'],
+  addgym: ['جيم جديد', 'Yeni salon', 'New gym'], gname: ['اسم الجيم', 'Salon adı', 'Gym name'], gmail: ['إيميل حساب الجيم', 'Salon hesabı e-postası', 'Gym account email'],
+  gpass: ['كلمة سر الجيم (8 أحرف على الأقل)', 'Salon şifresi (en az 8 karakter)', 'Gym password (at least 8 characters)'], limit: ['حد المشتركين الفعّالين', 'Aktif üye sınırı', 'Active member limit'],
+  open: ['مفتوح', 'Sınırsız', 'Unlimited'], create: ['إنشاء حساب الجيم', 'Salon hesabı oluştur', 'Create gym account'], made: ['تم إنشاء الحساب', 'Hesap oluşturuldu', 'Account created'],
+  used: ['هذا الإيميل مستخدم', 'Bu e-posta kullanılıyor', 'This email is already used'], gyms: ['النوادي', 'Salonlar', 'Gyms'], nogyms: ['لا يوجد نوادي بعد', 'Henüz salon yok', 'No gyms yet'],
+  running: ['شغّال', 'Açık', 'On'], stopped: ['متوقف', 'Durduruldu', 'Stopped'], resume: ['تشغيل', 'Aç', 'Turn on'],
+  askgym: ['إيقاف {n}؟ مشتركينه رح ينقفل عليهم التطبيق.', '{n} durdurulsun mu? Üyeleri uygulamayı kullanamaz.', 'Stop {n}? Its members will be locked out.'],
   off: ['اشتراك الجيم متوقف. تواصل مع Jemzo.', 'Salon aboneliği kapalı. Jemzo ile iletişime geç.', 'The gym subscription is off. Contact Jemzo.']
 };
 const $ = s => document.querySelector(s);
@@ -88,7 +118,11 @@ let lang = store('jzp-lang') || ({ ar: 'ar', tr: 'tr' })[(navigator.language || 
 const t = (k, v = {}) => T[k][['ar', 'tr', 'en'].indexOf(lang)].replace(/\{(\w)\}/g, (_, x) => v[x]);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const btn = (text, on, cls) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = on; return b; };
-let session = null, gyms = [], gymId = '', busy = false, timer;
+let session = null, gyms = [], gymId = '', boss = null, busy = false, timer;
+let newLogo = null, brandOf = '';
+const showLogo = src => { $('#bimg').hidden = !src; if (src) $('#bimg').src = src; };
+const LIMITS = [50, 100, 150, 200, 1000000], limitName = n => n >= 1000000 ? t('open') : String(n);
+if (globalThis.Capacitor) $('#back').hidden = false;
 try { session = JSON.parse(store('jzp-auth')); } catch {}
 const keep = s => { session = s; store('jzp-auth', s ? JSON.stringify(s) : null); };
 const say = m => { $('#msg').textContent = m; $('#msg').style.display = 'block'; clearTimeout(timer); timer = setTimeout(() => { $('#msg').style.display = 'none'; }, 3500); };
@@ -97,7 +131,7 @@ async function http(path, body, token) {
   let r; try { r = await fetch(URL_ + path, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(15000) }); }
   catch { throw { net: true }; }
   const text = await r.text(); let data = null; try { data = JSON.parse(text); } catch {}
-  if (!r.ok) throw { status: r.status, message: (data && (data.message || data.msg)) || '' };
+  if (!r.ok) throw { status: r.status, message: (data && (data.message || data.msg || data.error)) || '' };
   return data;
 }
 const fromAuth = a => ({ access: a.access_token, refresh: a.refresh_token, expires: Date.now() + (a.expires_in || 3600) * 1000 });
@@ -109,8 +143,8 @@ async function token() {
 }
 const rpc = async (name, args) => http('/rest/v1/rpc/' + name, args, await token());
 
-async function load() { if (!session) return paint(); try { gyms = await rpc('panel') || []; if (!gyms.some(g => g.id === gymId)) gymId = gyms[0] ? gyms[0].id : ''; } catch (e) { say(t('net')); } paint(); }
-async function run(fn) { if (busy) return; busy = true; try { await fn(); await load(); } catch (e) { say(t(/full/.test(e.message) ? 'full' : 'net')); } busy = false; }
+async function load() { if (!session) return paint(); try { boss = await rpc('admin_panel'); gyms = boss ? [] : await rpc('panel') || []; if (!gyms.some(g => g.id === gymId)) gymId = gyms[0] ? gyms[0].id : ''; } catch (e) { say(t('net')); } paint(); }
+async function run(fn) { if (busy) return; busy = true; try { await fn(); await load(); } catch (e) { say(t(/email used/.test(e.message) ? 'used' : /full/.test(e.message) ? 'full' : 'net')); } busy = false; }
 
 function paint() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; $('#lang').value = lang;
@@ -118,13 +152,17 @@ function paint() {
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
   $('#email').placeholder = t('email'); $('#pass').placeholder = t('pass'); $('#q').placeholder = t('search');
   document.querySelectorAll('[data-new]').forEach(b => b.textContent = t('m' + b.dataset.new));
-  $('#login').hidden = !!session; $('#app').hidden = !session; if (!session) return;
+  $('#gname').placeholder = t('gname'); $('#gmail').placeholder = t('gmail'); $('#gpass').placeholder = t('gpass');
+  const chosen = $('#glimit').value || '50'; $('#glimit').replaceChildren(...LIMITS.map(n => new Option(limitName(n), n, false, String(n) === chosen)));
+  $('#login').hidden = !!session; $('#app').hidden = !session || !!boss; $('#boss').hidden = !session || !boss; if (!session) return;
+  if (boss) return paintBoss();
   const g = gyms.find(x => x.id === gymId);
   const pick = $('#gym'); pick.hidden = gyms.length < 2; pick.replaceChildren(...gyms.map(x => new Option(x.name, x.id, false, x.id === gymId)));
   document.querySelectorAll('[data-new]').forEach(b => b.disabled = !g || !g.on);
   if (!g) { $('#sum').textContent = t('nogym'); $('#list').replaceChildren(); $('#codes').replaceChildren(); return; }
   $('#title').textContent = g.name;
-  $('#sum').textContent = g.on ? t('sum', { a: g.members.filter(m => m.on).length, s: g.seats }) : t('off');
+  if (brandOf !== g.id) { brandOf = g.id; newLogo = null; $('#blogo').value = ''; $('#bname').value = g.name; showLogo(g.logo); }
+  $('#sum').textContent = g.on ? t('sum', { a: g.members.filter(m => m.on).length, s: limitName(g.seats) }) : t('off');
 
   const codes = $('#codes'); codes.replaceChildren();
   if (g.codes.length) codes.append(el('p', 'mut', t('waiting')), ...g.codes.map(c => { const r = el('div', 'row item'); r.style.flexDirection = 'row';
@@ -142,13 +180,37 @@ function paint() {
   }) : [el('p', 'mut', t('none'))]));
 }
 
+function paintBoss() {
+  $('#title').textContent = t('boss');
+  $('#glist').replaceChildren(...(boss.length ? boss.map(g => {
+    const item = el('div', 'item'), head = el('div', 'row'), row = el('div', 'row'), pick = el('select', 'grow');
+    head.append(el('span', 'name grow', g.name), el('span', 'tag' + (g.on ? '' : ' off'), t(g.on ? 'running' : 'stopped')));
+    pick.setAttribute('aria-label', t('limit'));
+    pick.replaceChildren(...[...new Set([...LIMITS, g.seats])].sort((a, b) => a - b).map(n => new Option(limitName(n), n, false, n === g.seats)));
+    pick.onchange = () => run(() => rpc('admin_update_gym', { g: g.id, seat_limit: +pick.value, on_: g.on }));
+    const toggle = btn(t(g.on ? 'stop' : 'resume'), () => { if (!g.on || confirm(t('askgym', { n: g.name }))) run(() => rpc('admin_update_gym', { g: g.id, seat_limit: g.seats, on_: !g.on })); }, g.on ? '' : 'pri');
+    row.append(pick, toggle);
+    item.append(head, el('p', 'mut', t('sum', { a: g.members, s: limitName(g.seats) }) + (g.email ? ' · ' + g.email : '')), row); return item;
+  }) : [el('p', 'mut', t('nogyms'))]));
+}
+$('#blogo').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const img = await createImageBitmap(f), c = document.createElement('canvas'), x = c.getContext('2d'), k = 256 / Math.max(img.width, img.height), w = img.width * k, h = img.height * k;
+    c.width = c.height = 256; x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256); x.drawImage(img, (256 - w) / 2, (256 - h) / 2, w, h);
+    newLogo = c.toDataURL('image/jpeg', .85); showLogo(newLogo); }
+  catch { e.target.value = ''; say(t('badimg')); }
+};
+$('#brand').onsubmit = e => { e.preventDefault(); run(async () => { await rpc('set_gym_brand', { g: gymId, gym_name: $('#bname').value, logo: newLogo }); brandOf = ''; say(t('saved')); }); };
+$('#add').onsubmit = e => { e.preventDefault(); run(async () => {
+  await http('/functions/v1/create-gym', { name: $('#gname').value, email: $('#gmail').value.trim(), password: $('#gpass').value, seats: +$('#glimit').value }, await token());
+  $('#add').reset(); say(t('made')); }); };
 $('#login').onsubmit = async e => { e.preventDefault(); try { keep(fromAuth(await http('/auth/v1/token?grant_type=password', { email: $('#email').value.trim(), password: $('#pass').value }))); $('#pass').value = ''; await load(); } catch (x) { say(t(x.net ? 'net' : 'wrong')); } };
 document.querySelectorAll('[data-new]').forEach(b => b.onclick = () => run(async () => { const c = await rpc('new_code', { g: gymId, months: +b.dataset.new }); $('#freshcode').textContent = c; $('#fresh').hidden = false; }));
 $('#copy').onclick = async () => { try { await navigator.clipboard.writeText($('#freshcode').textContent); say(t('copied')); } catch {} };
 $('#lang').onchange = e => { lang = e.target.value; store('jzp-lang', lang); paint(); };
 $('#gym').onchange = e => { gymId = e.target.value; $('#fresh').hidden = true; paint(); };
 $('#q').oninput = paint;
-$('#out').onclick = () => { keep(null); gyms = []; $('#freshcode').textContent = ''; paint(); };
+$('#out').onclick = $('#out2').onclick = () => { keep(null); gyms = []; boss = null; brandOf = ''; $('#freshcode').textContent = ''; $('#add').reset(); paint(); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && session) load(); });
 paint(); load();
 </script>
