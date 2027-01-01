@@ -84,6 +84,9 @@ body:not(.site):not(.agent) .o-any{display:none}
 .num label:not(.l){display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff;margin-top:10px;cursor:pointer}
 .num input{flex:0 0 22px;height:22px;accent-color:var(--g);margin-top:3px}
 .num label:not(.l):has(input:checked){border-color:var(--g);background:var(--mint)}
+#sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:none;z-index:5}
+#sticky.on{display:block}
+#sticky .btn{max-width:720px;margin:0 auto;min-height:58px}
 footer{padding:30px 0 60px;color:var(--mut);font-size:15px;text-align:center}
 footer a{display:inline-block;margin:4px 8px}
 @media(max-width:430px){.grid{gap:9px}.f{padding:14px}.f b{font-size:17px}.f span{font-size:15px}}
@@ -183,21 +186,18 @@ footer a{display:inline-block;margin:4px 8px}
     <div class="bar" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
 
     <form class="step on" id="s1" novalidate>
-      <h2>Salonunuzu anlatın</h2>
+      <h2>3 bilgi yeter</h2>
+      <p style="color:var(--mut)">Yaklaşık 1 dakika. Bu adımda ödeme yok.</p>
       <label class="l" for="salon">Salon adı</label>
       <input type="text" id="salon" required autocomplete="organization">
       <label class="l" for="insta">Instagram sayfanız</label>
       <input type="text" id="insta" required placeholder="@salonunuz" autocapitalize="off">
       <label class="l" for="phone">Telefon numaranız</label>
       <input type="tel" id="phone" required placeholder="05XX XXX XX XX" autocomplete="tel">
-      <label class="l" for="gmail">Gmail adresiniz <small>(randevular bu takvime gelecek)</small></label>
-      <input type="email" id="gmail" required placeholder="ornek@gmail.com" autocomplete="email" autocapitalize="off">
+      <p class="sub" style="text-align:left">Sadece sitenizin / asistanınızın kurulumu için kullanırız.</p>
+      <label class="l" for="gmail">Gmail adresiniz <small>(isteğe bağlı, sonra da olur)</small></label>
+      <input type="email" id="gmail" placeholder="ornek@gmail.com" autocomplete="email" autocapitalize="off">
 
-      <div class="o-site">
-      <label class="l">Sitenizde hangi renkler olsun?</label>
-      <div class="colors" id="colors"></div>
-      <input type="text" id="colorNote" placeholder="Başka renk isterseniz yazın" style="margin-top:10px" aria-label="Başka renk">
-      </div>
       <div class="o-agent num">
         <label class="l">Asistan hangi numaradan cevap versin?</label>
         <label><input type="radio" name="num" value="ours" checked><span><b>Numarayı siz verin</b><br>5.000 TL / ay</span></label>
@@ -206,7 +206,12 @@ footer a{display:inline-block;margin:4px 8px}
       </div>
 
       <details>
-        <summary>+ Daha fazla ekle (isteğe bağlı)</summary>
+        <summary>+ Renk, ekip, hizmet ekle (isteğe bağlı)</summary>
+      <div class="o-site">
+      <label class="l">Sitenizde hangi renkler olsun?</label>
+      <div class="colors" id="colors"></div>
+      <input type="text" id="colorNote" placeholder="Başka renk isterseniz yazın" style="margin-top:10px" aria-label="Başka renk">
+      </div>
         <label class="l" for="me">Sizin hakkınızda, tecrübeniz</label>
         <textarea id="me" placeholder="Örn: 12 yıllık tecrübe, renklendirme uzmanı"></textarea>
         <label class="l" for="team">Ekibiniz</label>
@@ -219,7 +224,8 @@ footer a{display:inline-block;margin:4px 8px}
         <textarea id="extra"></textarea>
       </details>
       <p class="err" id="err1" role="alert"></p>
-      <button class="btn" type="submit">İleri →</button>
+      <button class="btn" type="submit">Devam Et →</button>
+      <p class="sub">İstediğiniz zaman iptal edebilirsiniz.</p>
     </form>
 
     <div class="step" id="s2">
@@ -270,6 +276,8 @@ footer a{display:inline-block;margin:4px 8px}
 </footer>
 </div>
 
+<div id="sticky"><a class="btn" href="#apply">Ücretsiz Denemeyi Başlat</a></div>
+
 <script>
 const CONFIG={
   whatsapp:"905342459364",
@@ -312,7 +320,7 @@ function message(){
 }
 $("s1").addEventListener("submit",e=>{
   e.preventDefault();
-  const checks={salon:v=>v.length>1,insta:v=>v.length>1,phone:v=>v.replace(/\D/g,"").length>=10,gmail:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)};
+  const checks={salon:v=>v.length>1,insta:v=>v.length>1,phone:v=>v.replace(/\D/g,"").length>=10,gmail:v=>!v||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)};
   let first=null;
   for(const [id,ok] of Object.entries(checks)){
     const good=ok($(id).value.trim());$(id).classList.toggle("bad",!good);if(!good&&!first)first=$(id);
@@ -337,7 +345,16 @@ $("go").onclick=()=>{
   show(3);
 };
 const preset=new URLSearchParams(location.search).get("p");
-if(preset==="site"||preset==="agent")choose(preset,false);
+if(preset==="site"||preset==="agent"){
+  choose(preset,false);
+  document.querySelector("h1").innerHTML=preset==="site"?"Web siteniz ve randevu sisteminiz <em>12 saatte</em> hazır.":"Salonunuz <em>7/24</em> cevap versin.";
+}
+let formSeen=false,ticking=false;
+function sticky(){
+  const r=$("apply").getBoundingClientRect();formSeen=r.top<innerHeight&&r.bottom>0;
+  $("sticky").classList.toggle("on",!!plan&&!formSeen&&scrollY>500&&r.top>0);
+}
+addEventListener("scroll",sticky,{passive:true});
 function payButton(){
   const link=CONFIG.paymentUrl[offer().key];let a=$("pay");
   if(!link){if(a)a.remove();return}
