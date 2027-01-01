@@ -1,8 +1,349 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JEMZO Kuaför — JEMZO AI</title><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0;url=/?s=salon&amp;lang=tr">
-<link rel="canonical" href="https://jemzo.online/?s=salon&amp;lang=tr">
-<script>location.replace("/?s=salon&lang=tr"+location.hash)</script>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f5f1;font-family:system-ui,sans-serif;color:#0b6a35}</style></head>
-<body><a href="/?s=salon&amp;lang=tr" style="color:#0b6a35;font-size:20px;font-weight:700">JEMZO Kuaför →</a></body></html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JEMZO Kuaför — Randevu sitesi veya 7/24 otomatik yanıt asistanı</title>
+<meta name="description" content="Kuaförünüze özel web sitesi ve online randevu sistemi ya da 7/24 otomatik yanıt veren yapay zekâ asistanı. Ücretsiz deneyin.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 6 240 180'%3E%3Cpath fill='%230b6a35' d='M122 15.5H239.5L214.5 86.5 119 178H19L77 121H170V73.5H65Z'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3f5f1;--card:#fbfcfa;--ink:#0d1a12;--g:#0b6a35;--gd:#04301a;--lime:#3ddc84;--mint:#e2f3e8;--line:#dfe5dc;--mut:#4b5b51}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 "Inter","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:20px}
+.logo svg{width:34px;height:26px;fill:var(--g)}
+.chip{background:var(--mint);color:var(--g);font-weight:700;border-radius:99px;padding:8px 14px;font-size:15px}
+h1{font-size:clamp(40px,10vw,68px);line-height:1.04;letter-spacing:-.03em;margin:26px 0 18px}
+h1 em{font-style:normal;color:var(--g)}
+h2{font-size:clamp(30px,7vw,42px);line-height:1.12;letter-spacing:-.02em;margin-bottom:22px}
+.lead{font-size:21px;color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:18px;background:var(--g);color:#fff;font:800 21px/1.2 inherit;font-family:inherit;text-decoration:none;text-align:center;padding:14px 20px;cursor:pointer}
+.btn:active{transform:scale(.99)}
+.btn.alt{background:var(--card);color:var(--g);border:2px solid var(--g)}
+.sub{text-align:center;color:var(--mut);font-size:16px;margin-top:10px}
+section{padding:48px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.f b{display:block;font-size:19px;line-height:1.25;margin:8px 0 4px}
+.f span{display:block;color:var(--mut);font-size:16px}
+.f i{font-style:normal;font-size:32px}
+ol.how{list-style:none;counter-reset:n}
+ol.how li{counter-increment:n;display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;font-size:20px}
+ol.how li::before{content:counter(n);flex:0 0 48px;height:48px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
+.price{background:var(--gd);color:#fff;border-radius:28px;padding:34px 24px;text-align:center}
+.price .big{font-size:clamp(52px,14vw,80px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.price .free{color:var(--lime);font-weight:800;font-size:24px;margin-bottom:12px}
+.price ul{list-style:none;text-align:left;max-width:360px;margin:22px auto}
+.price li{padding:7px 0;font-size:18px}
+.price li::before{content:"✓ ";color:var(--lime);font-weight:900}
+.price .btn{background:var(--lime);color:var(--gd)}
+#apply{scroll-margin-top:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 20px}
+.bar{display:flex;gap:8px;margin-bottom:22px}
+.bar span{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.bar span.on{background:var(--g)}
+label.l{display:block;font-weight:700;margin:18px 0 8px}
+label.l small{font-weight:500;color:var(--mut)}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:19px;padding:16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:0;border-color:var(--g)}
+textarea{min-height:96px;resize:vertical}
+.bad{border-color:#c0392b!important}
+.err{color:#b02a1c;font-weight:700;margin:14px 0;min-height:1.2em}
+.colors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.colors label{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;font-size:16px;font-weight:600}
+.colors input{position:absolute;opacity:0}
+.colors label:has(input:checked){border-color:var(--g);background:var(--mint)}
+.colors label:has(input:focus-visible){outline:3px solid var(--lime)}
+.sw{flex:0 0 34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+details{margin-top:22px;border:2px dashed var(--line);border-radius:16px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;color:var(--g);padding:14px 0;font-size:19px}
+details[open]{padding-bottom:16px}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:20px 0;font-size:16px}
+.agree input{flex:0 0 24px;height:24px;accent-color:var(--g)}
+a{color:var(--g)}
+.sum{background:var(--mint);border-radius:18px;padding:18px;margin-bottom:18px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.sum b{text-align:right}
+.step{display:none}.step.on{display:block}
+.back{background:none;border:0;color:var(--mut);font:inherit;width:100%;padding:16px;cursor:pointer;text-decoration:underline}
+.stack>*+*{margin-top:12px}
+.faq details{border:1px solid var(--line);border-style:solid;background:var(--card);margin-top:10px}
+.faq summary{color:var(--ink);font-size:18px}
+body:not(.site) .o-site,body:not(.agent) .o-agent{display:none!important}
+body:not(.site):not(.agent) .o-any{display:none}
+.pick{display:grid;gap:14px;margin-top:24px}
+.pick button{text-align:left;font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:24px;padding:22px 20px;cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--g);background:var(--mint)}
+.pick i{font-style:normal;font-size:38px;display:block}
+.pick b{display:block;font-size:25px;line-height:1.2;margin:8px 0 6px}
+.pick span{display:block;color:var(--mut)}
+.pick em{display:block;font-style:normal;font-weight:800;color:var(--g);margin-top:10px}
+.num label:not(.l){display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff;margin-top:10px;cursor:pointer}
+.num input{flex:0 0 22px;height:22px;accent-color:var(--g);margin-top:3px}
+.num label:not(.l):has(input:checked){border-color:var(--g);background:var(--mint)}
+footer{padding:30px 0 60px;color:var(--mut);font-size:15px;text-align:center}
+footer a{display:inline-block;margin:4px 8px}
+@media(max-width:430px){.grid{gap:9px}.f{padding:14px}.f b{font-size:17px}.f span{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <div class="logo"><svg viewBox="10 6 240 180" aria-hidden="true"><path d="M122 15.5H239.5L214.5 86.5 119 178H19L77 121H170V73.5H65Z"/></svg>JEMZO</div>
+  <div class="chip">Kuaförlere özel</div>
+</header>
+
+<h1>Salonunuz için <em>hangisini</em> istiyorsunuz?</h1>
+<div class="pick" id="pick">
+  <button type="button" data-p="site" aria-pressed="false"><i>📅</i><b>Web sitesi + randevu sistemi</b><span>Salonunuza özel site, müşteriler online randevu alır.</span><em>7 gün ücretsiz · sonra 2.000 TL / ay</em></button>
+  <button type="button" data-p="agent" aria-pressed="false"><i>🤖</i><b>Otomatik yanıt asistanı (AI Agent)</b><span>Mesajlara 7/24, her dilde cevap verir ve randevu alır. 24 saatte aktif.</span><em>3 gün ücretsiz · sonra 4.300 TL / aydan başlayan</em></button>
+</div>
+
+<div class="o-any" id="more" style="scroll-margin-top:10px">
+<section class="o-site">
+  <h2>Sitenizde neler var?</h2>
+  <div class="grid">
+    <div class="f"><i>📅</i><b>Online randevu</b><span>Müşteri hizmeti, ustayı ve saati kendi seçer</span></div>
+    <div class="f"><i>🔔</i><b>Takviminize düşer</b><span>Her randevu Google Takvim'inize gelir</span></div>
+    <div class="f"><i>🌍</i><b>Çok dilli</b><span>Türkçe, İngilizce, Arapça, Rusça</span></div>
+    <div class="f"><i>✂️</i><b>Ekibiniz</b><span>Her ustanın tecrübesi ve uzmanlığı</span></div>
+    <div class="f"><i>🎬</i><b>Foto ve video</b><span>Yaptığınız işler büyük ve net görünür</span></div>
+    <div class="f"><i>💈</i><b>Hizmetler</b><span>Hizmet listeniz ve fiyatlarınız</span></div>
+    <div class="f"><i>📍</i><b>Konum</b><span>Harita ile tek dokunuşta yol tarifi</span></div>
+    <div class="f"><i>💬</i><b>WhatsApp &amp; Instagram</b><span>Size tek tıkla ulaşsınlar</span></div>
+  </div>
+</section>
+
+<section class="o-agent">
+  <h2>Asistanınız ne yapar?</h2>
+  <div class="grid">
+    <div class="f"><i>⚡</i><b>Anında cevap</b><span>Siz makas tutarken müşteri beklemez</span></div>
+    <div class="f"><i>🌙</i><b>7/24 açık</b><span>Gece ve tatil günlerinde de cevap verir</span></div>
+    <div class="f"><i>🌍</i><b>Her dilde</b><span>Müşteri hangi dilde yazarsa o dilde</span></div>
+    <div class="f"><i>📅</i><b>Randevu alır</b><span>Gün ve saati sorar, takviminize yazar</span></div>
+  </div>
+</section>
+
+<section class="o-agent" style="padding-top:0">
+  <h2>3 adımda hazır</h2>
+  <ol class="how">
+    <li><div><b>Bilgilerinizi yazın.</b> Salon, hizmetler, çalışma saatleri.</div></li>
+    <li><div><b>Numara seçin.</b> Biz verelim ya da salona özel ayrı numaranız olsun.</div></li>
+    <li><div><b>24 saat içinde aktif.</b> 3 gün ücretsiz deneyin, beğenirseniz devam edin.</div></li>
+  </ol>
+</section>
+
+<section class="o-agent" style="padding-top:0">
+  <div class="price">
+    <div class="free">İlk 3 gün ücretsiz</div>
+    <div class="big">5.000 TL</div>
+    <p>aylık · numara bizden</p>
+    <p style="margin-top:14px;font-size:22px"><b>4.300 TL</b> / ay · kendi ayrı numaranızla</p>
+    <ul>
+      <li>7/24 otomatik yanıt</li>
+      <li>Her dilde</li>
+      <li>Otomatik randevu alma</li>
+      <li>Kurulum bizden</li>
+      <li>Kolay iptal: bize bir mesaj yeter</li>
+    </ul>
+    <a class="btn" href="#apply">Hemen Başla</a>
+  </div>
+</section>
+
+<section class="o-site" style="padding-top:0">
+  <h2>3 adımda hazır</h2>
+  <ol class="how">
+    <li><div><b>Bilgilerinizi yazın.</b> Salon adı, Instagram, telefon, renkler.</div></li>
+    <li><div><b>Ücretsiz denemeyi başlatın.</b> 7 gün boyunca ücret yok.</div></li>
+    <li><div><b>12 saat içinde</b> siteniz ve hesap bilgileriniz size gelsin.</div></li>
+  </ol>
+</section>
+
+<section class="o-site" style="padding-top:0">
+  <div class="price">
+    <div class="free">İlk 7 gün ücretsiz</div>
+    <div class="big">2.000 TL</div>
+    <p>aylık</p>
+    <ul>
+      <li>Salonunuza özel web sitesi</li>
+      <li>Online randevu sistemi</li>
+      <li>Sizin renkleriniz, sizin fotoğraflarınız</li>
+      <li>Kurulum bizden</li>
+      <li>Kolay iptal: bize bir mesaj yeter</li>
+    </ul>
+    <a class="btn" href="#apply">Hemen Başla</a>
+  </div>
+</section>
+
+<section id="apply" style="padding-top:0">
+  <div class="box">
+    <div class="bar" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+    <form class="step on" id="s1" novalidate>
+      <h2>Salonunuzu anlatın</h2>
+      <label class="l" for="salon">Salon adı</label>
+      <input type="text" id="salon" required autocomplete="organization">
+      <label class="l" for="insta">Instagram sayfanız</label>
+      <input type="text" id="insta" required placeholder="@salonunuz" autocapitalize="off">
+      <label class="l" for="phone">Telefon numaranız</label>
+      <input type="tel" id="phone" required placeholder="05XX XXX XX XX" autocomplete="tel">
+      <label class="l" for="gmail">Gmail adresiniz <small>(randevular bu takvime gelecek)</small></label>
+      <input type="email" id="gmail" required placeholder="ornek@gmail.com" autocomplete="email" autocapitalize="off">
+
+      <div class="o-site">
+      <label class="l">Sitenizde hangi renkler olsun?</label>
+      <div class="colors" id="colors"></div>
+      <input type="text" id="colorNote" placeholder="Başka renk isterseniz yazın" style="margin-top:10px" aria-label="Başka renk">
+      </div>
+      <div class="o-agent num">
+        <label class="l">Asistan hangi numaradan cevap versin?</label>
+        <label><input type="radio" name="num" value="ours" checked><span><b>Numarayı siz verin</b><br>5.000 TL / ay</span></label>
+        <label><input type="radio" name="num" value="own"><span><b>Salona özel kendi numaram</b> (kişisel numaranız olmasın)<br>4.300 TL / ay</span></label>
+        <div id="ownBox" hidden><label class="l" for="ownNum">Bu numarayı yazın</label><input type="tel" id="ownNum" placeholder="05XX XXX XX XX"></div>
+      </div>
+
+      <details>
+        <summary>+ Daha fazla ekle (isteğe bağlı)</summary>
+        <label class="l" for="me">Sizin hakkınızda, tecrübeniz</label>
+        <textarea id="me" placeholder="Örn: 12 yıllık tecrübe, renklendirme uzmanı"></textarea>
+        <label class="l" for="team">Ekibiniz</label>
+        <textarea id="team" placeholder="Her satıra bir kişi: isim, uzmanlık, tecrübe"></textarea>
+        <label class="l" for="services">Hizmetler ve fiyatlar</label>
+        <textarea id="services" placeholder="Saç kesimi – 400 TL"></textarea>
+        <label class="l" for="hours">Çalışma saatleri ve adres</label>
+        <textarea id="hours" placeholder="Pazartesi–Cumartesi 09:00–20:00, adres"></textarea>
+        <label class="l" for="extra">Eklemek istediğiniz başka bir şey?</label>
+        <textarea id="extra"></textarea>
+      </details>
+      <p class="err" id="err1" role="alert"></p>
+      <button class="btn" type="submit">İleri →</button>
+    </form>
+
+    <div class="step" id="s2">
+      <h2><span class="t-days">7</span> gün ücretsiz deneyin</h2>
+      <div class="sum">
+        <div><span>Salon</span><b id="sumName"></b></div>
+        <div><span>Bugün ödenecek</span><b>0 TL</b></div>
+        <div><span><span class="t-next">8</span>. günden itibaren</span><b><span class="t-price">2.000</span> TL / ay</b></div>
+      </div>
+      <p>Denemeyi başlatmak için kartınız güvenli <b>iyzico</b> ödeme sayfasında kaydedilir. <span class="t-days">7</span> gün içinde iptal etmezseniz aylık <span class="t-price">2.000</span> TL otomatik çekilir. Beğenmezseniz bize yazın, iptal edelim.</p>
+      <p id="linkNote" style="margin-top:10px">Güvenli ödeme bağlantınızı <b>WhatsApp'tan</b> göndereceğiz. Bu sayfada kart bilgisi istenmez.</p>
+      <label class="agree"><input type="checkbox" id="ok"><span><a href="/#sales" target="_blank">Mesafeli satış sözleşmesini</a>, <a href="/#refund" target="_blank">iptal ve iade şartlarını</a> ve <a href="/#privacy" target="_blank">gizlilik / KVKK metnini</a> okudum. <span class="t-days">7</span> günlük denemeden sonra aylık <span class="t-price">2.000</span> TL ödeneceğini kabul ediyorum.</span></label>
+      <p class="err" id="err2" role="alert"></p>
+      <button class="btn" id="go" type="button">Talebimi WhatsApp'tan Gönder</button>
+      <button class="back" id="back" type="button">← Bilgileri düzenle</button>
+    </div>
+
+    <div class="step" id="s3">
+      <h2>Son adım ✅</h2>
+      <p class="lead">WhatsApp'ta <b>“Gönder”</b> tuşuna bastığınızda talebiniz bize ulaşır. <span class="o-site">Deneme onayından sonra <b>12 saat içinde</b> site linkinizi ve hesap bilgilerinizi göndereceğiz.</span><span class="o-agent">Bilgilerinizi aldıktan sonra asistanınız <b>24 saat içinde</b> aktif olur.</span></p>
+      <p style="margin:22px 0 12px"><b>Bu arada Google Takvim'i telefonunuza indirin.</b> Randevularınız buraya gelecek.</p>
+      <div class="stack">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.google.android.calendar" target="_blank" rel="noopener">Android: Google Play'den indir</a>
+        <a class="btn alt" href="https://apps.apple.com/app/google-calendar/id909319292" target="_blank" rel="noopener">iPhone: App Store'dan indir</a>
+        <a class="btn alt" id="again" href="#" target="_blank" rel="noopener">WhatsApp mesajını tekrar aç</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq o-site" style="padding-top:0">
+  <h2>Sık sorulanlar</h2>
+  <details><summary>Nasıl iptal ederim?</summary><p>WhatsApp'tan bize yazmanız yeterli. 7 gün içinde iptal ederseniz hiç ücret ödemezsiniz.</p></details>
+  <details><summary>Bilgisayardan anlamam gerekiyor mu?</summary><p>Hayır. Kurulumu biz yapıyoruz. Siz sadece Google Takvim'den randevularınızı takip ediyorsunuz.</p></details>
+  <details><summary>Fotoğraflarımı nasıl göndereceğim?</summary><p>Talebinizden sonra WhatsApp'tan gönderebilirsiniz. Instagram'daki işlerinizi de kullanabiliriz.</p></details>
+</section>
+
+<section class="faq o-agent" style="padding-top:0">
+  <h2>Sık sorulanlar</h2>
+  <details><summary>Neden kişisel numaram olmasın?</summary><p>Asistana bağlanan numara yalnızca bu iş için kullanılır. Kişisel numaranız size kalır.</p></details>
+  <details><summary>Nasıl iptal ederim?</summary><p>WhatsApp'tan bize yazmanız yeterli. 3 gün içinde iptal ederseniz hiç ücret ödemezsiniz.</p></details>
+</section>
+</div>
+
+<footer>
+  © 2027 JEMZO · Mersin · info@jemzo.online<br>
+  <a href="/#sales">Mesafeli Satış Sözleşmesi</a><a href="/#refund">İptal ve İade</a><a href="/#privacy">Gizlilik ve KVKK</a>
+</footer>
+</div>
+
+<script>
+const CONFIG={
+  whatsapp:"905342459364",
+  paymentUrl:{site:"",agent5000:"",agent4300:""} /* iyzico abonelik bağlantıları hazır olunca buraya */
+};
+const $=id=>document.getElementById(id);
+const palette=[["Siyah & Altın","#141414","#c9a227"],["Beyaz & Siyah","#ffffff","#141414"],["Pembe & Beyaz","#e8739f","#ffffff"],["Bordo & Krem","#6d1a2c","#f3e7d3"],["Yeşil & Beyaz","#0b6a35","#ffffff"],["Lacivert & Gümüş","#14213d","#c0c6cf"],["Mor & Beyaz","#6b3fa0","#ffffff"],["Siz seçin","#d9ded6","#f3f5f1"]];
+$("colors").innerHTML=palette.map(([n,a,b],i)=>`<label><input type="radio" name="color" value="${n}"${i===7?" checked":""}><span class="sw" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></span>${n}</label>`).join("");
+
+const ids=["ownNum","salon","insta","phone","gmail","colorNote","me","team","services","hours","extra"];
+try{const d=JSON.parse(sessionStorage.getItem("jk")||"{}");ids.forEach(i=>{if(d[i])$(i).value=d[i]})}catch(e){}
+
+function show(n,scroll=true){
+  [1,2,3].forEach(i=>$("s"+i).classList.toggle("on",i===n));
+  document.querySelectorAll(".bar span").forEach((s,i)=>s.classList.toggle("on",i<n));
+  if(scroll)$("apply").scrollIntoView();
+}
+let plan=null;
+const ownNumber=()=>document.querySelector("input[name=num]:checked").value==="own";
+const offer=()=>plan==="agent"?{days:3,price:ownNumber()?"4.300":"5.000",key:ownNumber()?"agent4300":"agent5000",name:"Otomatik yanıt asistanı (AI Agent)"}:{days:7,price:"2.000",key:"site",name:"Web sitesi + randevu sistemi"};
+function fill(){
+  const o=offer();
+  const set=(c,v)=>document.querySelectorAll(c).forEach(e=>e.textContent=v);
+  set(".t-days",o.days);set(".t-next",o.days+1);set(".t-price",o.price);
+}
+function choose(p,scroll){
+  plan=p;document.body.className=p;
+  document.querySelectorAll("#pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===p));
+  $("ok").checked=false;show(1,false);fill();
+  if(scroll)$("more").scrollIntoView();
+}
+document.querySelectorAll("#pick button").forEach(b=>b.onclick=()=>choose(b.dataset.p,true));
+document.querySelectorAll("input[name=num]").forEach(r=>r.onchange=()=>{$("ownBox").hidden=!ownNumber();fill()});
+function message(){
+  const v=id=>$(id).value.trim();
+  const color=document.querySelector("input[name=color]:checked").value;
+  const rows=[["Salon",v("salon")],["Instagram",v("insta")],["Telefon",v("phone")],["Gmail",v("gmail")],["Renk",plan==="site"?color+(v("colorNote")?" / "+v("colorNote"):""):""],["Numara",plan==="agent"?(ownNumber()?"Kendi ayrı numaram: "+v("ownNum"):"Numarayı siz verin"):""],["Hakkımda",v("me")],["Ekip",v("team")],["Hizmetler",v("services")],["Saatler / adres",v("hours")],["Ek istekler",v("extra")]];
+  const o=offer();
+  return "Merhaba JEMZO, "+o.name+" için "+o.days+" günlük ücretsiz denemeyi başlatmak istiyorum (sonrasında aylık "+o.price+" TL, koşulları kabul ediyorum).\n\n"+rows.filter(r=>r[1]).map(r=>r[0]+": "+r[1]).join("\n");
+}
+$("s1").addEventListener("submit",e=>{
+  e.preventDefault();
+  const checks={salon:v=>v.length>1,insta:v=>v.length>1,phone:v=>v.replace(/\D/g,"").length>=10,gmail:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)};
+  let first=null;
+  for(const [id,ok] of Object.entries(checks)){
+    const good=ok($(id).value.trim());$(id).classList.toggle("bad",!good);if(!good&&!first)first=$(id);
+  }
+  if(plan==="agent"&&ownNumber()){
+    const good=$("ownNum").value.replace(/\D/g,"").length>=10;$("ownNum").classList.toggle("bad",!good);if(!good&&!first)first=$("ownNum");
+  }
+  if(first){$("err1").textContent="Lütfen kırmızı alanları doldurun.";first.focus();return}
+  $("err1").textContent="";
+  try{sessionStorage.setItem("jk",JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}
+  $("sumName").textContent=$("salon").value.trim();
+  show(2);
+});
+$("back").onclick=()=>show(1);
+$("go").onclick=()=>{
+  if(!$("ok").checked){$("err2").textContent="Devam etmek için koşulları onaylayın.";return}
+  $("err2").textContent="";
+  const url="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(message());
+  $("again").href=url;
+  payButton();
+  window.open(url,"_blank");
+  show(3);
+};
+const preset=new URLSearchParams(location.search).get("p");
+if(preset==="site"||preset==="agent")choose(preset,false);
+function payButton(){
+  const link=CONFIG.paymentUrl[offer().key];let a=$("pay");
+  if(!link){if(a)a.remove();return}
+  if(!a){a=document.createElement("a");a.id="pay";a.className="btn";a.style.marginTop="12px";a.textContent="iyzico ile Kartımı Kaydet";$("s3").querySelector(".lead").after(a)}
+  a.href=link;$("linkNote").textContent="Bu sayfada kart bilgisi istenmez.";
+}
+</script>
+</body>
+</html>
