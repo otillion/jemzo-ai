@@ -101,7 +101,7 @@ footer a{display:inline-block;margin:4px 8px}
 
 <h1>Salonunuz için <em>hangisini</em> istiyorsunuz?</h1>
 <div class="pick" id="pick">
-  <button type="button" data-p="site" aria-pressed="false"><i>📅</i><b>Web sitesi + randevu sistemi</b><span>Salonunuza özel site, müşteriler online randevu alır.</span><em>7 gün ücretsiz · sonra 2.000 TL / ay</em></button>
+  <button type="button" data-p="site" aria-pressed="false"><i>📅</i><b>Web sitesi + randevu sistemi</b><span>Salonunuza özel site, müşteriler online randevu alır.</span><em>7 gün ücretsiz · sonra 2.199 TL / ay</em></button>
   <button type="button" data-p="agent" aria-pressed="false"><i>🤖</i><b>Otomatik yanıt asistanı (AI Agent)</b><span>Mesajlara 7/24, her dilde cevap verir ve randevu alır. 24 saatte aktif.</span><em>3 gün ücretsiz · sonra 4.300 TL / aydan başlayan</em></button>
 </div>
 
@@ -168,7 +168,7 @@ footer a{display:inline-block;margin:4px 8px}
 <section class="o-site" style="padding-top:0">
   <div class="price">
     <div class="free">İlk 7 gün ücretsiz</div>
-    <div class="big">2.000 TL</div>
+    <div class="big">2.199 TL</div>
     <p>aylık</p>
     <ul>
       <li>Salonunuza özel web sitesi</li>
@@ -233,11 +233,11 @@ footer a{display:inline-block;margin:4px 8px}
       <div class="sum">
         <div><span>Salon</span><b id="sumName"></b></div>
         <div><span>Bugün ödenecek</span><b>0 TL</b></div>
-        <div><span><span class="t-next">8</span>. günden itibaren</span><b><span class="t-price">2.000</span> TL / ay</b></div>
+        <div><span><span class="t-next">8</span>. günden itibaren</span><b><span class="t-price">2.199</span> TL / ay</b></div>
       </div>
-      <p>Denemeyi başlatmak için kartınız güvenli <b>iyzico</b> ödeme sayfasında kaydedilir. <span class="t-days">7</span> gün içinde iptal etmezseniz aylık <span class="t-price">2.000</span> TL otomatik çekilir. Beğenmezseniz bize yazın, iptal edelim.</p>
+      <p>Denemeyi başlatmak için kartınız güvenli <b>iyzico</b> ödeme sayfasında kaydedilir. <span class="t-days">7</span> gün içinde iptal etmezseniz aylık <span class="t-price">2.199</span> TL otomatik çekilir. Beğenmezseniz bize yazın, iptal edelim.</p>
       <p id="linkNote" style="margin-top:10px">Güvenli ödeme bağlantınızı <b>WhatsApp'tan</b> göndereceğiz. Bu sayfada kart bilgisi istenmez.</p>
-      <label class="agree"><input type="checkbox" id="ok"><span><a href="/#sales" target="_blank">Mesafeli satış sözleşmesini</a>, <a href="/#refund" target="_blank">iptal ve iade şartlarını</a> ve <a href="/#privacy" target="_blank">gizlilik / KVKK metnini</a> okudum. <span class="t-days">7</span> günlük denemeden sonra aylık <span class="t-price">2.000</span> TL ödeneceğini kabul ediyorum.</span></label>
+      <label class="agree"><input type="checkbox" id="ok"><span><a href="/#sales" target="_blank">Mesafeli satış sözleşmesini</a>, <a href="/#refund" target="_blank">iptal ve iade şartlarını</a> ve <a href="/#privacy" target="_blank">gizlilik / KVKK metnini</a> okudum. <span class="t-days">7</span> günlük denemeden sonra aylık <span class="t-price">2.199</span> TL ödeneceğini kabul ediyorum.</span></label>
       <p class="err" id="err2" role="alert"></p>
       <button class="btn" id="go" type="button">Talebimi WhatsApp'tan Gönder</button>
       <button class="back" id="back" type="button">← Bilgileri düzenle</button>
@@ -297,7 +297,7 @@ function show(n,scroll=true){
 }
 let plan=null;
 const ownNumber=()=>document.querySelector("input[name=num]:checked").value==="own";
-const offer=()=>plan==="agent"?{days:3,price:ownNumber()?"4.300":"5.000",key:ownNumber()?"agent4300":"agent5000",name:"Otomatik yanıt asistanı (AI Agent)"}:{days:7,price:"2.000",key:"site",name:"Web sitesi + randevu sistemi"};
+const offer=()=>plan==="agent"?{days:3,price:ownNumber()?"4.300":"5.000",key:ownNumber()?"agent4300":"agent5000",name:"Otomatik yanıt asistanı (AI Agent)"}:{days:7,price:"2.199",key:"site",name:"Web sitesi + randevu sistemi"};
 function fill(){
   const o=offer();
   const set=(c,v)=>document.querySelectorAll(c).forEach(e=>e.textContent=v);
